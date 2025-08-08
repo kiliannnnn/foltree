@@ -1,0 +1,30 @@
+{
+  "name": "galaxy-cli",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/index.js",
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "npm run clean && tsc",
+    "pkgmac": "pkg . --targets node18-macos-arm64 --output bin/galaxy-macos",
+    "pkgwin": "pkg . --targets node18-win-x64 --output bin/galaxy-win.exe",
+    "pkglinux": "pkg . --targets node18-linux-x64 --output bin/galaxy-linux",
+    "dev": "nodemon --watch src --ext ts --exec tsx src/index.ts",
+    "start": "node dist/index.js",
+    "galaxy-cli": "ts-node src/index.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "galaxy-core": "*"
+  },
+  "bin": "dist/index.js",
+  "pkg": {
+    "scripts": [
+      "dist/**/*.js"
+    ],
+    "assets": []
+  }
+}

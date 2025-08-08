@@ -1,0 +1,36 @@
+{
+  "name": "galaxy",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "npm run build -w galaxy-core && npm run build -w galaxy-cli",
+    "pkgmac": "npm run pkgmac -w galaxy-cli",
+    "pkgwin": "npm run pkgwin -w galaxy-cli",
+    "pkglinux": "npm run pkglinux -w galaxy-cli",
+    "galaxy-cli": "npm run galaxy-cli -w galaxy-cli"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/commander": "^2.12.0",
+    "@vitest/ui": "^3.2.4",
+    "nodemon": "^3.1.10",
+    "pkg": "^5.8.1",
+    "rimraf": "^6.0.1",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "commander": "^14.0.0"
+  }
+}
