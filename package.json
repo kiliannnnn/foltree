@@ -9,7 +9,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "npm run build -w galaxy-core && npm run build -w galaxy-cli",
+    "build": "npm run build -w galaxy-core && npm run build -w galaxy-cli && npm run build -w galaxy-types && npm run build -w galaxy-api",
     "pkgmac": "npm run pkgmac -w galaxy-cli",
     "pkgwin": "npm run pkgwin -w galaxy-cli",
     "pkglinux": "npm run pkglinux -w galaxy-cli",
