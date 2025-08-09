@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 import { Command } from "commander"
-import galaxyCommand from "./commands/galaxy"
+import userCommand from "./commands/user"
 
 const program = new Command()
 
 program
   .name("galaxy")
-  .description("CLI tool for Galaxy data extraction")
+  .description("CLI tool for Galaxy")
   .version("0.1.0")
 
-program.addCommand(galaxyCommand)
+program.addCommand(userCommand);
 
 program.parse()

@@ -13,7 +13,8 @@
     "pkgmac": "npm run pkgmac -w galaxy-cli",
     "pkgwin": "npm run pkgwin -w galaxy-cli",
     "pkglinux": "npm run pkglinux -w galaxy-cli",
-    "galaxy-cli": "npm run galaxy-cli -w galaxy-cli"
+    "galaxy-cli": "npm run galaxy-cli -w galaxy-cli",
+    "galaxy-api": "npm run galaxy-api -w galaxy-api"
   },
   "keywords": [],
   "author": "",

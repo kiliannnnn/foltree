@@ -1,3 +1,3 @@
-export function galaxyGreetings(name: string): string {
-  return `Hello, ${name}! Welcome to the Galaxy.`
-}
+export * from "./classes/User";
+export * from "./utils";
+export * from "./stores/userStore";
