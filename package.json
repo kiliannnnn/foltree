@@ -21,17 +21,10 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "@types/commander": "^2.12.0",
-    "@vitest/ui": "^3.2.4",
     "nodemon": "^3.1.10",
-    "pkg": "^5.8.1",
     "rimraf": "^6.0.1",
     "ts-node": "^10.9.2",
     "tsx": "^4.20.3",
-    "typescript": "^5.9.2",
-    "vitest": "^3.2.4"
-  },
-  "dependencies": {
-    "commander": "^14.0.0"
+    "typescript": "^5.9.2"
   }
 }
