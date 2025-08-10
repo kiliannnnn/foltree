@@ -1,7 +1,13 @@
-import { createSignal } from "solid-js";
-import { loadUsers, saveUsers } from "galaxy-core/src/stores/userStore";
-import { User } from 'galaxy-core/src/classes/User';
+import { createSignal, onMount } from "solid-js";
+import { invoke } from '@tauri-apps/api/core';
 import "./App.css";
+
+type User = {
+  id: string;
+  name: string;
+  email: string;
+  deleted: boolean;
+};
 
 function App() {
   const [users, setUsers] = createSignal<User[]>([]);
@@ -9,25 +15,24 @@ function App() {
   const [email, setEmail] = createSignal("");
   const [error, setError] = createSignal("");
 
-  function refreshUsers() {
+
+  async function refreshUsers() {
     try {
-      setUsers(loadUsers().filter(u => !u.isDeleted()));
+      const result = await invoke<User[]>("list_users", { includeDeleted: false });
+      setUsers(result);
     } catch (e) {
       setError("Failed to load users");
     }
   }
 
-  function addUser(e: Event) {
+  async function addUser(e: Event) {
     e.preventDefault();
     try {
       if (!name() || !email()) {
         setError("Name and email required");
         return;
       }
-      const newUser = new User(name(), email());
-      const allUsers = loadUsers();
-      allUsers.push(newUser);
-      saveUsers(allUsers);
+      await invoke("add_user", { name: name(), email: email() });
       setName("");
       setEmail("");
       setError("");
@@ -37,22 +42,20 @@ function App() {
     }
   }
 
-  function deleteUser(id: string) {
+  async function deleteUser(id: string) {
     try {
-      const allUsers = loadUsers();
-      const user = allUsers.find(u => u.id === id);
-      if (user) {
-        user.delete();
-        saveUsers(allUsers);
-        refreshUsers();
-      }
+      await invoke("delete_user", { id });
+      refreshUsers();
     } catch (e) {
       setError("Failed to delete user");
     }
   }
 
+
   // Initial load
-  if (users().length === 0) refreshUsers();
+  onMount(() => {
+    refreshUsers();
+  });
 
   return (
     <main class="container">
