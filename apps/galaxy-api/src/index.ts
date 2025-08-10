@@ -1,4 +1,5 @@
 import Fastify from 'fastify';
+import fastifyCors from '@fastify/cors';
 import fastifySwagger from '@fastify/swagger';
 import fastifySwaggerUi from '@fastify/swagger-ui';
 import { loadUsers, saveUsers } from 'galaxy-core/src/stores/userStore';
@@ -6,7 +7,20 @@ import { User } from 'galaxy-core/src/classes/User';
 
 const fastify = Fastify({ logger: true });
 
+function serializeUser(user: any) {
+  return {
+    id: user._id,
+    name: user._name,
+    email: user._email,
+    deleted: typeof user.isDeleted === 'function' ? user.isDeleted() : user._deleted,
+  };
+}
+
 const main = async () => {
+  await fastify.register(fastifyCors, {
+    origin: 'http://localhost:1420',
+    credentials: true,
+  });
   await fastify.register(fastifySwagger, {
     openapi: {
       info: {
@@ -31,7 +45,7 @@ const main = async () => {
   fastify.get<{ Querystring: { includeDeleted?: string } }>('/users', async (request, reply) => {
     const includeDeleted = request.query.includeDeleted === 'true';
     const users = loadUsers().filter(u => includeDeleted || !u.isDeleted());
-    return users;
+    return users.map(serializeUser);
   });
 
   // Get user by ID
@@ -39,7 +53,7 @@ const main = async () => {
     const users = loadUsers();
     const user = users.find(u => u.id === request.params.id);
     if (!user || user.isDeleted()) return reply.code(404).send({ error: 'User not found' });
-    return user;
+    return serializeUser(user);
   });
 
   // Create user
@@ -50,7 +64,7 @@ const main = async () => {
     const user = new User(name, email);
     users.push(user);
     saveUsers(users);
-    return reply.code(201).send(user);
+    return reply.code(201).send(serializeUser(user));
   });
 
   // Update user
@@ -62,7 +76,7 @@ const main = async () => {
     if (name) user.name = name;
     if (email) user.email = email;
     saveUsers(users);
-    return user;
+    return serializeUser(user);
   });
 
   // Delete user (soft delete)
