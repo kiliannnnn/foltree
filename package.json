@@ -9,10 +9,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "npm run build -w galaxy-core && npm run build -w galaxy-cli && npm run build -w galaxy-types && npm run build -w galaxy-api",
-    "pkgmac": "npm run pkgmac -w galaxy-cli",
-    "pkgwin": "npm run pkgwin -w galaxy-cli",
-    "pkglinux": "npm run pkglinux -w galaxy-cli",
+    "build": "npm run build -w galaxy-core && npm run build -w galaxy-cli && npm run build -w galaxy-types && npm run build -w galaxy-api && npm run build -w galaxy-gui",
+    "pkgmac": "npm run pkgmac -w galaxy-cli && npm run tauri build -w galaxy-gui",
+    "pkgwin": "npm run pkgwin -w galaxy-cli && npm run tauri build -w galaxy-gui",
+    "pkglinux": "npm run pkglinux -w galaxy-cli && npm run tauri build -w galaxy-gui",
     "galaxy-cli": "npm run galaxy-cli -w galaxy-cli",
     "galaxy-api": "npm run galaxy-api -w galaxy-api"
   },
