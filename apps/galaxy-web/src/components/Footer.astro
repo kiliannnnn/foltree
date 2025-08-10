@@ -1,0 +1,22 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<footer class="footer items-center p-4 flex flex-col sm:flex-row justify-between bg-base-100">
+    <aside class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left order-2 sm:order-1">
+        <Icon name="astronomia" class:list={'w-6 h-6 sm:w-8 sm:h-8'}/>
+        <p class="text-sm sm:text-base">Copyright © {new Date().getFullYear()} - All rights reserved</p>
+        <span class="text-xs opacity-50 hover:opacity-100 cursor-pointer transition-opacity duration-300" 
+            onclick="window.open('https:\/\/www.youtube.com/watch?v=dQw4w9WgXcQ', '_blank')"
+            title="Click for a surprise! 🎵">🎸
+        </span>
+    </aside>
+    <nav class="flex gap-3 sm:gap-4 order-1 sm:order-2 mb-2 sm:mb-0">
+        <a href="#" class="hover:opacity-80 transition-opacity">
+            <Icon name="youtube" class="w-6 h-6 sm:w-8 sm:h-8" />
+        </a>
+        <a href="#" class="hover:opacity-80 transition-opacity">
+            <Icon name="instagram" class="w-6 h-6 sm:w-8 sm:h-8" />
+        </a>
+    </nav>
+</footer>
