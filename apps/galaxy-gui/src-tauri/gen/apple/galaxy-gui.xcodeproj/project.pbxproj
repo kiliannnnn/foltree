@@ -1,0 +1,458 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		28E67C7E9C4644890E8D6C57 /* assets in Resources */ = {isa = PBXBuildFile; fileRef = 24FAE3C64C92A4151AE3B677 /* assets */; };
+		3A6C43159714AB43ABDBB2AB /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 699F8EBCFDC864F7840CE9D2 /* WebKit.framework */; };
+		49A7808152E2D6970E469178 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 6E2F1101A49E5CAC05E1191C /* LaunchScreen.storyboard */; };
+		5D5455F4FC5987E20AA85370 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2607CB98297E97C2B172CD45 /* UIKit.framework */; };
+		64631EB8F25A61DE1B77C4A5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EDA611A6F34BFA8426185C3F /* Assets.xcassets */; };
+		73D4E04E2F690BC0B10FC5B6 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 958F070A2C98F3531051BD38 /* Metal.framework */; };
+		C140102DCF45D235B2F0D9B0 /* libapp.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 4A3D6419A2645177021F7E1F /* libapp.a */; };
+		C71BEBB50EB6B2F5AD3F83FF /* main.mm in Sources */ = {isa = PBXBuildFile; fileRef = EC1AFC303DF594A0B477861C /* main.mm */; };
+		C7244AFCE820588073150554 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4505A8A602D70E6F091B3B4D /* CoreGraphics.framework */; };
+		E4BC79438AE48B089680FF17 /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1284A85E395460D5B0C71135 /* MetalKit.framework */; };
+		ED073161B922084F57794F42 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DBA4A447C1EB53EB98D5F675 /* QuartzCore.framework */; };
+		F4728247400E5362F1601FA3 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 68F2970CF88556509E02BB97 /* Security.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1168F01815B8E365B927C6E5 /* galaxy-gui_iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "galaxy-gui_iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1284A85E395460D5B0C71135 /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetalKit.framework; path = System/Library/Frameworks/MetalKit.framework; sourceTree = SDKROOT; };
+		24FAE3C64C92A4151AE3B677 /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; path = assets; sourceTree = SOURCE_ROOT; };
+		2607CB98297E97C2B172CD45 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		2E43FE3D1E5D3A012568FCB5 /* bindings.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bindings.h; sourceTree = "<group>"; };
+		44154878296347AEAA062729 /* lib.rs */ = {isa = PBXFileReference; path = lib.rs; sourceTree = "<group>"; };
+		4505A8A602D70E6F091B3B4D /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		4A3D6419A2645177021F7E1F /* libapp.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libapp.a; sourceTree = "<group>"; };
+		68F2970CF88556509E02BB97 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		699F8EBCFDC864F7840CE9D2 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		6E2F1101A49E5CAC05E1191C /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		958F070A2C98F3531051BD38 /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
+		BA0E299BAB580CC5509683C8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		CD48347FF9C3876EC72FFC40 /* main.rs */ = {isa = PBXFileReference; path = main.rs; sourceTree = "<group>"; };
+		DBA4A447C1EB53EB98D5F675 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		EC1AFC303DF594A0B477861C /* main.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = main.mm; sourceTree = "<group>"; };
+		EDA611A6F34BFA8426185C3F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F083E5574B01E7527CB61539 /* galaxy-gui_iOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "galaxy-gui_iOS.entitlements"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8BB54732D2EA5293CD7B0978 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C140102DCF45D235B2F0D9B0 /* libapp.a in Frameworks */,
+				C7244AFCE820588073150554 /* CoreGraphics.framework in Frameworks */,
+				73D4E04E2F690BC0B10FC5B6 /* Metal.framework in Frameworks */,
+				E4BC79438AE48B089680FF17 /* MetalKit.framework in Frameworks */,
+				ED073161B922084F57794F42 /* QuartzCore.framework in Frameworks */,
+				F4728247400E5362F1601FA3 /* Security.framework in Frameworks */,
+				5D5455F4FC5987E20AA85370 /* UIKit.framework in Frameworks */,
+				3A6C43159714AB43ABDBB2AB /* WebKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		227091EB5ABFBFDF534F8BA9 /* Externals */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Externals;
+			sourceTree = "<group>";
+		};
+		4E1F81806B889847A3210761 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				4505A8A602D70E6F091B3B4D /* CoreGraphics.framework */,
+				4A3D6419A2645177021F7E1F /* libapp.a */,
+				958F070A2C98F3531051BD38 /* Metal.framework */,
+				1284A85E395460D5B0C71135 /* MetalKit.framework */,
+				DBA4A447C1EB53EB98D5F675 /* QuartzCore.framework */,
+				68F2970CF88556509E02BB97 /* Security.framework */,
+				2607CB98297E97C2B172CD45 /* UIKit.framework */,
+				699F8EBCFDC864F7840CE9D2 /* WebKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		58A1E96616E1223D87CCA2FC /* src */ = {
+			isa = PBXGroup;
+			children = (
+				44154878296347AEAA062729 /* lib.rs */,
+				CD48347FF9C3876EC72FFC40 /* main.rs */,
+			);
+			name = src;
+			path = ../../src;
+			sourceTree = "<group>";
+		};
+		598FBD40874CD6558536D7BE /* bindings */ = {
+			isa = PBXGroup;
+			children = (
+				2E43FE3D1E5D3A012568FCB5 /* bindings.h */,
+			);
+			path = bindings;
+			sourceTree = "<group>";
+		};
+		5DFC64B3AF701245A585E37E /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				B0ABAEBAD6823DFF76ACDB90 /* galaxy-gui */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		B0ABAEBAD6823DFF76ACDB90 /* galaxy-gui */ = {
+			isa = PBXGroup;
+			children = (
+				EC1AFC303DF594A0B477861C /* main.mm */,
+				598FBD40874CD6558536D7BE /* bindings */,
+			);
+			path = "galaxy-gui";
+			sourceTree = "<group>";
+		};
+		CD5C707EBF55602C0E0AE92A = {
+			isa = PBXGroup;
+			children = (
+				24FAE3C64C92A4151AE3B677 /* assets */,
+				EDA611A6F34BFA8426185C3F /* Assets.xcassets */,
+				6E2F1101A49E5CAC05E1191C /* LaunchScreen.storyboard */,
+				227091EB5ABFBFDF534F8BA9 /* Externals */,
+				EB163F5AE84785E4DFD49656 /* galaxy-gui_iOS */,
+				5DFC64B3AF701245A585E37E /* Sources */,
+				58A1E96616E1223D87CCA2FC /* src */,
+				4E1F81806B889847A3210761 /* Frameworks */,
+				FF58C4871BF84D52C9CFA9BC /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EB163F5AE84785E4DFD49656 /* galaxy-gui_iOS */ = {
+			isa = PBXGroup;
+			children = (
+				F083E5574B01E7527CB61539 /* galaxy-gui_iOS.entitlements */,
+				BA0E299BAB580CC5509683C8 /* Info.plist */,
+			);
+			path = "galaxy-gui_iOS";
+			sourceTree = "<group>";
+		};
+		FF58C4871BF84D52C9CFA9BC /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1168F01815B8E365B927C6E5 /* galaxy-gui_iOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8AB26F13C6399DAB25FF9CBE /* galaxy-gui_iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 28E1340010A266C5EAE293B6 /* Build configuration list for PBXNativeTarget "galaxy-gui_iOS" */;
+			buildPhases = (
+				8A3EE316B642DFA72361076C /* Build Rust Code */,
+				4938A83F21BFF226467A4FFC /* Sources */,
+				0B5891250BFA07E6DE97B870 /* Resources */,
+				8BB54732D2EA5293CD7B0978 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "galaxy-gui_iOS";
+			packageProductDependencies = (
+			);
+			productName = "galaxy-gui_iOS";
+			productReference = 1168F01815B8E365B927C6E5 /* galaxy-gui_iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6E6D2B4760E9874403D80C88 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+			};
+			buildConfigurationList = 86ACBD1A1C99DD354ACD5E49 /* Build configuration list for PBXProject "galaxy-gui" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = CD5C707EBF55602C0E0AE92A;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8AB26F13C6399DAB25FF9CBE /* galaxy-gui_iOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0B5891250BFA07E6DE97B870 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				64631EB8F25A61DE1B77C4A5 /* Assets.xcassets in Resources */,
+				49A7808152E2D6970E469178 /* LaunchScreen.storyboard in Resources */,
+				28E67C7E9C4644890E8D6C57 /* assets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		8A3EE316B642DFA72361076C /* Build Rust Code */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build Rust Code";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/Externals/x86_64/${CONFIGURATION}/libapp.a",
+				"$(SRCROOT)/Externals/arm64/${CONFIGURATION}/libapp.a",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "npm run -- tauri ios xcode-script -v --platform ${PLATFORM_DISPLAY_NAME:?} --sdk-root ${SDKROOT:?} --framework-search-paths \"${FRAMEWORK_SEARCH_PATHS:?}\" --header-search-paths \"${HEADER_SEARCH_PATHS:?}\" --gcc-preprocessor-definitions \"${GCC_PREPROCESSOR_DEFINITIONS:-}\" --configuration ${CONFIGURATION:?} ${FORCE_COLOR} ${ARCHS:?}";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4938A83F21BFF226467A4FFC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C71BEBB50EB6B2F5AD3F83FF /* main.mm in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		453826CE9F907E6D8A10E7FB /* release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = release;
+		};
+		62955721C8A64D0C960666E3 /* release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ARCHS = (
+					arm64,
+				);
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "galaxy-gui_iOS/galaxy-gui_iOS.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_BITCODE = NO;
+				"EXCLUDED_ARCHS[sdk=iphoneos*]" = x86_64;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\".\"",
+				);
+				INFOPLIST_FILE = "galaxy-gui_iOS/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"LIBRARY_SEARCH_PATHS[arch=arm64]" = "$(inherited) $(PROJECT_DIR)/Externals/arm64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME) $(TOOLCHAIN_DIR)/usr/lib/swift-5.0/$(PLATFORM_NAME)";
+				"LIBRARY_SEARCH_PATHS[arch=x86_64]" = "$(inherited) $(PROJECT_DIR)/Externals/x86_64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME) $(TOOLCHAIN_DIR)/usr/lib/swift-5.0/$(PLATFORM_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.kilian.galaxy-gui;
+				PRODUCT_NAME = "galaxy-gui";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALID_ARCHS = arm64;
+			};
+			name = release;
+		};
+		8B3BEC33170B7070C7F55156 /* debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = debug;
+		};
+		B8C29BBAB27D7D894345A4AF /* debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ARCHS = (
+					arm64,
+				);
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "galaxy-gui_iOS/galaxy-gui_iOS.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_BITCODE = NO;
+				"EXCLUDED_ARCHS[sdk=iphoneos*]" = x86_64;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\".\"",
+				);
+				INFOPLIST_FILE = "galaxy-gui_iOS/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"LIBRARY_SEARCH_PATHS[arch=arm64]" = "$(inherited) $(PROJECT_DIR)/Externals/arm64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME) $(TOOLCHAIN_DIR)/usr/lib/swift-5.0/$(PLATFORM_NAME)";
+				"LIBRARY_SEARCH_PATHS[arch=x86_64]" = "$(inherited) $(PROJECT_DIR)/Externals/x86_64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME) $(TOOLCHAIN_DIR)/usr/lib/swift-5.0/$(PLATFORM_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.kilian.galaxy-gui;
+				PRODUCT_NAME = "galaxy-gui";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALID_ARCHS = arm64;
+			};
+			name = debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		28E1340010A266C5EAE293B6 /* Build configuration list for PBXNativeTarget "galaxy-gui_iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B8C29BBAB27D7D894345A4AF /* debug */,
+				62955721C8A64D0C960666E3 /* release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = debug;
+		};
+		86ACBD1A1C99DD354ACD5E49 /* Build configuration list for PBXProject "galaxy-gui" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8B3BEC33170B7070C7F55156 /* debug */,
+				453826CE9F907E6D8A10E7FB /* release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6E6D2B4760E9874403D80C88 /* Project object */;
+}
