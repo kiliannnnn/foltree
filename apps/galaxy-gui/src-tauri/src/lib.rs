@@ -1,9 +1,9 @@
-
 use serde::{Serialize, Deserialize};
 use std::fs;
 use std::path::PathBuf;
 use uuid::Uuid;
-use dirs;
+use tauri::path::BaseDirectory;
+use tauri::Manager;
 
 #[derive(Serialize, Deserialize, Clone)]
 struct User {
@@ -13,24 +13,25 @@ struct User {
     deleted: bool,
 }
 
-fn get_data_file_path() -> PathBuf {
-    dirs::config_dir()
-        .unwrap()
-        .join("galaxy")
-        .join("users.json")
+fn get_data_file_path(app: &tauri::AppHandle) -> PathBuf {
+    app.path()
+        .resolve("users.json", BaseDirectory::AppConfig)
+        .unwrap_or_else(|_| PathBuf::from("./users.json"))
 }
 
-fn ensure_data_file() {
-    let file = get_data_file_path();
+fn ensure_data_file(app: &tauri::AppHandle) {
+    let file = get_data_file_path(app);
     if !file.exists() {
-        let _ = fs::create_dir_all(file.parent().unwrap());
+        if let Some(parent) = file.parent() {
+            let _ = fs::create_dir_all(parent);
+        }
         let _ = fs::write(&file, "[]");
     }
 }
 
-fn read_users() -> Vec<User> {
-    ensure_data_file();
-    let file = get_data_file_path();
+fn read_users(app: &tauri::AppHandle) -> Vec<User> {
+    ensure_data_file(app);
+    let file = get_data_file_path(app);
     if let Ok(data) = fs::read_to_string(&file) {
         serde_json::from_str(&data).unwrap_or_default()
     } else {
@@ -38,14 +39,14 @@ fn read_users() -> Vec<User> {
     }
 }
 
-fn write_users(users: &Vec<User>) {
-    let file = get_data_file_path();
+fn write_users(app: &tauri::AppHandle, users: &Vec<User>) {
+    let file = get_data_file_path(app);
     let _ = fs::write(file, serde_json::to_string_pretty(users).unwrap());
 }
 
 #[tauri::command]
-fn list_users(include_deleted: Option<bool>) -> Vec<User> {
-    let users = read_users();
+fn list_users(app: tauri::AppHandle, include_deleted: Option<bool>) -> Vec<User> {
+    let users = read_users(&app);
     if include_deleted.unwrap_or(false) {
         users
     } else {
@@ -54,8 +55,8 @@ fn list_users(include_deleted: Option<bool>) -> Vec<User> {
 }
 
 #[tauri::command]
-fn add_user(name: String, email: String) -> User {
-    let mut users = read_users();
+fn add_user(app: tauri::AppHandle, name: String, email: String) -> User {
+    let mut users = read_users(&app);
     let user = User {
         id: Uuid::new_v4().to_string(),
         name,
@@ -63,13 +64,13 @@ fn add_user(name: String, email: String) -> User {
         deleted: false,
     };
     users.push(user.clone());
-    write_users(&users);
+    write_users(&app, &users);
     user
 }
 
 #[tauri::command]
-fn update_user(id: String, name: Option<String>, email: Option<String>) -> Option<User> {
-    let mut users = read_users();
+fn update_user(app: tauri::AppHandle, id: String, name: Option<String>, email: Option<String>) -> Option<User> {
+    let mut users = read_users(&app);
     let mut updated = None;
     for user in &mut users {
         if user.id == id && !user.deleted {
@@ -79,13 +80,13 @@ fn update_user(id: String, name: Option<String>, email: Option<String>) -> Optio
             break;
         }
     }
-    write_users(&users);
+    write_users(&app, &users);
     updated
 }
 
 #[tauri::command]
-fn delete_user(id: String) -> bool {
-    let mut users = read_users();
+fn delete_user(app: tauri::AppHandle, id: String) -> bool {
+    let mut users = read_users(&app);
     let mut found = false;
     for user in &mut users {
         if user.id == id && !user.deleted {
@@ -94,13 +95,13 @@ fn delete_user(id: String) -> bool {
             break;
         }
     }
-    write_users(&users);
+    write_users(&app, &users);
     found
 }
 
 #[tauri::command]
-fn restore_user(id: String) -> bool {
-    let mut users = read_users();
+fn restore_user(app: tauri::AppHandle, id: String) -> bool {
+    let mut users = read_users(&app);
     let mut found = false;
     for user in &mut users {
         if user.id == id && user.deleted {
@@ -109,7 +110,7 @@ fn restore_user(id: String) -> bool {
             break;
         }
     }
-    write_users(&users);
+    write_users(&app, &users);
     found
 }
 
@@ -117,6 +118,11 @@ fn restore_user(id: String) -> bool {
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
+        .setup(|app| {
+            let app_handle = app.handle();
+            ensure_data_file(&app_handle);
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             list_users,
             add_user,

@@ -5,6 +5,7 @@
 ---
 
 ## ⚙️ Requirements
+[See Tauri requirements based on platforms](https://tauri.app/start/prerequisites/)
 
 - **Node.js** v18+ and **npm** (for all apps and packages)
 - **rustc** v1.82+ (required to build the GUI app with Tauri)
