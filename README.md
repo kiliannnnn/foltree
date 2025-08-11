@@ -4,6 +4,21 @@
 
 ---
 
+## ⚙️ Requirements
+
+- **Node.js** v18+ and **npm** (for all apps and packages)
+- **rustc** v1.82+ (required to build the GUI app with Tauri)
+- **WiX** (for building Windows installers)
+    ``` cli
+    winget install WiXToolset.WiXToolset
+    ```
+- **Supabase** credentials (for the Web app):
+   - `SUPABASE_URL`
+   - `SUPABASE_ANON_KEY`
+- (You may need additional tools depending on your platform, e.g., build tools for Tauri)
+
+---
+
 ## 🗂️ Project Structure
 
 ```
@@ -75,17 +90,17 @@
 ## ⚡ Getting Started
 
 1. **Install dependencies** (from the root):
-   ```sh
-   npm install
-   ```
+    ```sh
+    npm install
+    ```
 2. **Build all packages**:
-   ```sh
-   npm run build
-   ```
+    ```sh
+    npm run build
+    ```
 3. **Run apps** (from the root or respective app folder):
-   - API: `npm run dev --workspace=apps/galaxy-api`
-   - GUI: `npm run dev --workspace=apps/galaxy-gui`
-   - Web: `npm run dev --workspace=apps/galaxy-web`
+    - API: `npm run dev --workspace=apps/galaxy-api`
+    - GUI: `npm run dev --workspace=apps/galaxy-gui`
+    - Web: `npm run dev --workspace=apps/galaxy-web`
 
 ---
 
