@@ -49,25 +49,19 @@
 - 🖥️ Desktop app powered by Tauri
 - Uses SolidJS, TailwindCSS, DaisyUI
 - Super fast, cross-platform, native feel
-- [x] User management example implemented
-- [ ] Database connection (future)
 
 ### **galaxy-web**
 - 🌐 Web frontend built with Astro
 - Uses SolidJS, TailwindCSS, DaisyUI, Supabase
 - Features: authentication, i18n, themes, icons, protected routes, and more
-- [ ] User management example (to be finished)
 
 ### **galaxy-cli**
 - 💻 Command-line tool for automation and scripting
 - Built with Node.js, Commander
-- [x] User management example implemented
-- [ ] Database connection (future)
 
 ### **galaxy-core**
 - 🧠 Shared business logic and utilities
 - Used by API, CLI, and GUI
-- [x] User management logic implemented
 
 ### **galaxy-types**
 - 📝 Shared TypeScript types and interfaces
