@@ -1,6 +1,6 @@
 import { createSignal, onMount } from "solid-js";
 import { invoke } from '@tauri-apps/api/core';
-import { User } from 'galaxy-types';
+import { User } from 'types';
 import "./App.css";
 
 function App() {

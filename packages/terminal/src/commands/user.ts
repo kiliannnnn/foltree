@@ -1,6 +1,5 @@
 import { Command } from "commander";
-import { loadUsers, saveUsers } from "galaxy-core";
-import { User } from "galaxy-core";
+import { loadUsers, saveUsers, User } from "core";
 
 const userCommand = new Command("user").description("Manage users");
 

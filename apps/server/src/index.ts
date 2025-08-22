@@ -2,8 +2,7 @@ import Fastify from 'fastify';
 import fastifyCors from '@fastify/cors';
 import fastifySwagger from '@fastify/swagger';
 import fastifySwaggerUi from '@fastify/swagger-ui';
-import { loadUsers, saveUsers } from 'galaxy-core/src/stores/userStore';
-import { User } from 'galaxy-core/src/classes/User';
+import { loadUsers, saveUsers, User } from 'core';
 
 const fastify = Fastify({ logger: true });
 

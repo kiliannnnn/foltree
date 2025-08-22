@@ -1,5 +1,5 @@
 import { generateId } from "../utils";
-import { User as IUser } from "galaxy-types";
+import { User as IUser } from "types";
 
 export class User implements IUser {
   private _id: string;
