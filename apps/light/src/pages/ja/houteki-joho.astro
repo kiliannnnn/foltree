@@ -1,0 +1,38 @@
+---
+import Layout from "@/layouts/Main.astro";
+
+import { getLangFromUrl, useTranslationsRoute } from "@/i18n/utils";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+const lang = getLangFromUrl(Astro.url);
+const tRoute = useTranslationsRoute(lang);
+---
+
+<Layout title="法的情報と参考" sidebar={false}>
+    <section class="container mx-auto px-6 py-20">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-3xl sm:text-4xl font-bold mb-4">法的情報と参考</h1>
+
+            <p class="text-lg text-muted-foreground mb-4">このページは、サイトの法的ページへのリンクと簡単な概要をまとめたものです。組織に合わせるために、会社名、住所、VAT番号、連絡先メールなどのプレースホルダを置き換えてください。</p>
+
+            <h2 class="text-lg font-semibold mt-6">クイックリンク</h2>
+            <ul class="list-disc ml-6 mb-4 text-muted-foreground">
+                <li><a class="text-primary underline" href={getRelativeLocaleUrl(lang, tRoute("privacy"))}>プライバシーポリシー</a> — 個人データの取り扱いと利用者の権利を説明します（GDPR対応）。</li>
+                <li><a class="text-primary underline" href={getRelativeLocaleUrl(lang, tRoute("cookies"))}>クッキーポリシー</a> — 使用されるクッキー（テーマ、Supabaseセッション）とクッキーレスの解析（Rybbit）を詳述します。</li>
+                <li><a class="text-primary underline" href={getRelativeLocaleUrl(lang, tRoute("legal-notice"))}>法的通知</a> — 発行者およびホスティングの識別（いくつかの法域で必須）。</li>
+                <li><a class="text-primary underline" href={getRelativeLocaleUrl(lang, tRoute("copyright"))}>著作権に関する通知</a> — サイトの著作権および関連する権利についての情報。</li>
+                <li><a class="text-primary underline" href={getRelativeLocaleUrl(lang, tRoute("terms-of-use"))}>利用規約</a> — サイトおよびサービスの利用ルール。</li>
+                <li><a class="text-primary underline" href={getRelativeLocaleUrl(lang, tRoute("terms-of-sale"))}>販売条件</a> — 商取引に関する条件（該当する場合）。</li>
+                <li><a class="text-primary underline" href={getRelativeLocaleUrl(lang, tRoute("accessibility"))}>アクセシビリティに関する声明</a> — アクセシビリティへの取り組みと連絡先。</li>
+            </ul>
+
+            <h2 class="text-lg font-semibold mt-6">これらのテンプレートの使い方</h2>
+            <p class="text-muted-foreground mb-4">これらのページはスターターテンプレートです。組織の情報に置き換えてください。EUで運用する場合は、GDPRに関するセクションを確認し、保存期間や処理委託先（Supabase、Rybbit）を追加してください。</p>
+
+            <h2 class="text-lg font-semibold mt-6">連絡先と法的な要求</h2>
+            <p class="text-muted-foreground mb-4">法的な要求（データアクセス、削除、DMCA、アクセシビリティに関する苦情）は次の宛先までご連絡ください: <a class="text-primary underline" href="mailto:privacy@example.com">privacy@example.com</a>。やり取りのコピーを保管し、問題を報告する際は明確な識別子（URL、スクリーンショット）を添えてください。</p>
+
+            <p class="text-sm text-muted-foreground mt-8">これらのテンプレートは法的助言を提供するものではありません。公開前に、管轄に応じた義務について弁護士にご相談ください。</p>
+        </div>
+    </section>
+</Layout>

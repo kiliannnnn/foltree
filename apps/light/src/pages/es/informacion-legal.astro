@@ -1,0 +1,38 @@
+---
+import Layout from "@/layouts/Main.astro";
+
+import { getLangFromUrl, useTranslationsRoute } from "@/i18n/utils";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+const lang = getLangFromUrl(Astro.url);
+const tRoute = useTranslationsRoute(lang);
+---
+
+<Layout title="Información legal y útil" sidebar={false}>
+    <section class="container mx-auto px-6 py-20">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-3xl sm:text-4xl font-bold mb-4">Información legal y útil</h1>
+
+            <p class="text-lg text-muted-foreground mb-4">Esta página centraliza los enlaces y breves resúmenes de las páginas legales del sitio. Use estas plantillas para adaptarlas a su organización (reemplace los marcadores como el nombre de la empresa, la dirección, el número de IVA y el correo de contacto).</p>
+
+            <h2 class="text-lg font-semibold mt-6">Enlaces rápidos</h2>
+            <ul class="list-disc ml-6 mb-4 text-muted-foreground">
+                <li><a class="text-primary underline" href={getRelativeLocaleUrl(lang, tRoute("privacy"))}>Política de privacidad</a> — explica el tratamiento de datos personales y los derechos de los interesados (compatible con GDPR).</li>
+                <li><a class="text-primary underline" href={getRelativeLocaleUrl(lang, tRoute("cookies"))}>Política de cookies</a> — detalla las cookies utilizadas (tema, sesión de Supabase) y la analítica sin cookies (Rybbit).</li>
+                <li><a class="text-primary underline" href={getRelativeLocaleUrl(lang, tRoute("legal-notice"))}>Aviso legal</a> — identificación del editor y del alojamiento (requerido en varias jurisdicciones).</li>
+                <li><a class="text-primary underline" href={getRelativeLocaleUrl(lang, tRoute("copyright"))}>Aviso de derechos de autor</a> — información sobre derechos de autor del sitio y derechos asociados.</li>
+                <li><a class="text-primary underline" href={getRelativeLocaleUrl(lang, tRoute("terms-of-use"))}>Términos de uso</a> — reglas para el uso del sitio y los servicios.</li>
+                <li><a class="text-primary underline" href={getRelativeLocaleUrl(lang, tRoute("terms-of-sale"))}>Condiciones de venta</a> — condiciones comerciales (si procede).</li>
+                <li><a class="text-primary underline" href={getRelativeLocaleUrl(lang, tRoute("accessibility"))}>Declaración de accesibilidad</a> — compromisos de accesibilidad y contacto.</li>
+            </ul>
+
+            <h2 class="text-lg font-semibold mt-6">Cómo usar estas plantillas</h2>
+            <p class="text-muted-foreground mb-4">Estas páginas están escritas como plantillas iniciales. Reemplace los marcadores por los datos de su organización. Si opera en la UE, revise las secciones de GDPR y añada los periodos de conservación o subcontratistas de tratamiento pertinentes (Supabase, Rybbit).</p>
+
+            <h2 class="text-lg font-semibold mt-6">Contacto y solicitudes legales</h2>
+            <p class="text-muted-foreground mb-4">Para solicitudes legales (acceso a datos, eliminación, DMCA, reclamaciones de accesibilidad) contacte a: <a class="text-primary underline" href="mailto:privacy@example.com">privacy@example.com</a>. Conserve copias de la correspondencia e incluya identificadores claros (URLs, capturas) al reportar incidencias.</p>
+
+            <p class="text-sm text-muted-foreground mt-8">Estas plantillas no constituyen asesoramiento jurídico. Consulte a un abogado para obligaciones específicas de su jurisdicción antes de publicar.</p>
+        </div>
+    </section>
+</Layout>

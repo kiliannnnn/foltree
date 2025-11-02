@@ -1,0 +1,34 @@
+---
+import Layout from "@/layouts/Main.astro";
+---
+
+<Layout title="クッキーポリシー" sidebar={false}>
+    <section class="container mx-auto px-6 py-20">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-3xl sm:text-4xl font-bold mb-4">クッキーポリシー</h1>
+
+            <p class="text-lg text-muted-foreground mb-4">本ポリシーは、本サイトで使用するクッキーの種類、目的、および管理方法について説明します。</p>
+
+            <h2 class="text-lg font-semibold mt-6">1. クッキーとは？</h2>
+            <p class="text-muted-foreground mb-4">クッキーは、ブラウザがデバイスに保存する小さなテキストファイルです。サイトはこれによりユーザーの設定を記憶します。</p>
+
+            <h2 class="text-lg font-semibold mt-6">2. 使用するクッキー</h2>
+            <ul class="list-disc ml-6 mb-4 text-muted-foreground">
+                <li><strong>テーマ用クッキー</strong> — ライト/ダークの表示設定を保持します。</li>
+                <li><strong>Supabase セッション</strong> — サインイン時にセッションを維持するための安全なクッキー。</li>
+                <li><strong>Rybbit（分析）</strong> — ページのheadで読み込まれるセルフホストのRybbitスクリプトで解析を行います。Rybbitは解析にクッキーを使用しません。サーバー側の記録はサイト所有者のみが閲覧でき、サイト改善に使用されます。サイトのパフォーマンス測定のための匿名データ。これらのデータは販売しません。</li>
+            </ul>
+
+            <h2 class="text-lg font-semibold mt-6">3. クッキーの管理</h2>
+            <p class="text-muted-foreground mb-4">ブラウザ設定でクッキーを管理（削除、ブロック）できます。特定のクッキーを無効にすると、テーマの永続性やセッションなど、一部の機能に影響する可能性があります。</p>
+
+            <h2 class="text-lg font-semibold mt-6">4. Rybbit とデータの可視性</h2>
+            <p class="text-muted-foreground mb-4">当サイトは所有者のVPSでホストされたセルフホスト版Rybbitを、ページheadに挿入したスクリプトで統合しています。Rybbitはクッキーを使わずに解析を行い、サーバー側の記録はサイト所有者のみが閲覧でき、サイト改善に利用されます。</p>
+
+            <h2 class="text-lg font-semibold mt-6">5. お問い合わせ</h2>
+            <p class="text-muted-foreground mb-4">クッキーに関する質問：<a class="text-primary underline" href="mailto:privacy@example.com">privacy@example.com</a></p>
+
+            <p class="text-sm text-muted-foreground mt-8">本書は情報提供のみを目的としています。法的助言を必要とする場合は専門家にご相談ください。</p>
+        </div>
+    </section>
+</Layout>

@@ -1,0 +1,73 @@
+---
+import Layout from "@/layouts/Base.astro";
+import Theme from '@/components/Theme';
+import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+
+const lang = Astro.url.searchParams.get('l') || getLangFromUrl(Astro.url);
+const t = useTranslations(lang as any);
+---
+
+<Layout title={t('error.418.title')}>
+    <main class="relative flex flex-col justify-center items-center min-h-screen w-full bg-linear-to-br from-base-100 to-base-200 overflow-hidden px-8 py-12">
+        <div class="absolute inset-0 animate-float pointer-events-none z-0" style="background: radial-gradient(circle at 50% 30%, #fbcfe833 0%, transparent 60%), radial-gradient(circle at 70% 70%, #bfdbfe33 0%, transparent 60%);"></div>
+        <div class="flex flex-col gap-8 w-full max-w-xl z-10">
+            <div class="w-full flex flex-col items-center">
+                <span class="relative text-[8rem] font-extrabold bg-clip-text gradient-418 animate-glow-bg outlined-text" style="z-index:2; color: transparent;">418</span>
+                <span class="mt-4 text-lg text-base-content/80 italic animate-detail">{t('error.418.message')}</span>
+            </div>
+
+            <div class="w-full flex flex-row gap-4 justify-center items-center mt-6 animate-buttons">
+                <button onclick="history.back()" class="btn btn-secondary text-lg px-6 py-3 shadow-lg transition-transform duration-200 hover:scale-110">Go Back</button>
+                <a href="/" class="btn btn-primary text-lg px-6 py-3 shadow-lg transition-transform duration-200 hover:scale-110">Home</a>
+                <div class="animate-theme"><Theme client:only="solid-js" /></div>
+            </div>
+        </div>
+        <style>
+            .animate-float {
+                animation: floatBg 8s ease-in-out infinite alternate;
+            }
+            @keyframes floatBg {
+                0% { transform: translateY(0px) scale(1); }
+                100% { transform: translateY(-24px) scale(1.02); }
+            }
+            .animate-glow-bg::before {
+                content: '';
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                width: 120%;
+                height: 100%;
+                border-radius: 40% 60% 55% 45% / 50% 40% 60% 50%;
+                background: radial-gradient(ellipse at 50% 30%, #f9731655 0%, #f59e0b55 40%, #60a5fa55 80%, transparent 100%);
+                filter: blur(56px);
+                opacity: 0.85;
+                z-index: -1;
+                pointer-events: none;
+                animation: glowBgAnim 5.5s cubic-bezier(.4,.7,.3,1) infinite alternate;
+            }
+            @keyframes glowBgAnim {
+                0% { opacity: 0.6; filter: blur(36px); }
+                50% { opacity: 1; filter: blur(72px); }
+                100% { opacity: 0.6; filter: blur(36px); }
+            }
+            .gradient-418 {
+                background: linear-gradient(90deg,
+                    var(--color-accent),
+                    var(--color-primary) 50%,
+                    var(--color-secondary)
+                );
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+            }
+            .animate-detail { animation: fadeSlideUp 1.5s cubic-bezier(.4,.7,.3,1) 0.5s both; }
+            @keyframes fadeSlideUp { 0% { opacity: 0; transform: translateY(20px); } 60% { opacity: 1; transform: translateY(-4px); } 100% { opacity: 1; transform: translateY(0px); } }
+            .animate-buttons { animation: fadeInButtons 1.2s cubic-bezier(.4,.7,.3,1) 1.2s both; }
+            @keyframes fadeInButtons { 0% { opacity: 0; transform: scale(0.9) translateY(20px); } 60% { opacity: 1; transform: scale(1.02) translateY(-2px); } 100% { opacity: 1; transform: scale(1) translateY(0px); } }
+            .animate-theme { animation: themePulse 2.5s cubic-bezier(.4,.7,.3,1) infinite alternate; }
+            @keyframes themePulse { 0% { filter: drop-shadow(0 0 0px #f97316); } 100% { filter: drop-shadow(0 0 10px #f97316); } }
+            .outlined-text { -webkit-text-stroke: 2px var(--color-base-300); paint-order: stroke fill; }
+        </style>
+    </main>
+</Layout>

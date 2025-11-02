@@ -1,0 +1,35 @@
+---
+import Layout from "@/layouts/Main.astro";
+---
+
+<Layout title="Declaración de accesibilidad" sidebar={false}>
+    <section class="container mx-auto px-6 py-20">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-3xl sm:text-4xl font-bold mb-4">Declaración de accesibilidad</h1>
+
+            <p class="text-lg text-muted-foreground mb-4">Nos esforzamos por hacer que este sitio web sea accesible para la mayor cantidad posible de personas, incluidas aquellas con discapacidades visuales, auditivas, motoras o cognitivas. Esta declaración describe las normas que seguimos y cómo reportar problemas.</p>
+
+            <h2 class="text-lg font-semibold mt-6">Normas y conformidad</h2>
+            <p class="text-muted-foreground mb-4">Tratamos de cumplir los criterios de éxito WCAG 2.1 nivel AA cuando sea práctico. Algunos contenidos de terceros (widgets integrados, medios alojados remotamente) pueden no ser totalmente conformes.</p>
+
+            <h2 class="text-lg font-semibold mt-6">Medidas implementadas</h2>
+            <ul class="list-disc ml-6 mb-4 text-muted-foreground">
+                <li>Estructura HTML semántica y uso de ARIA cuando es necesario.</li>
+                <li>Comprobaciones de contraste para texto y elementos de la interfaz.</li>
+                <li>Soporte de navegación por teclado para controles interactivos.</li>
+                <li>Texto alternativo en imágenes significativas cuando procede.</li>
+            </ul>
+
+            <h2 class="text-lg font-semibold mt-6">Limitaciones conocidas</h2>
+            <p class="text-muted-foreground mb-4">Algunos contenidos dinámicos integrados (widgets de terceros) pueden no ser totalmente accesibles. Documentamos los problemas conocidos y actualizamos el sitio cuando implementamos correcciones.</p>
+
+            <h2 class="text-lg font-semibold mt-6">Reportar problemas de accesibilidad</h2>
+            <p class="text-muted-foreground mb-4">Si encuentra un problema de accesibilidad, contáctenos en <a class="text-primary underline" href="mailto:privacy@example.com">privacy@example.com</a>. Incluya la URL de la página, una descripción del problema y cualquier tecnología de asistencia que estuviera usando.</p>
+
+            <h2 class="text-lg font-semibold mt-6">Procedimiento de actuación</h2>
+            <p class="text-muted-foreground mb-4">Confirmaremos la recepción en un plazo de 5 días hábiles y responderemos con un calendario estimado para las correcciones. Si no está satisfecho, puede ponerse en contacto con la autoridad de accesibilidad local.</p>
+
+            <p class="text-sm text-muted-foreground mt-8">Esta declaración es una plantilla — adáptela según sus acciones reales y obligaciones locales antes de publicarla.</p>
+        </div>
+    </section>
+</Layout>

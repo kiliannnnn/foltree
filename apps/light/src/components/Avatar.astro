@@ -1,0 +1,40 @@
+---
+import { Icon } from 'astro-icon/components';
+import { getLangFromUrl, useTranslations, useTranslationsRoute } from "@/i18n/utils";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const tRoute = useTranslationsRoute(lang);
+
+const user = Astro.locals.sb_user;
+const isAdmin = Astro.locals.isAdmin;
+
+const { dropdown } = Astro.props as { dropdown?: string };
+---
+
+  <div class={`dropdown ${dropdown ?? 'dropdown-end'}`}>
+  <button aria-haspopup="menu" aria-label="Account menu" class="btn btn-ghost btn-rounded-xl p-2 avatar">
+    { user ? (
+      <Icon name="person_outline" class="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8"/>
+    ) : (
+      <Icon name="person_fill" class="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8"/>
+    )}
+  </button>
+    <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+        { isAdmin ? (
+            <li><a href={getRelativeLocaleUrl(lang, tRoute("admin"))}>{t("auth.admin")}</a></li>
+        ) : null}
+        { user ? (
+          <>
+            <li><a href={getRelativeLocaleUrl(lang, tRoute("dashboard"))}>{t("auth.dashboard")}</a></li>
+            <li><a href="/api/auth/signout">{t("auth.signout")}</a></li>
+          </>
+        ) : (
+          <>
+            <li><a href={getRelativeLocaleUrl(lang, tRoute("signin"))}>{t("auth.signin")}</a></li>
+            <li><a href={getRelativeLocaleUrl(lang, tRoute("signup"))}>{t("auth.signup")}</a></li>
+          </>
+        )}
+    </ul>
+</div>

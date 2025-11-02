@@ -1,0 +1,34 @@
+---
+import Layout from "@/layouts/Main.astro";
+---
+
+<Layout title="Politique de cookies" sidebar={false}>
+    <section class="container mx-auto px-6 py-20">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-3xl sm:text-4xl font-bold mb-4">Politique de cookies</h1>
+
+            <p class="text-lg text-muted-foreground mb-4">Cette politique décrit les types de cookies utilisés sur ce site, pourquoi nous les utilisons et comment vous pouvez les gérer.</p>
+
+            <h2 class="text-lg font-semibold mt-6">1. Que sont les cookies ?</h2>
+            <p class="text-muted-foreground mb-4">Les cookies sont de petits fichiers texte stockés sur votre appareil par votre navigateur. Ils aident le site à retenir les préférences et à améliorer votre expérience.</p>
+
+            <h2 class="text-lg font-semibold mt-6">2. Cookies que nous utilisons</h2>
+            <ul class="list-disc ml-6 mb-4 text-muted-foreground">
+                <li><strong>Cookie de thème</strong> — conserve votre préférence clair/sombre.</li>
+                <li><strong>Session Supabase</strong> — cookie sécurisé pour maintenir la connexion Supabase lorsque vous êtes connecté.</li>
+                <li><strong>Rybbit (analytics)</strong> — les analytics sont gérés par un script Rybbit auto-hébergé chargé dans la balise head. Rybbit n'utilise pas de cookies pour l'analytics ; les enregistrements côté serveur ne sont consultables que par le propriétaire du site et servent à améliorer le site. Données anonymes pour mesurer les performances du site. Nous ne vendons pas ces données.</li>
+            </ul>
+
+            <h2 class="text-lg font-semibold mt-6">3. Gérer les cookies</h2>
+            <p class="text-muted-foreground mb-4">Vous pouvez gérer les cookies via les paramètres de votre navigateur. Le blocage de certains cookies peut affecter le fonctionnement du site (par ex. thème ou session).</p>
+
+            <h2 class="text-lg font-semibold mt-6">4. Rybbit & visibilité des données</h2>
+            <p class="text-muted-foreground mb-4">Nous utilisons une instance Rybbit auto-hébergée (hébergée sur le VPS du propriétaire). Elle est intégrée via un script placé dans la balise head et fournit des analytics sans cookies. Les enregistrements côté serveur sont consultables uniquement par le propriétaire et servent à améliorer le site.</p>
+
+            <h2 class="text-lg font-semibold mt-6">5. Contact</h2>
+            <p class="text-muted-foreground mb-4">Questions concernant les cookies : <a class="text-primary underline" href="mailto:privacy@example.com">privacy@example.com</a>.</p>
+
+            <p class="text-sm text-muted-foreground mt-8">Ce document est informatif et non-conseil juridique. Pour des conseils, consultez un professionnel.</p>
+        </div>
+    </section>
+</Layout>

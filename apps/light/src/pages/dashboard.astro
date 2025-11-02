@@ -1,0 +1,9 @@
+---
+import Layout from "@/layouts/Main.astro";
+
+const user = Astro.locals.sb_user;
+---
+
+<Layout title="Dashboard">
+    <pre>{JSON.stringify(user, null, 2)}</pre>
+</Layout>

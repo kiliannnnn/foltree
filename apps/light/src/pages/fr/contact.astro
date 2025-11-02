@@ -1,0 +1,76 @@
+---
+import Layout from "@/layouts/Main.astro";
+import { Icon } from "astro-icon/components";
+import getSocialLinks from '@/lib/socials';
+---
+
+<Layout title="Contact" sidebar={false}>
+    <section class="container mx-auto px-6 py-20">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-3xl sm:text-4xl font-bold mb-4">Contact</h1>
+
+            <p class="text-lg text-muted-foreground mb-6">Si vous voulez en savoir plus sur moi avant de me contacter, consultez la page <a class="text-primary underline" href="/fr/a-propos">À propos</a>.</p>
+
+            <div class="grid gap-8 md:grid-cols-2">
+                <div>
+                    <h2 class="text-xl font-semibold mb-3">Informations de contact</h2>
+                    <ul class="text-muted-foreground space-y-2">
+                        <li><strong>Nom :</strong> John Doe</li>
+                        <li><strong>Email :</strong> bonjour@example.com</li>
+                        <li><strong>Adresse :</strong> 123 Rue Exemple, Ville, Pays</li>
+                        <li><strong>Réseaux :</strong>
+                            {getSocialLinks().map((s) => (
+                                <a class="link link-hover tooltip" href={s.href} data-tip={s.label}><Icon name={s.icon} class:list={'w-5 h-5 inline mr-2'} /></a>
+                            ))}
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="text-xl font-semibold mb-3">Envoyer un message</h2>
+                    <form id="contact-form-fr" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="name">Nom</label>
+                            <input id="name" name="name" type="text" placeholder="Votre nom" class="w-full input" required />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="email">Email</label>
+                            <input id="email" name="email" type="email" placeholder="vous@example.com" class="w-full input" required />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Écrivez votre message..." class="w-full textarea" required></textarea>
+                        </div>
+
+                        <div>
+                            <button type="submit" class="btn btn-primary">Envoyer</button>
+                        </div>
+
+                        <p id="form-status-fr" class="text-sm text-green-600 hidden">Merci — votre message a été envoyé (simulé).</p>
+                    </form>
+                </div>
+            </div>
+
+            <script type="module">
+                const form = document.getElementById('contact-form-fr');
+                const status = document.getElementById('form-status-fr');
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const data = new FormData(form);
+                    const name = data.get('name')?.toString().trim();
+                    const email = data.get('email')?.toString().trim();
+                    const message = data.get('message')?.toString().trim();
+                    if (!name || !email || !message) {
+                        alert('Veuillez remplir tous les champs.');
+                        return;
+                    }
+                    status.classList.remove('hidden');
+                    form.reset();
+                    setTimeout(() => status.classList.add('hidden'), 5000);
+                });
+            </script>
+        </div>
+    </section>
+</Layout>
