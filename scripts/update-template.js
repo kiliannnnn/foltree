@@ -115,19 +115,20 @@ if (status) {
 logSection("Pulling latest subtree changes");
 
 const beforeHash = run(`git rev-parse HEAD`, true);
+let afterHash = beforeHash;
 
 try {
-  run(`git subtree pull --prefix=${prefix} ${remoteName} ${branch} --squash`);
+  run(`git subtree pull --prefix=${prefix} ${remoteName} ${branch} --squash`, true);
+  afterHash = run(`git rev-parse HEAD`, true);
 } catch (err) {
-  // Sometimes subtree returns error if already up to date
+  // subtree pull returns error when already up to date, ignore
 }
-
-const afterHash = run(`git rev-parse HEAD`, true);
 
 if (beforeHash === afterHash) {
   console.log("\n✅ Subtree is already up to date. No changes applied.");
 } else {
   console.log("\n✅ Subtree updated successfully! Review diffs and commit if needed.");
 }
+
 
 console.log("\nDone.\n");
