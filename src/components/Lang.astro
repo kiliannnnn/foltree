@@ -1,0 +1,43 @@
+---
+import { languages } from "@/i18n/ui";
+import { Icon } from 'astro-icon/components';
+import {
+    getLangFromUrl,
+    useTranslatedPath,
+    getRouteFromUrl,
+} from "@/i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const translatePath = useTranslatedPath(lang);
+const route = getRouteFromUrl(Astro.url) ?? "";
+
+const languageEntries = Object.entries(languages).map(([locale, label]) => ({
+    locale,
+    label,
+    isCurrent: locale === lang,
+    path: translatePath(route, locale),
+}));
+
+const currentLabel = languageEntries.find(entry => entry.isCurrent)?.label ?? lang;
+
+const { dropdown } = Astro.props as { dropdown?: string };
+
+const flagName = (locale: string) => `flags/flag_${locale}`;
+---
+
+<div class={`dropdown ${dropdown ?? 'dropdown-top sm:dropdown-bottom dropdown-start sm:dropdown-end'}`}>
+  <button tabindex="0" role="button" aria-haspopup="menu" aria-label={"Language: " + currentLabel} class="btn btn-ghost text-xs px-2 py-1 sm:px-3 sm:py-2 flex items-center gap-2">
+    <Icon name={flagName(lang)} class="w-5 h-5 sm:w-6 sm:h-6" />
+    <span class="hidden lg:inline">{currentLabel}</span>
+  </button>
+  <ul tabindex="0" class="menu dropdown-content bg-base-100 rounded-box z-5 w-36 p-1 sm:w-52 sm:p-2 shadow text-xs">
+    {languageEntries.filter(entry => !entry.isCurrent).map(({ locale, label, path }) => (
+      <li>
+        <a href={path} class="flex items-center gap-2">
+          <Icon name={flagName(locale)} class="w-5 h-5 sm:w-6 sm:h-6" />
+          <span class="">{label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

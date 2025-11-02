@@ -1,0 +1,41 @@
+---
+import { getLangFromUrl, useTranslations, getRouteFromUrl } from '@/i18n/utils';
+import { isValidUrl, isInteger } from '@/lib/utils';
+import "@/styles/global.css";
+import getHreflangLinks from '@/lib/hreflang';
+
+const lang = getLangFromUrl(Astro.url);
+
+const { title, description } = Astro.props;
+const t = useTranslations(lang);
+const route = getRouteFromUrl(Astro.url);
+
+// TODO : If you use Rybbit, set the PUBLIC_RYBBIT_URL and PUBLIC_RYBBIT_SITE_ID env vars.
+// If you don't use this, you can ignore these env values or remove the snippet below.
+const RYBBIT_URL = import.meta.env.PUBLIC_RYBBIT_URL;
+const RYBBIT_SITE_ID = import.meta.env.PUBLIC_RYBBIT_SITE_ID;
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<title>{title}</title>
+		<meta name="description" content={description || (route ? (t as any)(`meta.${route}`) : (t as any)('meta.home'))} />
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+			<meta name="generator" content={Astro.generator} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		{getHreflangLinks(new URL(Astro.url)).map(l => (
+			<link rel="alternate" hreflang={l.hreflang} href={l.href} />
+		))}
+		{isValidUrl(RYBBIT_URL ?? '') && isInteger(RYBBIT_SITE_ID ?? '') ? (
+			// Insert analytics script only if both env vars are provided and valid
+			<script src={RYBBIT_URL} data-site-id={RYBBIT_SITE_ID} defer></script>
+		) : null}
+	</head>	
+
+	<body class="min-h-screen flex flex-col">
+		<slot />
+	</body>
+</html>

@@ -1,0 +1,76 @@
+---
+import Layout from "@/layouts/Main.astro";
+import { Icon } from "astro-icon/components";
+import getSocialLinks from '@/lib/socials';
+---
+
+<Layout title="連絡" sidebar={false}>
+    <section class="container mx-auto px-6 py-20">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-3xl sm:text-4xl font-bold mb-4">連絡</h1>
+
+            <p class="text-lg text-muted-foreground mb-6">もし連絡する前に私について詳しく知りたい場合は、<a class="text-primary underline" href="/ja/index">役</a>をご覧ください。</p>
+
+            <div class="grid gap-8 md:grid-cols-2">
+                <div>
+                    <h2 class="text-xl font-semibold mb-3">連絡先情報</h2>
+                    <ul class="text-muted-foreground space-y-2">
+                        <li><strong>名前：</strong> John Doe</li>
+                        <li><strong>メール：</strong> hello@example.com</li>
+                        <li><strong>住所：</strong> 〒123-4567 Example City, Country</li>
+                        <li><strong>ソーシャル：</strong>
+                            {getSocialLinks().map((s) => (
+                                <a class="link link-hover tooltip" href={s.href} data-tip={s.label}><Icon name={s.icon} class:list={'w-5 h-5 inline mr-2'} /></a>
+                            ))}
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="text-xl font-semibold mb-3">メッセージを送る</h2>
+                    <form id="contact-form-ja" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="name">名前</label>
+                            <input id="name" name="name" type="text" placeholder="あなたの名前" class="w-full input" required />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="email">メール</label>
+                            <input id="email" name="email" type="email" placeholder="you@example.com" class="w-full input" required />
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="message">メッセージ</label>
+                            <textarea id="message" name="message" rows="5" placeholder="メッセージを入力してください..." class="w-full textarea" required></textarea>
+                        </div>
+
+                        <div>
+                            <button type="submit" class="btn btn-primary">送信</button>
+                        </div>
+
+                        <p id="form-status-ja" class="text-sm text-green-600 hidden">ありがとうございます — メッセージは送信されました（シミュレーション）。</p>
+                    </form>
+                </div>
+            </div>
+
+            <script type="module">
+                const form = document.getElementById('contact-form-ja');
+                const status = document.getElementById('form-status-ja');
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const data = new FormData(form);
+                    const name = data.get('name')?.toString().trim();
+                    const email = data.get('email')?.toString().trim();
+                    const message = data.get('message')?.toString().trim();
+                    if (!name || !email || !message) {
+                        alert('すべての項目を入力してください。');
+                        return;
+                    }
+                    status.classList.remove('hidden');
+                    form.reset();
+                    setTimeout(() => status.classList.add('hidden'), 5000);
+                });
+            </script>
+        </div>
+    </section>
+</Layout>

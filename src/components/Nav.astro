@@ -1,0 +1,35 @@
+---
+import { getLangFromUrl, useTranslations, useTranslationsRoute } from "@/i18n/utils";
+import { Icon } from 'astro-icon/components';
+import { getNavLinks } from '@/lib/links';
+import { resolveIconName } from '@/lib/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const tRoute = useTranslationsRoute(lang);
+const { orientation = 'horizontal', tooltip = false, labelClass = '', iconClass = 'w-5 h-5' } = Astro.props as { orientation?: 'horizontal' | 'vertical', tooltip?: boolean, labelClass?: string, iconClass?: string };
+
+const currentPath = Astro.url.pathname;
+
+const links = getNavLinks(lang, t, tRoute);
+---
+
+<ul class={
+    orientation === 'vertical'
+        ? 'menu p-0 bg-base-100 items-center'
+        : 'menu px-1 lg:menu-horizontal sm:dropdown-content sm:bg-base-100 sm:rounded-box sm:z-1 sm:mt-3 w-52 lg:w-auto sm:p-2 sm:shadow bg-base-100'
+}>
+    {links.map(({ key, href, label, icon }) => {
+        const hrefPath = new URL(href, Astro.url).pathname;
+        const isActive = hrefPath === currentPath;
+        const iconName = resolveIconName(icon, isActive);
+        return (
+            <li>
+                <a href={href} aria-label={label} data-tip={label} class={`flex items-center justify-center gap-2 w-auto ${tooltip ? 'tooltip tooltip-right' : ''}`}>
+                    <Icon name={iconName} class={iconClass} />
+                    <span class={labelClass}>{label}</span>
+                </a>
+            </li>
+        );
+    })}
+</ul>

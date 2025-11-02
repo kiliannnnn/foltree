@@ -1,0 +1,20 @@
+---
+import Layout from "@/layouts/Main.astro";
+import { Icon } from "astro-icon/components";
+import getSocialLinks from '@/lib/socials';
+---
+
+<Layout title="About" sidebar={false}>
+    <section class="container mx-auto px-6 py-20">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-3xl sm:text-4xl font-bold mb-4">About Kilian</h1>
+            <p class="text-lg text-muted-foreground mb-6">Hi — I'm Kilian, a French developer who particularly enjoys working with JavaScript and TypeScript to build awesome websites and more. I created Astronomia to speed up new projects with my favorite tools and practices.</p>
+
+			<div class="flex gap-4">
+				{getSocialLinks().map((s) => (
+					<a class="link link-hover" href={s.href} aria-label={s.label}><Icon name={s.icon} class:list={'w-5 h-5 inline mr-2'} />{s.label}</a>
+				))}
+			</div>
+        </div>
+    </section>
+</Layout>

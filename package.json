@@ -1,0 +1,30 @@
+{
+  "name": "astronomia",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "release": "standard-version"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.3.0",
+    "@astrojs/partytown": "^2.1.4",
+    "@astrojs/sitemap": "^3.4.1",
+    "@astrojs/solid-js": "^5.1.0",
+    "@nanostores/solid": "^1.1.1",
+    "@supabase/supabase-js": "^2.48.1",
+    "@tailwindcss/vite": "^4.1.16",
+    "astro": "^5.12.3",
+    "astro-icon": "^1.1.5",
+    "nanostores": "^1.0.1",
+    "solid-js": "^1.9.4",
+    "tailwindcss": "^4.1.16"
+  },
+  "devDependencies": {
+    "daisyui": "^5.0.28",
+    "standard-version": "^9.5.0"
+  }
+}

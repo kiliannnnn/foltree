@@ -1,0 +1,37 @@
+---
+import { Icon } from 'astro-icon/components';
+
+import { getLangFromUrl } from "@/i18n/utils";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+import Lang from "@/components/Lang.astro";
+import Nav from "@/components/Nav.astro";
+import Avatar from "@/components/Avatar.astro";
+import Theme from "@/components/Theme";
+
+const lang = getLangFromUrl(Astro.url);
+---
+
+<div class="navbar bg-base-100">
+    <div class="navbar-start">
+        <div class="dropdown lg:hidden">
+            <button tabindex="0" aria-label="Open navigation menu" class="btn btn-ghost">
+                <Icon name="menu" class="w-6 h-6" />
+            </button>
+            <div tabindex="0" class="dropdown-content z-1">
+                <Nav />
+            </div>
+        </div>
+        <a href={getRelativeLocaleUrl(lang, "")} class="btn btn-ghost text-xl">Astronomia</a>
+    </div>
+    <div class="navbar-center hidden lg:flex">
+        <Nav />
+    </div>
+    <div class="navbar-end space-x-3">
+        <div class="hidden sm:flex items-center space-x-3">
+            <Lang />
+            <Theme client:only="solid-js" />
+        </div>
+        <Avatar />
+    </div>
+</div>
