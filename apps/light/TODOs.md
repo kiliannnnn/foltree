@@ -16,6 +16,7 @@ Medium priority
 - [ ] `src/pages/robots.txt.ts` — Update robots rules for production vs. staging; ensure sitemap URL is correct for your `site` setting.
 - [ ] `src/env.d.ts` — Remove/comment env vars you don't use and add typings for any custom env values your project needs.
 - [ ] `src/lib/supabase.ts` — Verify that the env variable names match your deployment provider and that `Database` generic points to `src/database.types.ts`.
+ - [ ] Update favicons & web app manifest — Generate a favicon package (for web, iOS, Android) at https://realfavicongenerator.net/, then replace files in `public/` (e.g. `favicon.ico`, `favicon-*.png`, `apple-touch-icon.png`, `site.webmanifest`) and verify meta/link tags in `src/layouts/Base.astro` point to the correct filenames.
 
 Low priority
 

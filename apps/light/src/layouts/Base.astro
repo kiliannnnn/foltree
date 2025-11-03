@@ -20,12 +20,19 @@ const RYBBIT_SITE_ID = import.meta.env.PUBLIC_RYBBIT_SITE_ID;
 <html lang={lang}>
 	<head>
 		<title>{title}</title>
+		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description || (route ? (t as any)(`meta.${route}`) : (t as any)('meta.home'))} />
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-			<meta name="generator" content={Astro.generator} />
 		<link rel="sitemap" href="/sitemap-index.xml" />
+
+		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<meta name="apple-mobile-web-app-title" content="Astronomia" />
+		<link rel="manifest" href="/site.webmanifest" />
+
 		{getHreflangLinks(new URL(Astro.url)).map(l => (
 			<link rel="alternate" hreflang={l.hreflang} href={l.href} />
 		))}
