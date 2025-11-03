@@ -10,16 +10,24 @@
   "main": "index.js",
   "scripts": {
     "build": "npm run build -w types && npm run build -w core && npm run build -w terminal && npm run build -w server && npm run build -w heavy && npm run build -w light",
+    "clean": "rimraf ./packages/**/dist ./apps/**/dist",
+
     "pkgmac": "npm run pkgmac -w terminal && npm run tauri build -w heavy",
     "pkgwin": "npm run pkgwin -w terminal && npm run tauri build -w heavy",
     "pkglinux": "npm run pkglinux -w terminal && npm run tauri build -w heavy",
     "pkgandroid": "npm run tauri android build -w heavy",
     "pkgios": "npm run tauri ios build -w heavy",
+
     "terminal": "npm run dev:run -w terminal",
     "server": "npm run dev -w server",
     "heavy": "npm run dev -w heavy",
     "light": "npm run dev -w light",
-    "update-template": "node scripts/update-template.js"
+
+    "update-template": "node scripts/update-template.js",
+
+    "release:major": "standard-version --release-as major",
+    "release:minor": "standard-version --release-as minor",
+    "release:patch": "standard-version --release-as patch"
   },
   "keywords": [],
   "author": "",
@@ -30,6 +38,7 @@
     "rimraf": "^6.0.1",
     "ts-node": "^10.9.2",
     "tsx": "^4.20.3",
-    "typescript": "^5.9.2"
+    "typescript": "^5.9.2",
+    "standard-version": "^9.5.0"
   }
 }
