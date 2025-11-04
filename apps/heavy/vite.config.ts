@@ -2,7 +2,6 @@ import { defineConfig } from "vite";
 import solid from "vite-plugin-solid";
 import tailwindcss from '@tailwindcss/vite'
 
-// @ts-expect-error process is a nodejs global
 const host = process.env.TAURI_DEV_HOST;
 
 // https://vite.dev/config/

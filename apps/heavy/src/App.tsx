@@ -101,7 +101,7 @@ function App() {
       {/* Navbar */}
       <div class="navbar bg-base-100 shadow mb-8">
       <div class="flex-1">
-        <a class="btn btn-ghost text-xl">Galaxy Users</a>
+        <a class="btn btn-ghost text-xl">Galaxy</a>
       </div>
       <div class="flex-none">
         <label class="swap swap-rotate">

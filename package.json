@@ -20,7 +20,7 @@
 
     "terminal": "npm run dev:run -w terminal",
     "server": "npm run dev -w server",
-    "heavy": "npm run dev -w heavy",
+    "heavy": "npm run tauri:dev -w heavy",
     "light": "npm run dev -w light",
 
     "update-template": "node scripts/update-template.js",
