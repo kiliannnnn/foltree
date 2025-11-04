@@ -130,5 +130,4 @@ if (beforeHash === afterHash) {
   console.log("\n✅ Subtree updated successfully! Review diffs and commit if needed.");
 }
 
-
 console.log("\nDone.\n");

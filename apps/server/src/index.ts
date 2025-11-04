@@ -4,6 +4,9 @@ import fastifySwagger from '@fastify/swagger';
 import fastifySwaggerUi from '@fastify/swagger-ui';
 import { loadUsers, saveUsers, User } from 'core';
 
+import dotenv from 'dotenv';
+dotenv.config();
+
 const fastify = Fastify({ logger: true });
 
 function serializeUser(user: any) {
@@ -15,10 +18,26 @@ function serializeUser(user: any) {
 }
 
 const main = async () => {
+  const port = Number(process.env.PORT) || 3000;
+  const base = process.env.API_BASE || `http://localhost:${port}`;
+
   await fastify.register(fastifyCors, {
-    origin: 'http://localhost:1420',
+    origin: (origin, cb) => {
+      const allowed = [
+        'http://localhost:1420', // Tauri frontend default
+        'http://localhost:4321', // Astro dev (light)
+        'http://localhost:1421', // possible HMR host
+      ];
+      allowed.push(base);
+      if (!origin) return cb(null, true);
+      if (allowed.includes(origin)) return cb(null, true);
+      return cb(new Error('Not allowed by CORS'), false);
+    },
     credentials: true,
+    methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
   });
+
   await fastify.register(fastifySwagger, {
     openapi: {
       info: {
@@ -26,7 +45,7 @@ const main = async () => {
         description: 'API for managing users',
         version: '0.1.0',
       },
-      servers: [{ url: 'http://localhost:3000' }],
+      servers: [{ url: base }],
     },
   });
 
@@ -86,11 +105,11 @@ const main = async () => {
     return { success: true };
   });
 
-  try {
+    try {
     await fastify.ready();
-    await fastify.listen({ port: 3000 });
-    console.log('Galaxy API listening on http://localhost:3000');
-    console.log('Swagger UI available at http://localhost:3000/docs');
+    await fastify.listen({ port });
+    console.log(`Galaxy API listening on ${base}`);
+    console.log(`Swagger UI available at ${base}/docs`);
   } catch (err) {
     fastify.log.error(err);
     process.exit(1);

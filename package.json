@@ -28,11 +28,13 @@
     "pkgandroid": "npm run tauri android build -w heavy",
     "pkgios": "npm run tauri ios build -w heavy",
 
-    "terminal": "npm run dev:run -w terminal",
-    "server": "npm run dev -w server",
-    "heavy": "npm run tauri:dev -w heavy",
-    "light": "npm run dev -w light",
+    "dev": "npm run dev -w server && npm run tauri:dev -w heavy && npm run dev -w light",
+    "dev:terminal": "npm run dev:run -w terminal",
+    "dev:server": "npm run dev -w server",
+    "dev:heavy": "npm run tauri:dev -w heavy",
+    "dev:light": "npm run dev -w light",
 
+    "sync-env": "node scripts/sync-env.js",
     "update-template": "node scripts/update-template.js",
 
     "release:major": "standard-version --release-as major",
