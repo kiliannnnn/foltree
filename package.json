@@ -9,7 +9,17 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "npm run build -w types && npm run build -w core && npm run build -w terminal && npm run build -w server && npm run build -w heavy && npm run build -w light",
+    "build": "npm run build -w types && npm run build -w core && npm run build -w components && npm run build -w terminal && npm run build -w server && npm run build -w heavy && npm run build -w light",
+    "build:apps": "npm run build -w terminal && npm run build -w server && npm run build -w heavy && npm run build -w light",
+    "build:packages": "npm run build -w types && npm run build -w core && npm run build -w components",
+    "build:server": "tsc -b apps/server/tsconfig.json",
+    "build:heavy": "tsc -b apps/heavy/tsconfig.json",
+    "build:light": "tsc -b apps/light/tsconfig.json",
+    "build:types": "tsc -b packages/types/tsconfig.json",
+    "build:core": "tsc -b packages/core/tsconfig.json",
+    "build:components": "tsc -b packages/components/tsconfig.json",
+    "build:terminal": "tsc -b apps/terminal/tsconfig.json",
+
     "clean": "rimraf ./packages/**/dist ./apps/**/dist",
 
     "pkgmac": "npm run pkgmac -w terminal && npm run tauri build -w heavy",
