@@ -6,6 +6,9 @@ import {
 	useTranslationsRoute,
 } from "@/i18n/utils";
 import { getRelativeLocaleUrl } from 'astro:i18n';
+
+import { UsersPanel } from "../../../../packages/components";
+
 const lang = getLangFromUrl(Astro.url);
 const tRoute = useTranslationsRoute(lang);
 ---
@@ -23,4 +26,9 @@ const tRoute = useTranslationsRoute(lang);
 			</div>
 		</div>
 	</section>
+	<div class="max-w-2xl mx-auto">
+		<div class="mt-8">
+			<UsersPanel client:load />
+		</div>
+	</div>
 </Layout>
