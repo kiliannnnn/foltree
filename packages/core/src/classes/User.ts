@@ -5,7 +5,6 @@ export class User implements IUser {
   private _id: string;
   private _name: string;
   private _email: string;
-  private _deleted = false;
 
   constructor(name: string, email: string, id?: string) {
     this._id = id || generateId();
@@ -34,19 +33,9 @@ export class User implements IUser {
     this._email = value;
   }
 
-  // === DELETE ===
-  delete() {
-    this._deleted = true;
-  }
-
   // === CREATE / REPLACE ===
   replace(name: string, email: string) {
     this.name = name;
     this.email = email;
-  }
-
-  // === EXTRA ===
-  isDeleted(): boolean {
-    return this._deleted;
   }
 }

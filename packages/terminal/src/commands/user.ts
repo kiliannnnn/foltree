@@ -23,7 +23,7 @@ userCommand
     const users = loadUsers();
     if (users.length === 0) return console.log("No users found.");
     users.forEach((u) => {
-      console.log(`ID: ${u.id}, Name: ${u.name}, Email: ${u.email}, Deleted: ${u.isDeleted()}`);
+      console.log(`ID: ${u.id}, Name: ${u.name}, Email: ${u.email}`);
     });
   });
 
@@ -49,11 +49,11 @@ userCommand
   .requiredOption("-i, --id <id>", "User ID")
   .action((opts) => {
     const users = loadUsers();
-    const user = users.find((u) => u.id === opts.id);
-    if (!user) return console.error("User not found");
-    user.delete();
-    saveUsers(users);
-    console.log("User deleted:", user);
+    const initialLen = users.length;
+    const remaining = users.filter((u) => u.id !== opts.id);
+    if (remaining.length === initialLen) return console.error("User not found");
+    saveUsers(remaining);
+    console.log("User deleted:", opts.id);
   });
 
 export default userCommand;

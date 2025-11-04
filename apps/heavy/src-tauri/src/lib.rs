@@ -10,7 +10,6 @@ struct User {
     id: String,
     name: String,
     email: String,
-    deleted: bool,
 }
 
 fn get_data_file_path(app: &tauri::AppHandle) -> PathBuf {
@@ -45,13 +44,8 @@ fn write_users(app: &tauri::AppHandle, users: &Vec<User>) {
 }
 
 #[tauri::command]
-fn list_users(app: tauri::AppHandle, include_deleted: Option<bool>) -> Vec<User> {
-    let users = read_users(&app);
-    if include_deleted.unwrap_or(false) {
-        users
-    } else {
-        users.into_iter().filter(|u| !u.deleted).collect()
-    }
+fn list_users(app: tauri::AppHandle) -> Vec<User> {
+    read_users(&app)
 }
 
 #[tauri::command]
@@ -61,7 +55,6 @@ fn add_user(app: tauri::AppHandle, name: String, email: String) -> User {
         id: Uuid::new_v4().to_string(),
         name,
         email,
-        deleted: false,
     };
     users.push(user.clone());
     write_users(&app, &users);
@@ -73,7 +66,7 @@ fn update_user(app: tauri::AppHandle, id: String, name: Option<String>, email: O
     let mut users = read_users(&app);
     let mut updated = None;
     for user in &mut users {
-        if user.id == id && !user.deleted {
+        if user.id == id {
             if let Some(n) = name.clone() { user.name = n; }
             if let Some(e) = email.clone() { user.email = e; }
             updated = Some(user.clone());
@@ -87,29 +80,9 @@ fn update_user(app: tauri::AppHandle, id: String, name: Option<String>, email: O
 #[tauri::command]
 fn delete_user(app: tauri::AppHandle, id: String) -> bool {
     let mut users = read_users(&app);
-    let mut found = false;
-    for user in &mut users {
-        if user.id == id && !user.deleted {
-            user.deleted = true;
-            found = true;
-            break;
-        }
-    }
-    write_users(&app, &users);
-    found
-}
-
-#[tauri::command]
-fn restore_user(app: tauri::AppHandle, id: String) -> bool {
-    let mut users = read_users(&app);
-    let mut found = false;
-    for user in &mut users {
-        if user.id == id && user.deleted {
-            user.deleted = false;
-            found = true;
-            break;
-        }
-    }
+    let initial_len = users.len();
+    users.retain(|u| u.id != id);
+    let found = users.len() != initial_len;
     write_users(&app, &users);
     found
 }
@@ -127,8 +100,7 @@ pub fn run() {
             list_users,
             add_user,
             update_user,
-            delete_user,
-            restore_user
+            delete_user
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

@@ -11,7 +11,6 @@ function serializeUser(user: any) {
     id: user._id,
     name: user._name,
     email: user._email,
-    deleted: typeof user.isDeleted === 'function' ? user.isDeleted() : user._deleted,
   };
 }
 
@@ -41,9 +40,8 @@ const main = async () => {
   });
 
   // Get all users
-  fastify.get<{ Querystring: { includeDeleted?: string } }>('/users', async (request, reply) => {
-    const includeDeleted = request.query.includeDeleted === 'true';
-    const users = loadUsers().filter(u => includeDeleted || !u.isDeleted());
+  fastify.get('/users', async (request, reply) => {
+    const users = loadUsers();
     return users.map(serializeUser);
   });
 
@@ -51,7 +49,7 @@ const main = async () => {
   fastify.get<{ Params: { id: string } }>('/users/:id', async (request, reply) => {
     const users = loadUsers();
     const user = users.find(u => u.id === request.params.id);
-    if (!user || user.isDeleted()) return reply.code(404).send({ error: 'User not found' });
+    if (!user) return reply.code(404).send({ error: 'User not found' });
     return serializeUser(user);
   });
 
@@ -71,29 +69,19 @@ const main = async () => {
     const { name, email } = request.body as { name?: string; email?: string };
     const users = loadUsers();
     const user = users.find(u => u.id === request.params.id);
-    if (!user || user.isDeleted()) return reply.code(404).send({ error: 'User not found' });
+    if (!user) return reply.code(404).send({ error: 'User not found' });
     if (name) user.name = name;
     if (email) user.email = email;
     saveUsers(users);
     return serializeUser(user);
   });
 
-  // Delete user (soft delete)
+  // Delete user (hard delete)
   fastify.delete<{ Params: { id: string } }>('/users/:id', async (request, reply) => {
-    const users = loadUsers();
-    const user = users.find(u => u.id === request.params.id);
-    if (!user || user.isDeleted()) return reply.code(404).send({ error: 'User not found' });
-    user.delete();
-    saveUsers(users);
-    return { success: true };
-  });
-
-  // Restore user (undelete)
-  fastify.post<{ Params: { id: string } }>('/users/:id/restore', async (request, reply) => {
-    const users = loadUsers();
-    const user = users.find(u => u.id === request.params.id);
-    if (!user || !user.isDeleted()) return reply.code(404).send({ error: 'User not found or not deleted' });
-    (user as any)._deleted = false;
+    let users = loadUsers();
+    const initialLen = users.length;
+    users = users.filter(u => u.id !== request.params.id);
+    if (users.length === initialLen) return reply.code(404).send({ error: 'User not found' });
     saveUsers(users);
     return { success: true };
   });

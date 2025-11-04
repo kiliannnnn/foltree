@@ -35,5 +35,10 @@ export function loadUsers(): User[] {
 export function saveUsers(users: User[]) {
   ensureDataFile();
   const file = getDataFilePath();
-  fs.writeFileSync(file, JSON.stringify(users, null, 2));
+  const arr = users.map(u => ({
+    _id: u.id,
+    _name: u.name,
+    _email: u.email,
+  }));
+  fs.writeFileSync(file, JSON.stringify(arr, null, 2));
 }

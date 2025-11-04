@@ -8,7 +8,6 @@ describe('User class', () => {
     expect(user.name).toBe('user1');
     expect(user.email).toBe('user1@gmail.com');
     expect(typeof user.id).toBe('string');
-    expect(user.isDeleted()).toBe(false);
   });
 
   it('should set and get name and email', () => {
@@ -27,8 +26,6 @@ describe('User class', () => {
 
   it('should delete and replace user', () => {
     const user = new User('user4', 'user4@gmail.com');
-    user.delete();
-    expect(user.isDeleted()).toBe(true);
     user.replace('replaced', 'replaced@email.com');
     expect(user.name).toBe('replaced');
     expect(user.email).toBe('replaced@email.com');
