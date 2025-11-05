@@ -6,30 +6,7 @@ import { UserList } from "../molecules/UserList";
 import { ModeTabs } from "../molecules/ModeTabs";
 import { FormRow } from "../molecules/FormRow";
 import type { User } from "../molecules/UserItem";
-
-function tauriAvailable() {
-  return typeof window !== "undefined" && (!!(window as any).__TAURI__ || typeof (window as any).__TAURI__?.invoke === 'function' || typeof (window as any).__TAURI_INVOKE === 'function');
-}
-
-async function tauriInvoke<T>(cmd: string, args?: any): Promise<T> {
-  // Prefer the global Tauri bridge if it's present in the WebView (avoids bundling differences).
-  // Fall back to dynamic import so the component still works in a browser build.
-  try {
-    const g = (window as any).__TAURI__;
-    if (g && typeof g.invoke === "function") {
-      return g.invoke(cmd, args) as Promise<T>;
-    }
-    // Some Tauri shims expose a top-level invoke function under a slightly different name
-    if (typeof (window as any).__TAURI_INVOKE === 'function') {
-      return (window as any).__TAURI_INVOKE(cmd, args) as Promise<T>;
-    }
-  } catch (e) {
-    // ignore and fallback to dynamic import
-  }
-
-  const tauri = await import("@tauri-apps/api/core");
-  return tauri.invoke<T>(cmd, args);
-}
+import { isTauri, tauriInvoke } from "core";
 
 export type UsersPanelProps = {
   /**
@@ -56,8 +33,8 @@ export const UsersPanel: Component<UsersPanelProps> = (props) => {
   const [name, setName] = createSignal("");
   const [email, setEmail] = createSignal("");
   const [error, setError] = createSignal("");
-  const showMode = typeof props.showMode === 'boolean' ? props.showMode : tauriAvailable();
-  const initialMode: 'tauri' | 'api' = props.mode ?? (showMode ? (tauriAvailable() ? 'tauri' : 'api') : 'api');
+  const showMode = typeof props.showMode === 'boolean' ? props.showMode : isTauri();
+  const initialMode: 'tauri' | 'api' = props.mode ?? (showMode ? (isTauri() ? 'tauri' : 'api') : 'api');
   const [internalMode, setInternalMode] = createSignal<'tauri' | 'api'>(initialMode);
   const mode = () => internalMode();
 
@@ -147,7 +124,7 @@ export const UsersPanel: Component<UsersPanelProps> = (props) => {
     } catch (e) {
       console.error("UsersPanel: failed to delete user", e);
       setError("Failed to delete user");
-      if (!(tauriAvailable() && mode() === 'tauri')) {
+      if (!(isTauri() && mode() === 'tauri')) {
         console.warn("Delete failed - this may be a CORS restriction on the API. See server CORS settings or run a proxy.");
       }
     }
@@ -159,7 +136,7 @@ export const UsersPanel: Component<UsersPanelProps> = (props) => {
     <div>
       {/* Mode selector (tauri vs http) */}
       {showMode && (
-        <ModeTabs mode={mode()} onChange={handleModeChange} tauriAvailable={tauriAvailable()} />
+        <ModeTabs mode={mode()} onChange={handleModeChange} />
       )}
 
       {/* Main content */}

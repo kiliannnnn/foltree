@@ -33,5 +33,8 @@ export default defineConfig({
       // @ts-ignore
       tailwindcss(),
     ],
-  }
+    define: {
+      __TAURI_APP__: false,
+    },
+  },
 });

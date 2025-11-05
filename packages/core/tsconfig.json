@@ -4,6 +4,9 @@
   "exclude": ["dist", "tests", "node_modules"],
   "compilerOptions": {
     "outDir": "dist",
-    "rootDir": "src"
+    "rootDir": "src",
+    "module": "ESNext",
+    "target": "ES2022",
+    "moduleResolution": "Node"
   }
 }

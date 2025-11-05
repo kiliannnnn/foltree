@@ -18,8 +18,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "commander": "^14.0.0",
-    "core": "*"
+    "commander": "^14.0.0"
   },
   "bin": "dist/index.js",
   "pkg": {
