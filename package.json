@@ -15,10 +15,10 @@
     "build:server": "tsc -b apps/server/tsconfig.json",
     "build:heavy": "tsc -b apps/heavy/tsconfig.json",
     "build:light": "tsc -b apps/light/tsconfig.json",
+    "build:terminal": "tsc -b apps/terminal/tsconfig.json",
     "build:types": "tsc -b packages/types/tsconfig.json",
     "build:core": "tsc -b packages/core/tsconfig.json",
     "build:components": "tsc -b packages/components/tsconfig.json",
-    "build:terminal": "tsc -b apps/terminal/tsconfig.json",
 
     "clean": "rimraf ./packages/**/dist ./apps/**/dist",
 
