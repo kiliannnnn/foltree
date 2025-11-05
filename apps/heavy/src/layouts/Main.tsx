@@ -24,6 +24,7 @@ export const Main: Component<Props> = (props) => {
 
         <div class="hidden lg:flex lg:items-center">
           <a href="#/" class="btn btn-ghost">Home</a>
+          <a href="#/components" class="btn btn-ghost">Components</a>
           <a href="#/profile" class="btn btn-ghost">Profile</a>
           <a href="#/about" class="btn btn-ghost">About</a>
           <a href="#/contact" class="btn btn-ghost">Contact</a>
@@ -34,6 +35,7 @@ export const Main: Component<Props> = (props) => {
       {open() && (
         <div class="bg-base-100 p-2 lg:hidden">
           <a href="#/" class="block py-2">Home</a>
+          <a href="#/components" class="block py-2">Components</a>
           <a href="#/profile" class="block py-2">Profile</a>
           <a href="#/about" class="block py-2">About</a>
           <a href="#/contact" class="block py-2">Contact</a>

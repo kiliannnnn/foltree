@@ -1,0 +1,54 @@
+---
+import Main from '../layouts/Main.astro';
+import { Accordion, AccordionItem } from 'components';
+---
+
+<Main title="Components">
+    <h1 class="text-2xl font-bold mb-4">Components showcase</h1>
+    
+    <section class="mb-6">
+        <h2 class="text-xl font-semibold mb-2">Accordion — radio (single open)</h2>
+        <Accordion name="light-acc-1" client:load>
+            <AccordionItem title="How do I create an account?" defaultOpen client:load>
+                Click the "Sign Up" button in the top right corner and follow the registration process.
+            </AccordionItem>
+            <AccordionItem title="I forgot my password. What should I do?" client:load>
+                Click on "Forgot Password" on the login page and follow the instructions sent to your email.
+            </AccordionItem>
+        </Accordion>
+    </section>
+    
+    <section class="mb-6">
+        <h2 class="text-xl font-semibold mb-2">Accordion — details (searchable)</h2>
+        <Accordion type="details" client:load>
+            <AccordionItem title="How do I create an account?" defaultOpen client:load>
+                Click the "Sign Up" button in the top right corner and follow the registration process.
+            </AccordionItem>
+            <AccordionItem title="I forgot my password. What should I do?" client:load>
+                Click on "Forgot Password" on the login page and follow the instructions sent to your email.
+            </AccordionItem>
+        </Accordion>
+    </section>
+    
+    <section class="mb-6">
+        <h2 class="text-xl font-semibold mb-2">Accordion — arrow and plus modifiers</h2>
+        <Accordion name="demo-acc-2" client:load >
+            <AccordionItem title="With arrow" arrow defaultOpen client:load />
+            <AccordionItem title="With plus" plus client:load />
+            <AccordionItem title="Regular" client:load />
+        </Accordion>
+    </section>
+    
+    <section class="mb-6">
+        <h2 class="text-xl font-semibold mb-2">Accordion — joined</h2>
+        <div class="join join-vertical bg-base-100">
+            <div class="join-item">
+                <Accordion name="demo-acc-3" client:load >
+                    <AccordionItem title="First" arrow defaultOpen client:load />
+                    <AccordionItem title="Second" client:load />
+                    <AccordionItem title="Third" client:load />
+                </Accordion>
+            </div>
+        </div>
+    </section>
+</Main>

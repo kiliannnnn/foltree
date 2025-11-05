@@ -6,3 +6,5 @@ export { Icon } from "./Icon";
 export type { IconProps } from "./Icon";
 export { Avatar } from "./Avatar";
 export type { AvatarProps } from "./Avatar";
+export { Accordion, AccordionItem } from "./Accordion";
+export type { ItemProps as AccordionItemProps } from "./Accordion";

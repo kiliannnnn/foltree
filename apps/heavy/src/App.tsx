@@ -4,6 +4,7 @@ import Home from "./pages/Home";
 import Profile from "./pages/Profile";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import Components from "./pages/Components";
 import "./App.css";
 
 function App() {
@@ -29,6 +30,8 @@ function App() {
         return <About />;
       case "/contact":
         return <Contact />;
+      case "/components":
+        return <Components />;
       default:
         return <Home />;
     }
