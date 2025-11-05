@@ -10,11 +10,6 @@ import { isTauri, tauriInvoke } from "core";
 
 export type UsersPanelProps = {
   /**
-   * If true, show the Tauri/API mode selector. If omitted, it's shown when Tauri runtime is available.
-   * Set to false in web-only apps to hide the control.
-   */
-  showMode?: boolean;
-  /**
    * Optional controlled mode. If provided, UsersPanel will follow this value and call onModeChange when user toggles.
    */
   mode?: 'tauri' | 'api';
@@ -33,8 +28,8 @@ export const UsersPanel: Component<UsersPanelProps> = (props) => {
   const [name, setName] = createSignal("");
   const [email, setEmail] = createSignal("");
   const [error, setError] = createSignal("");
-  const showMode = typeof props.showMode === 'boolean' ? props.showMode : isTauri();
-  const initialMode: 'tauri' | 'api' = props.mode ?? (showMode ? (isTauri() ? 'tauri' : 'api') : 'api');
+  const showMode = isTauri();
+  const initialMode: 'tauri' | 'api' = props.mode ?? (isTauri() ? 'tauri' : 'api');
   const [internalMode, setInternalMode] = createSignal<'tauri' | 'api'>(initialMode);
   const mode = () => internalMode();
 

@@ -25,7 +25,7 @@ function App() {
 
       <div class="max-w-2xl mx-auto">
         <div class="mt-8">
-          <UsersPanel showMode={true} />
+          <UsersPanel />
         </div>
       </div>
     </div>
