@@ -83,9 +83,58 @@ export async function tauriInvoke<T>(cmd: string, args?: any): Promise<T> {
       return (window as any).__TAURI_INVOKE(cmd, args) as Promise<T>;
     }
   } catch (e) {
-    // ignore
+    // ignore and fall through to return false
   }
 
   const tauri = await import("@tauri-apps/api/core");
   return tauri.invoke<T>(cmd, args);
+}
+
+
+/**
+ * Detects whether the current runtime environment likely supports touch input.
+ *
+ * The detection is performed using several progressive checks:
+ * 1. If available, navigator.maxTouchPoints or navigator.msMaxTouchPoints (> 0) — reliable on many modern browsers.
+ * 2. Presence of the 'ontouchstart' property on the global window object — legacy check used by some browsers.
+ * 3. A CSS media query check for a coarse pointer via window.matchMedia('(pointer: coarse)') — helpful for touch-first devices.
+ *
+ * All checks are guarded by runtime-type checks (e.g., typeof navigator !== 'undefined') and wrapped in a try/catch to be safe in
+ * environments where these globals are absent (such as Node.js during server-side rendering). If an exception occurs or none of the
+ * checks indicate touch support, the function returns false.
+ *
+ * Remarks:
+ * - This function returns a best-effort heuristic. It can yield false positives (e.g., hybrid laptops with touch support disabled)
+ *   or false negatives (e.g., devices that expose touch APIs differently). Use it as a convenience check rather than a guarantee.
+ * - Safe to call in SSR contexts; it will simply return false when window/navigator are not available.
+ *
+ * @returns true if touch input is likely supported on the current device/environment; otherwise false.
+ *
+ * @example
+ * // Feature-guard interactive behavior for touch devices
+ * if (isTouchDevice()) {
+ *   enableTouchInteractions();
+ * } else {
+ *   enablePointerInteractions();
+ * }
+ *
+ * @public
+ */
+export function isTouchDevice(): boolean {
+  try {
+    if (typeof navigator !== 'undefined') {
+      const nav = navigator as any;
+      if (typeof nav.maxTouchPoints === 'number' && nav.maxTouchPoints > 0) return true;
+      if (typeof nav.msMaxTouchPoints === 'number' && nav.msMaxTouchPoints > 0) return true;
+    }
+
+    if (typeof window !== 'undefined') {
+      if ('ontouchstart' in window) return true;
+      if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return true;
+    }
+  } catch (e) {
+    // ignore and fall through to return false
+  }
+
+  return false;
 }

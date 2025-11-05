@@ -9,7 +9,9 @@
     "build": "vite build",
     "serve": "vite preview",
     "tauri": "tauri",
-    "tauri:dev": "tauri dev"
+    "tauri:dev": "tauri dev",
+    "tauri:dev:android": "tauri android dev",
+    "tauri:dev:ios": "tauri ios dev"
   },
   "license": "MIT",
   "dependencies": {

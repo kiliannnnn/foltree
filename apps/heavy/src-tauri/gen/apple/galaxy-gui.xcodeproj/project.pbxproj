@@ -339,8 +339,8 @@
 					"$(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME)",
 					"$(TOOLCHAIN_DIR)/usr/lib/swift-5.0/$(PLATFORM_NAME)",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.kilian.galaxy-gui;
-				PRODUCT_NAME = "galaxy-gui";
+				PRODUCT_BUNDLE_IDENTIFIER = com.kilian.galaxy;
+				PRODUCT_NAME = "galaxy";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALID_ARCHS = arm64;
@@ -444,8 +444,8 @@
 					"$(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME)",
 					"$(TOOLCHAIN_DIR)/usr/lib/swift-5.0/$(PLATFORM_NAME)",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.kilian.galaxy-gui;
-				PRODUCT_NAME = "galaxy-gui";
+				PRODUCT_BUNDLE_IDENTIFIER = com.kilian.galaxy;
+				PRODUCT_NAME = "galaxy";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALID_ARCHS = arm64;
