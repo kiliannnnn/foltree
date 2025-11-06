@@ -54,3 +54,4 @@ export const CardFigure: Component<{ children?: JSX.Element; class?: string }> =
 ) => <figure class={props.class ?? ""}>{props.children}</figure>;
 
 export default Card;
+

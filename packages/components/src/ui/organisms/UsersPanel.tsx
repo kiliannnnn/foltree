@@ -1,12 +1,75 @@
-import { Component, createSignal, onMount } from "solid-js";
-import { Input } from "../atoms/Input";
-import { Button } from "../atoms/Button";
-import { Badge } from "../atoms/Badge";
-import { UserList } from "../molecules/UserList";
-import { ModeTabs } from "../molecules/ModeTabs";
-import { FormRow } from "../molecules/FormRow";
-import type { User } from "../molecules/UserItem";
+import { Component, createSignal, onMount, JSX } from "solid-js";
 import { isTauri, tauriInvoke } from "core";
+
+// Minimal local UI pieces (inlined to avoid cross-imports)
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+};
+
+type InputProps = JSX.InputHTMLAttributes<HTMLInputElement> & { value?: string };
+const Input: Component<any> = (props) => {
+  return <input {...props} class={props.class ?? "input input-bordered w-full"} />;
+};
+
+const Button: Component<any> = (props) => {
+  return (
+    <button {...props} class={props.class ?? "btn"}>
+      {props.children}
+    </button>
+  );
+};
+
+const Badge: Component<any> = (props) => (
+  <span class={"badge " + (props.class ?? "")}>{props.children}</span>
+);
+
+const FormRow: Component<any> = (props) => (
+  <label class="flex flex-col">
+    {props.label && (
+      <span class="label-text text-sm mb-1">
+        {props.label} {props.required && <span class="text-error">*</span>}
+      </span>
+    )}
+    {props.children}
+  </label>
+);
+
+const ModeTabs: Component<any> = (props) => {
+  const set = (m: "tauri" | "api") => props.onChange && props.onChange(m);
+  return (
+    <div class="btn-group mb-4">
+      <button class={(props.mode === "tauri" ? "btn-active " : "") + "btn"} onClick={() => set("tauri")}>Tauri</button>
+      <button class={(props.mode === "api" ? "btn-active " : "") + "btn"} onClick={() => set("api")}>HTTP</button>
+    </div>
+  );
+};
+
+const UserList: Component<any> = (props) => {
+  const users: User[] = props.users ?? [];
+  return (
+    <div class="space-y-2">
+      {users.length === 0 ? (
+        <div class="text-sm text-base-content/60">No users</div>
+      ) : (
+        <ul class="menu bg-base-100 p-2 rounded-lg">
+          {users.map((u: User) => (
+            <li class="flex items-center justify-between">
+              <div>
+                <div class="font-medium">{u.name}</div>
+                <div class="text-sm text-base-content/60">{u.email}</div>
+              </div>
+              <div>
+                <button class="btn btn-ghost btn-sm" onClick={() => props.onDelete && props.onDelete(u.id)}>Delete</button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+};
 
 export type UsersPanelProps = {
   /**
@@ -145,11 +208,11 @@ export const UsersPanel: Component<UsersPanelProps> = (props) => {
 
             <form class="grid grid-cols-1 gap-4 mt-2" onSubmit={addUser}>
               <FormRow label="Name" required>
-                <Input value={name()} onInput={e => setName((e.target as HTMLInputElement).value)} placeholder="Full name" />
+                <Input value={name()} onInput={(e: Event) => setName((e.target as HTMLInputElement).value)} placeholder="Full name" />
               </FormRow>
 
               <FormRow label="Email" required>
-                <Input value={email()} onInput={e => setEmail((e.target as HTMLInputElement).value)} placeholder="you@example.com" type="email" />
+                <Input value={email()} onInput={(e: Event) => setEmail((e.target as HTMLInputElement).value)} placeholder="you@example.com" type="email" />
               </FormRow>
 
               <div class="flex justify-end">
