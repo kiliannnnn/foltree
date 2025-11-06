@@ -36,6 +36,7 @@
 
     "sync-env": "node scripts/sync-env.js",
     "update-template": "node scripts/update-template.js",
+    "generate:tw-classes": "node scripts/generate-tailwind-classes.js",
 
     "release:major": "standard-version --release-as major",
     "release:minor": "standard-version --release-as minor",
