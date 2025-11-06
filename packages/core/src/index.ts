@@ -1,3 +1,3 @@
-export * from "./classes/User";
-export * from "./utils";
-export * from "./stores/userStore";
+export * from "./classes/User.js";
+export * from "./utils.js";
+export * from "./stores/userStore.js";

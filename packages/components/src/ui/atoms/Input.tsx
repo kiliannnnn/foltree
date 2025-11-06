@@ -1,4 +1,4 @@
-import { Component, JSX } from "solid-js";
+import { Component } from "solid-js";
 
 export type InputProps = {
   value?: string;

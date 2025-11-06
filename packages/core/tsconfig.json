@@ -5,8 +5,9 @@
   "compilerOptions": {
     "outDir": "dist",
     "rootDir": "src",
-    "module": "ESNext",
+    "module": "NodeNext",
     "target": "ES2022",
-    "moduleResolution": "Node"
+    "moduleResolution": "NodeNext",
+    "moduleDetection": "force"
   }
 }

@@ -1,4 +1,4 @@
-import { generateId } from "../utils";
+import { generateId } from "../utils.js";
 import { User as IUser } from "types";
 
 export class User implements IUser {

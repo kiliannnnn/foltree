@@ -1,5 +1,15 @@
 import { Component, JSX, createContext, useContext } from "solid-js";
 
+// NOTE for Astro consumers:
+//
+// If you use this Accordion inside Astro islands, hydrate the parent Accordion
+// element as a single island (e.g. <Accordion client:load>) instead of adding
+// a client directive to each AccordionItem. Putting `client:load` on each item
+// creates separate islands for every item which isolates their runtime
+// contexts. That breaks expected native behaviors like radio-group handling
+// (inputs in separate islands won't uncheck each other). See the components
+// showcase pages for examples.
+
 type AccordionProps = {
   /** Unique name for radio-based accordion groups. If omitted a random one is generated. */
   name?: string;

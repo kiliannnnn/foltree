@@ -1,4 +1,4 @@
-import { User } from "../classes/User";
+import { User } from "../classes/User.js";
 import * as fs from "fs";
 import * as path from "path";
 
