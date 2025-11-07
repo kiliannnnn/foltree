@@ -1,8 +1,7 @@
 import { Component, createSignal } from "solid-js";
-import { Card, CardBody, CardTitle, Toggle, Input, Select, Button, Checkbox, Range, Progress } from "components";
+import { Card, CardBody, CardTitle, Toggle, Input, Select, Button, Checkbox, Range, Progress, Theme } from "components";
 
 export const Settings: Component = () => {
-  const [darkMode, setDarkMode] = createSignal(false);
   const [autoSync, setAutoSync] = createSignal(true);
   const [displayName, setDisplayName] = createSignal("Athlete");
   const [units, setUnits] = createSignal("metric");
@@ -10,7 +9,6 @@ export const Settings: Component = () => {
   const [saved, setSaved] = createSignal(false);
 
   function save() {
-    // pretend to persist
     setSaved(true);
     setTimeout(() => setSaved(false), 1500);
   }
@@ -29,7 +27,8 @@ export const Settings: Component = () => {
                 <div class="text-sm text-base-content/60">Use a dark theme to reduce eye strain.</div>
               </div>
               <div>
-                <Toggle checked={darkMode()} onChange={(e: any) => setDarkMode(e.target?.checked ?? !darkMode())} />
+                <Theme />
+                {/* <Toggle checked={darkMode()} onChange={(e: any) => setDarkMode(e.target?.checked ?? !darkMode())} /> */}
               </div>
             </div>
 

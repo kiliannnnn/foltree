@@ -66,8 +66,6 @@ export { Table } from "./Table";
 export type { TableProps, TableHeadProps, TableBodyProps, TableFootProps, TableRowProps, TableThProps, TableTdProps, TableSize } from "./Table";
 export { default as Textarea } from "./Textarea";
 export type { TextareaProps, TextareaSize, TextareaColor } from "./Textarea";
-export { ThemeController } from "./ThemeController";
-export type { ThemeControllerProps } from "./ThemeController";
 export { Toggle } from "./Toggle";
 export type { ToggleProps, ToggleSize, ToggleColor } from "./Toggle";
 export { Validator, ValidatorHint } from "./Validator";

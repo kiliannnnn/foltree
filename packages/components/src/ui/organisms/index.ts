@@ -22,3 +22,4 @@ export { Toast } from "./Toast";
 export type { ToastProps } from "./Toast";
 export { Timeline, TimelineItem } from "./Timeline";
 export type { TimelineProps, TimelineItemProps } from "./Timeline";
+export { Theme } from "./Theme";

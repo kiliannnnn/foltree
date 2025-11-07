@@ -1,7 +1,7 @@
 import { Component, JSX, For } from "solid-js";
 import { A } from "@solidjs/router";
 import RouteObserver from "../lib/RouteObserver";
-import { Icon, Footer } from "components";
+import { Icon, Footer, Theme } from "components";
 import { NAV_LINKS } from "../lib/links";
 
 type Props = { children: JSX.Element };
@@ -11,14 +11,14 @@ export const Main: Component<Props> = (props) => {
   <div class="min-h-screen bg-base-200 flex">
     <aside class="hidden sm:flex sm:flex-col p-3 gap-4 transition-all duration-200 sm:w-16 md:w-44 lg:w-56 xl:w-64 bg-base-100/60 backdrop-blur-md shadow-slate-700/10 sm:sticky sm:top-0 sm:h-screen">
       <div class="flex items-center gap-3 px-2">
-        <div class="avatar-placeholder w-10 h-10 rounded-full bg-primary/20 backdrop-brightness-95 flex items-center justify-center text-primary font-bold">G</div>
+        <Icon name="galaxy" class="w-8 h-8" />
         <div class="hidden md:block">
           <div class="font-bold text-lg">Galaxy</div>
         </div>
       </div>
 
       <nav class="flex-1 mt-4 overflow-y-auto pr-2">
-        <ul class="menu menu-vertical">
+        <ul class="menu menu-vertical p-0">
           <For each={NAV_LINKS}>{(link) => (
             <li>
               <A href={link.href} class="flex items-center gap-3 p-2" activeClass="active" end>
@@ -30,6 +30,8 @@ export const Main: Component<Props> = (props) => {
           )}</For>
         </ul>
       </nav>
+
+      <Theme />
 
       <div class="mt-auto text-sm text-base-content/60 hidden md:block px-2 opacity-80">
         v{(import.meta as any).env?.VITE_APP_VERSION ?? "dev"}
