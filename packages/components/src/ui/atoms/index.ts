@@ -6,6 +6,8 @@ export { Avatar, AvatarGroup } from "./Avatar";
 export type { AvatarProps, AvatarGroupProps } from "./Avatar";
 export { Badge } from "./Badge";
 export type { BadgeProps } from "./Badge";
+export { Icon } from "./Icon";
+export type { IconProps } from "./Icon";
 export { Button } from "./Button";
 export type { ButtonProps } from "./Button";
 export { Checkbox } from "./Checkbox";

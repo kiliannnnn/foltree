@@ -13,8 +13,6 @@ function App() {
   function updateRoute() {
     const hash = location.hash.replace(/^#/, "") || "/";
     setRoute(hash);
-    // scroll to top on route change
-    window.scrollTo?.(0, 0);
   }
 
   onMount(() => {

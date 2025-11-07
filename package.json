@@ -34,9 +34,10 @@
     "dev:heavy": "npm run tauri:dev -w heavy",
     "dev:light": "npm run dev -w light",
 
-    "sync-env": "node scripts/sync-env.js",
     "update-template": "node scripts/update-template.js",
-    "generate:tw-classes": "node scripts/generate-tailwind-classes.js",
+    "generate:env": "node scripts/sync-env.js",
+    "generate:classes": "node scripts/generate-tailwind-classes.js",
+    "generate:icons": "node scripts/generate-icons-manifest.js",
 
     "release:major": "standard-version --release-as major",
     "release:minor": "standard-version --release-as minor",
