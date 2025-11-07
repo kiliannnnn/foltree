@@ -1,5 +1,25 @@
 /* @refresh reload */
 import { render } from "solid-js/web";
-import App from "./App";
+import { Router, Route } from "@solidjs/router";
 
-render(() => <App />, document.getElementById("root") as HTMLElement);
+import App from "./App";
+import Home from "./pages/Home";
+import Profile from "./pages/Profile";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import Settings from "./pages/Settings";
+import NotFound from "./pages/NotFound";
+
+render(
+	() => (
+		<Router root={App}>
+			<Route path="/" component={Home} />
+			<Route path="/profile" component={Profile} />
+			<Route path="/about" component={About} />
+			<Route path="/contact" component={Contact} />
+			<Route path="/settings" component={Settings} />
+			<Route path="*" component={NotFound} />
+		</Router>
+	),
+	document.getElementById("root") as HTMLElement
+);
