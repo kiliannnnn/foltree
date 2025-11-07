@@ -1,6 +1,7 @@
-import { Component, JSX } from "solid-js";
+import { Component, JSX, For } from "solid-js";
 import { Icon } from "../components/icons/InlineIcon";
 import { Footer } from "components";
+import { NAV_LINKS } from "../lib/links";
 
 type Props = { children: JSX.Element };
 
@@ -17,37 +18,15 @@ export const Main: Component<Props> = (props) => {
         </div>
 
         <nav class="flex-1 mt-4 overflow-y-auto pr-2">
-            <ul class="menu menu-vertical">
-            <li>
-              <a href="#/" class="flex items-center gap-3 p-2">
-                <Icon name="home" />
-                <span class="hidden md:inline">Home</span>
-              </a>
-            </li>
-            <li>
-              <a href="#/profile" class="flex items-center gap-3 p-2">
-                <Icon name="person" />
-                <span class="hidden md:inline">Profile</span>
-              </a>
-            </li>
-            <li>
-              <a href="#/settings" class="flex items-center gap-3 p-2">
-                <Icon name="info" />
-                <span class="hidden md:inline">Settings</span>
-              </a>
-            </li>
-            <li>
-              <a href="#/about" class="flex items-center gap-3 p-2">
-                <Icon name="info" />
-                <span class="hidden md:inline">About</span>
-              </a>
-            </li>
-            <li>
-              <a href="#/contact" class="flex items-center gap-3 p-2">
-                <Icon name="mail" />
-                <span class="hidden md:inline">Contact</span>
-              </a>
-            </li>
+          <ul class="menu menu-vertical">
+            <For each={NAV_LINKS}>{(link) => (
+              <li>
+                <a href={link.href} class="flex items-center gap-3 p-2">
+                  <Icon name={link.icon} />
+                  <span class="hidden md:inline">{link.label}</span>
+                </a>
+              </li>
+            )}</For>
           </ul>
         </nav>
 
@@ -59,10 +38,11 @@ export const Main: Component<Props> = (props) => {
       {/* Dock for the smallest screens */}
       <div class="sm:hidden fixed bottom-4 left-4 right-4 bg-base-100/60 backdrop-blur-md rounded-xl p-2 z-40 shadow-lg">
         <div class="max-w-3xl mx-auto flex justify-around">
-          <a href="#/" class="btn btn-ghost btn-circle" aria-label="Home"><Icon name="home" /></a>
-          <a href="#/profile" class="btn btn-ghost btn-circle" aria-label="Profile"><Icon name="person" /></a>
-          <a href="#/settings" class="btn btn-ghost btn-circle" aria-label="Settings"><Icon name="info" /></a>
-          <a href="#/contact" class="btn btn-ghost btn-circle" aria-label="Contact"><Icon name="mail" /></a>
+          <For each={NAV_LINKS}>{(link) => (
+            link.showInDock !== false && (
+              <a href={link.href} class="btn btn-ghost btn-circle" aria-label={link.label}><Icon name={link.icon} /></a>
+            )
+          )}</For>
         </div>
       </div>
 
