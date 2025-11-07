@@ -4,7 +4,7 @@ import Home from "./pages/Home";
 import Profile from "./pages/Profile";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-import Components from "./pages/Components";
+import Settings from "./pages/Settings";
 import "./App.css";
 
 function App() {
@@ -26,12 +26,12 @@ function App() {
     switch (route()) {
       case "/profile":
         return <Profile />;
+      case "/settings":
+        return <Settings />;
       case "/about":
         return <About />;
       case "/contact":
         return <Contact />;
-      case "/components":
-        return <Components />;
       default:
         return <Home />;
     }

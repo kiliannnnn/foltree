@@ -1,4 +1,5 @@
 import { Component, createSignal } from "solid-js";
+import { Card, CardBody, CardTitle, Avatar, Badge } from "components";
 
 export const Profile: Component = () => {
   const [name] = createSignal("Kilian Example");
@@ -6,13 +7,68 @@ export const Profile: Component = () => {
 
   return (
     <div>
-      <h1 class="text-2xl font-bold mb-4">Profile</h1>
-      <div class="card bg-base-100 shadow p-4">
-        <div class="grid grid-cols-1 gap-2">
-          <div><strong>Name:</strong> {name()}</div>
-          <div><strong>Email:</strong> {email()}</div>
+      <header class="flex items-center gap-4 mb-6">
+        <Avatar class="w-16 h-16">K</Avatar>
+        <div>
+          <h1 class="text-2xl font-bold">{name()}</h1>
+          <div class="flex items-center gap-2 mt-1">
+            <Badge class="badge">Pro</Badge>
+            <span class="text-sm text-base-content/60">{email()}</span>
+          </div>
         </div>
-      </div>
+      </header>
+
+      <section class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <Card class="bg-base-100 shadow md:col-span-2">
+          <CardBody>
+            <CardTitle>Overview</CardTitle>
+            <p class="text-base-content/70">Personal stats, recent activity and account settings at a glance.</p>
+
+            <div class="mt-4">
+              <h3 class="text-sm text-base-content/60 mb-2">Recent activity</h3>
+              <ul class="space-y-2">
+                <li class="flex items-center justify-between p-3 bg-base-200 rounded-md">
+                  <div>
+                    <div class="font-medium">Evening Ride</div>
+                    <div class="text-sm text-base-content/60">12 km — 38 min</div>
+                  </div>
+                  <div class="text-sm font-semibold">🔥 420 kcal</div>
+                </li>
+                <li class="flex items-center justify-between p-3 bg-base-200 rounded-md">
+                  <div>
+                    <div class="font-medium">Strength training</div>
+                    <div class="text-sm text-base-content/60">45 min</div>
+                  </div>
+                  <div class="text-sm font-semibold">🏋️ 300 kcal</div>
+                </li>
+              </ul>
+            </div>
+          </CardBody>
+        </Card>
+
+        <Card class="bg-base-100 shadow">
+          <CardBody>
+            <CardTitle>Stats</CardTitle>
+            <div class="mt-2 grid grid-cols-1 gap-2">
+              <div class="p-3 bg-base-200 rounded-md">
+                <div class="text-sm text-base-content/60">Steps</div>
+                <div class="text-xl font-semibold">8,320</div>
+                <div class="text-xs text-base-content/50">Today</div>
+              </div>
+              <div class="p-3 bg-base-200 rounded-md">
+                <div class="text-sm text-base-content/60">Calories</div>
+                <div class="text-xl font-semibold">1,420 kcal</div>
+                <div class="text-xs text-base-content/50">Burned</div>
+              </div>
+              <div class="p-3 bg-base-200 rounded-md">
+                <div class="text-sm text-base-content/60">Sleep</div>
+                <div class="text-xl font-semibold">7h 12m</div>
+                <div class="text-xs text-base-content/50">Last night</div>
+              </div>
+            </div>
+          </CardBody>
+        </Card>
+      </section>
     </div>
   );
 };
