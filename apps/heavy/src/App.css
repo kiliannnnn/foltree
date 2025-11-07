@@ -90,3 +90,11 @@ In order to avoid warnings in this file, create a settings.json in .vscode folde
 	--depth: 1;
 	--noise: 1;
 }
+
+/* default: show outline, hide filled */
+.icon_filled { display: none !important; }
+.icon_outline { display: inline-block !important; }
+
+/* when parent gets an "active" class (router activeClass), swap visibility */
+.active .icon_filled { display: inline-block !important; }
+.active .icon_outline { display: none !important; }

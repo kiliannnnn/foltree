@@ -3,7 +3,7 @@ export type NavLink = {
   href: string;
   label: string;
   icon: string;
-  iconFilled?: string;
+  iconFilled: string;
   showInDock?: boolean;
 };
 
