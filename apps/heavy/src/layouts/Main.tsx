@@ -1,8 +1,9 @@
 import { Component, JSX, For } from "solid-js";
 import { A } from "@solidjs/router";
 import RouteObserver from "../lib/RouteObserver";
-import { Icon, Footer, Theme } from "components";
+import { Icon, Footer, Theme, LanguageSwitcher } from "components";
 import { NAV_LINKS } from "../lib/links";
+import { t, currentLocale, setLocale } from "../i18n";
 
 type Props = { children: JSX.Element };
 
@@ -24,17 +25,24 @@ export const Main: Component<Props> = (props) => {
               <A href={link.href} class="flex items-center gap-3 p-2" activeClass="active" end>
                 <Icon class="icon_outline" name={link.icon} />
                 <Icon class="icon_filled" name={link.iconFilled} />
-                <span class="hidden md:inline">{link.label}</span>
+                <span class="hidden md:inline">{t(`nav.${link.key}`) ?? link.label}</span>
               </A>
             </li>
           )}</For>
         </ul>
       </nav>
 
-      <Theme />
-
       <div class="mt-auto text-sm text-base-content/60 hidden md:block px-2 opacity-80">
-        v{(import.meta as any).env?.VITE_APP_VERSION ?? "dev"}
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center gap-2">
+              <LanguageSwitcher value={currentLocale()} onChange={(l) => setLocale(l as any)} />
+            <Theme />
+          </div>
+
+          <div class="text-xs opacity-80">
+            {t("version.prefix") ?? "v"}{(import.meta as any).env?.VITE_APP_VERSION ?? "dev"}
+          </div>
+        </div>
       </div>
     </aside>
 

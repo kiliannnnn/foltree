@@ -23,3 +23,5 @@ export type { ToastProps } from "./Toast";
 export { Timeline, TimelineItem } from "./Timeline";
 export type { TimelineProps, TimelineItemProps } from "./Timeline";
 export { Theme } from "./Theme";
+export { LanguageSwitcher } from "./LanguageSwitcher";
+export type { LanguageSwitcherProps, LanguageOption } from "./LanguageSwitcher";

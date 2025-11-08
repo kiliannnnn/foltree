@@ -9,36 +9,31 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "npm run build -w types && npm run build -w core && npm run build -w components && npm run build -w terminal && npm run build -w server && npm run build -w heavy && npm run build -w light",
-    "build:apps": "npm run build -w terminal && npm run build -w server && npm run build -w heavy && npm run build -w light",
-    "build:packages": "npm run build -w types && npm run build -w core && npm run build -w components",
-    "build:server": "tsc -b apps/server/tsconfig.json",
-    "build:heavy": "tsc -b apps/heavy/tsconfig.json",
-    "build:light": "tsc -b apps/light/tsconfig.json",
-    "build:terminal": "tsc -b apps/terminal/tsconfig.json",
-    "build:types": "tsc -b packages/types/tsconfig.json",
-    "build:core": "tsc -b packages/core/tsconfig.json",
-    "build:components": "tsc -b packages/components/tsconfig.json",
-
+    "build": "node scripts/sync-env.js && npm run build -w types && node scripts/generate-tailwind-classes.js && npm run build -w core && node scripts/generate-icons-manifest.js && npm run build -w components && npm run build -w terminal && npm run build -w server && npm run build -w heavy && npm run build -w light",
+    "build:apps": "node scripts/sync-env.js && npm run build -w terminal && npm run build -w server && npm run build -w heavy && npm run build -w light",
+    "build:packages": "node scripts/sync-env.js && npm run build -w types && node scripts/generate-tailwind-classes.js && npm run build -w core && node scripts/generate-icons-manifest.js && npm run build -w components",
+    "build:server": "npm run build -w server",
+    "build:heavy": "npm run build -w heavy",
+    "build:light": "npm run build -w light",
+    "build:terminal": "npm run build -w terminal",
+    "build:types": "npm run build -w types",
+    "build:core": "node scripts/generate-tailwind-classes.js &&npm run build -w core",
+    "build:components": "node scripts/generate-icons-manifest.js && npm run build:watch -w components",
     "clean": "rimraf ./packages/**/dist ./apps/**/dist",
-
     "pkgmac": "npm run pkgmac -w terminal && npm run tauri build -w heavy",
     "pkgwin": "npm run pkgwin -w terminal && npm run tauri build -w heavy",
     "pkglinux": "npm run pkglinux -w terminal && npm run tauri build -w heavy",
     "pkgandroid": "npm run tauri android build -w heavy",
     "pkgios": "npm run tauri ios build -w heavy",
-
     "dev": "npm run dev -w server && npm run tauri:dev -w heavy && npm run dev -w light",
     "dev:terminal": "npm run dev:run -w terminal",
     "dev:server": "npm run dev -w server",
     "dev:heavy": "npm run tauri:dev -w heavy",
     "dev:light": "npm run dev -w light",
-
     "update-template": "node scripts/update-template.js",
     "generate:env": "node scripts/sync-env.js",
     "generate:classes": "node scripts/generate-tailwind-classes.js",
     "generate:icons": "node scripts/generate-icons-manifest.js",
-
     "release:major": "standard-version --release-as major",
     "release:minor": "standard-version --release-as minor",
     "release:patch": "standard-version --release-as patch"
@@ -50,9 +45,12 @@
   "devDependencies": {
     "nodemon": "^3.1.10",
     "rimraf": "^6.0.1",
+    "standard-version": "^9.5.0",
     "ts-node": "^10.9.2",
     "tsx": "^4.20.3",
-    "typescript": "^5.9.2",
-    "standard-version": "^9.5.0"
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "@solid-primitives/i18n": "^2.2.1"
   }
 }
