@@ -32,14 +32,18 @@ export const Main: Component<Props> = (props) => {
         </ul>
       </nav>
 
-      <div class="mt-auto text-sm text-base-content/60 hidden md:block px-2 opacity-80">
+      <div class="mt-auto text-sm px-2 opacity-80">
         <div class="flex flex-col gap-2">
-          <div class="flex items-center gap-2">
-              <LanguageSwitcher value={currentLocale} onChange={(l) => setLocale(l as any)} />
+          <div class="flex items-center gap-3 flex-col md:flex-row">
+            <LanguageSwitcher
+              value={currentLocale}
+              onChange={(l) => setLocale(l as any)}
+              class="px-0"
+            />
             <Theme />
           </div>
 
-          <div class="text-xs opacity-80">
+          <div class="hidden md:block text-xs opacity-80">
             {t("version.prefix") ?? "v"}{(import.meta as any).env?.VITE_APP_VERSION ?? "dev"}
           </div>
         </div>

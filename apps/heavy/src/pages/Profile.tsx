@@ -31,16 +31,16 @@ export const Profile: Component = () => {
                 <li class="flex items-center justify-between p-3 bg-base-200 rounded-md">
                   <div>
                     <div class="font-medium">{t('activity.eveningRide')}</div>
-                    <div class="text-sm text-base-content/60">12 km — 38 min</div>
+                    <div class="text-sm text-base-content/60">{t('activity.eveningRideDetail')}</div>
                   </div>
-                  <div class="text-sm font-semibold">🔥 420 kcal</div>
+                  <div class="text-sm font-semibold">{t('activity.eveningRideCalories')}</div>
                 </li>
                 <li class="flex items-center justify-between p-3 bg-base-200 rounded-md">
                   <div>
                     <div class="font-medium">{t('activity.strengthTraining')}</div>
-                    <div class="text-sm text-base-content/60">45 min</div>
+                    <div class="text-sm text-base-content/60">{t('activity.strengthTrainingDetail')}</div>
                   </div>
-                  <div class="text-sm font-semibold">🏋️ 300 kcal</div>
+                  <div class="text-sm font-semibold">{t('activity.strengthTrainingCalories')}</div>
                 </li>
               </ul>
             </div>
@@ -54,17 +54,17 @@ export const Profile: Component = () => {
               <div class="p-3 bg-base-200 rounded-md">
                 <div class="text-sm text-base-content/60">{t('label.steps')}</div>
                 <div class="text-xl font-semibold">8,320</div>
-                <div class="text-xs text-base-content/50">Today</div>
+                <div class="text-xs text-base-content/50">{t('label.today')}</div>
               </div>
               <div class="p-3 bg-base-200 rounded-md">
                 <div class="text-sm text-base-content/60">{t('label.calories')}</div>
                 <div class="text-xl font-semibold">1,420 kcal</div>
-                <div class="text-xs text-base-content/50">Burned</div>
+                <div class="text-xs text-base-content/50">{t('label.burned')}</div>
               </div>
               <div class="p-3 bg-base-200 rounded-md">
                 <div class="text-sm text-base-content/60">{t('label.sleep')}</div>
                 <div class="text-xl font-semibold">7h 12m</div>
-                <div class="text-xs text-base-content/50">Last night</div>
+                <div class="text-xs text-base-content/50">{t('label.lastNight')}</div>
               </div>
             </div>
           </CardBody>

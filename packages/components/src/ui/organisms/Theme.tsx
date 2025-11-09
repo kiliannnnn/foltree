@@ -5,10 +5,53 @@ export function Theme() {
   const themeToggleId = `themeToggle-${Math.random().toString(36).slice(2, 10)}`;
   const [checked, setChecked] = createSignal(false);
 
+  const THEME_KEY = 'theme'; // base theme name (e.g. 'galaxy')
+  const VARIANT_KEY = 'theme-variant'; // 'light' | 'dark'
+
+  function composeFullTheme(base: string | null, variant: string | null) {
+    const b = base ?? null;
+    const v = variant ?? null;
+    if (!b || b === 'default') {
+      return v ?? 'light';
+    }
+    return `${b}-${v ?? 'light'}`;
+  }
+
   const syncTheme = () => {
-    const currentTheme = localStorage.getItem("theme") || "light";
-    document.documentElement.setAttribute("data-theme", currentTheme);
-    setChecked(currentTheme === "dark");
+    try {
+      let base = localStorage.getItem(THEME_KEY);
+      let variant = localStorage.getItem(VARIANT_KEY);
+
+      if (!variant && base && base.includes('-')) {
+        const parts = base.split('-');
+        variant = parts.pop() ?? 'light';
+        base = parts.join('-') || 'default';
+      }
+
+      if (!variant && base && (base === 'light' || base === 'dark')) {
+        variant = base;
+        base = 'default';
+      }
+
+      if (!base && !variant) {
+        const attr = document.documentElement.getAttribute('data-theme') || 'light';
+        if (attr.includes('-')) {
+          const p = attr.split('-');
+          variant = p.pop() ?? 'light';
+          base = p.join('-') || 'default';
+        } else {
+          variant = attr;
+          base = 'default';
+        }
+      }
+
+      const full = composeFullTheme(base, variant);
+      document.documentElement.setAttribute('data-theme', full);
+      setChecked((variant ?? 'light') === 'dark');
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'light');
+      setChecked(false);
+    }
   };
 
   onMount(() => {
@@ -26,10 +69,37 @@ export function Theme() {
 
   function handleChange(e: HandleChangeEvent) {
     const isDark = e.target.checked;
-    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-    setChecked(isDark);
-    window.dispatchEvent(new Event("storage"));
+    try {
+      let base = localStorage.getItem(THEME_KEY);
+      let variant = localStorage.getItem(VARIANT_KEY);
+
+      if (base && base.includes('-') && !variant) {
+        const parts = base.split('-');
+        variant = parts.pop() ?? (isDark ? 'dark' : 'light');
+        base = parts.join('-') || 'default';
+      }
+
+      if (!variant && base && (base === 'light' || base === 'dark')) {
+        variant = base;
+        base = 'default';
+      }
+
+      if (!base) base = 'default';
+      const newVariant = isDark ? 'dark' : 'light';
+
+      try { localStorage.setItem(THEME_KEY, base); } catch (e) {}
+      try { localStorage.setItem(VARIANT_KEY, newVariant); } catch (e) {}
+
+      const full = composeFullTheme(base, newVariant);
+      document.documentElement.setAttribute('data-theme', full);
+      setChecked(isDark);
+      window.dispatchEvent(new Event('storage'));
+    } catch (err) {
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      try { localStorage.setItem(VARIANT_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      setChecked(isDark);
+      window.dispatchEvent(new Event('storage'));
+    }
   }
 
   return (
@@ -57,10 +127,10 @@ export function Theme() {
       {/* moon icon */}
       {/* <Icon
         name="moon"
-        class="swap-on h-7 w-7 sm:h-10 sm:w-10 fill-current dark:fill-base-100"
+        class="swap-on h-7 w-7 sm:h-10 sm:w-10 fill-current dark:fill-base-100 p-1"
       /> */}
       <svg
-        class="swap-on h-7 w-7 sm:h-10 sm:w-10 fill-current"
+        class="swap-on h-7 w-7 sm:h-10 sm:w-10 fill-current p-1"
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24">
         <path

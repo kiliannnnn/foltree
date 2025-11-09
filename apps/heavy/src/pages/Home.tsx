@@ -37,19 +37,19 @@ export const Home: Component = () => {
 
             <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
               <div class="p-3 bg-base-200 rounded-lg">
-                <div class="text-sm text-base-content/60">Calories</div>
+                <div class="text-sm text-base-content/60">{t('label.calories')}</div>
                 <div class="text-xl font-bold">1,420 kcal</div>
               </div>
               <div class="p-3 bg-base-200 rounded-lg">
-                <div class="text-sm text-base-content/60">Steps</div>
+                <div class="text-sm text-base-content/60">{t('label.steps')}</div>
                 <div class="text-xl font-bold">8,320</div>
               </div>
               <div class="p-3 bg-base-200 rounded-lg">
-                <div class="text-sm text-base-content/60">Sleep</div>
+                <div class="text-sm text-base-content/60">{t('label.sleep')}</div>
                 <div class="text-xl font-bold">7h 12m</div>
               </div>
               <div class="p-3 bg-base-200 rounded-lg">
-                <div class="text-sm text-base-content/60">Active min</div>
+                <div class="text-sm text-base-content/60">{t('label.activeMin')}</div>
                 <div class="text-xl font-bold">42</div>
               </div>
             </div>
@@ -84,23 +84,23 @@ export const Home: Component = () => {
               <li class="flex items-center justify-between p-3 bg-base-200 rounded-md">
                 <div>
                   <div class="font-medium">{t('activity.morningRun')}</div>
-                  <div class="text-sm text-base-content/60">5.2 km — 28 min</div>
+                  <div class="text-sm text-base-content/60">{t('activity.morningRunDetail')}</div>
                 </div>
-                <div class="text-sm font-semibold">🔥 340 kcal</div>
+                <div class="text-sm font-semibold">{t('activity.morningRunCalories')}</div>
               </li>
               <li class="flex items-center justify-between p-3 bg-base-200 rounded-md">
                 <div>
                   <div class="font-medium">{t('activity.hiit')}</div>
-                  <div class="text-sm text-base-content/60">20 min</div>
+                  <div class="text-sm text-base-content/60">{t('activity.hiitDetail')}</div>
                 </div>
-                <div class="text-sm font-semibold">🔥 260 kcal</div>
+                <div class="text-sm font-semibold">{t('activity.hiitCalories')}</div>
               </li>
               <li class="flex items-center justify-between p-3 bg-base-200 rounded-md">
                 <div>
                   <div class="font-medium">{t('activity.yoga')}</div>
-                  <div class="text-sm text-base-content/60">45 min — Relaxing stretch</div>
+                  <div class="text-sm text-base-content/60">{t('activity.yogaDetail')}</div>
                 </div>
-                <div class="text-sm font-semibold">✨ Recovery</div>
+                <div class="text-sm font-semibold">{t('activity.recovery')}</div>
               </li>
             </ul>
           </CardBody>

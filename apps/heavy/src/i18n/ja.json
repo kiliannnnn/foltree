@@ -102,4 +102,33 @@
   "settings.saveButton": "変更を保存",
   "settings.resetButton": "リセット",
   "settings.savedText": "保存されました ✓"
+  ,
+  "settings.language.title": "言語",
+  "settings.language.defaultLabel": "デフォルトの言語",
+  "settings.language.defaultDescription": "アプリのデフォルト言語を選択してください。",
+  "settings.language.option.en": "English",
+  "settings.language.option.fr": "Français",
+  "settings.language.option.es": "Español",
+  "settings.language.option.ja": "日本語",
+
+  "settings.appearance.themeTitle": "テーマ",
+  "settings.appearance.defaultThemeLabel": "デフォルトのテーマ",
+  "settings.appearance.defaultThemeDescription": "デフォルトのテーマを設定します（クイック切替は残ります）。",
+  "settings.options.light": "ライト",
+  "settings.options.dark": "ダーク"
+
+  ,
+  "activity.morningRunDetail": "5.2 km — 28 分",
+  "activity.morningRunCalories": "🔥 340 kcal",
+  "activity.hiitDetail": "20 分",
+  "activity.hiitCalories": "🔥 260 kcal",
+  "activity.yogaDetail": "45 分 — リラックスストレッチ",
+  "activity.recovery": "✨ 回復",
+
+  "activity.eveningRideDetail": "12 km — 38 分",
+  "activity.eveningRideCalories": "🔥 420 kcal",
+  "activity.strengthTrainingDetail": "45 分",
+  "activity.strengthTrainingCalories": "🏋️ 300 kcal",
+
+  "label.kcal": "kcal"
 }

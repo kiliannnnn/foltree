@@ -102,6 +102,35 @@
   "settings.saveButton": "Save changes",
   "settings.resetButton": "Reset",
   "settings.savedText": "Saved ✓"
+  ,
+  "settings.language.title": "Language",
+  "settings.language.defaultLabel": "Default language",
+  "settings.language.defaultDescription": "Choose the default language for the app.",
+  "settings.language.option.en": "English",
+  "settings.language.option.fr": "Français",
+  "settings.language.option.es": "Español",
+  "settings.language.option.ja": "日本語",
+
+  "settings.appearance.themeTitle": "Theme",
+  "settings.appearance.defaultThemeLabel": "Default theme",
+  "settings.appearance.defaultThemeDescription": "Set the default theme (does not remove the quick toggle).",
+  "settings.options.light": "Light",
+  "settings.options.dark": "Dark"
+
+  ,
+  "activity.morningRunDetail": "5.2 km — 28 min",
+  "activity.morningRunCalories": "🔥 340 kcal",
+  "activity.hiitDetail": "20 min",
+  "activity.hiitCalories": "🔥 260 kcal",
+  "activity.yogaDetail": "45 min — Relaxing stretch",
+  "activity.recovery": "✨ Recovery",
+
+  "activity.eveningRideDetail": "12 km — 38 min",
+  "activity.eveningRideCalories": "🔥 420 kcal",
+  "activity.strengthTrainingDetail": "45 min",
+  "activity.strengthTrainingCalories": "🏋️ 300 kcal",
+
+  "label.kcal": "kcal"
 }
 
 

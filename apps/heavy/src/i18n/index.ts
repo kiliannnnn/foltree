@@ -4,23 +4,29 @@ import en from "./en.json";
 
 export type Locale = "en" | "fr" | "es" | "ja";
 
-const [locale, setLocale] = createSignal<Locale>("en");
+const getInitialLocale = (): Locale => {
+  try {
+    const stored = (typeof localStorage !== 'undefined') ? (localStorage.getItem('locale') as Locale | null) : null;
+    return (stored as Locale) ?? 'en';
+  } catch (e) {
+    return 'en';
+  }
+};
+
+const [locale, setLocale] = createSignal<Locale>(getInitialLocale());
 
 async function fetchDictionary(l: Locale) {
   const mod = await import(`./${l}.json`);
-  // handle default export when bundlers return module with default
   const raw = (mod && (mod as any).default) ?? mod;
   return i18n.flatten(raw as any);
 }
 
-// initial dictionary (included in bundle)
 const initial = i18n.flatten(en as any);
 
 const [dict] = createResource<ReturnType<typeof i18n.flatten>, Locale>(locale, fetchDictionary, {
   initialValue: initial,
 });
 
-// translator memo that resolves templates by default
 const translator = createMemo(() => {
   return i18n.translator(() => dict(), i18n.resolveTemplate);
 });
