@@ -19,21 +19,27 @@
     "build:types": "npm run build -w types",
     "build:core": "node scripts/generate-tailwind-classes.js &&npm run build -w core",
     "build:components": "node scripts/generate-icons-manifest.js && npm run build:watch -w components",
+
     "clean": "rimraf ./packages/**/dist ./apps/**/dist",
+
     "pkgmac": "npm run pkgmac -w terminal && npm run tauri build -w heavy",
     "pkgwin": "npm run pkgwin -w terminal && npm run tauri build -w heavy",
     "pkglinux": "npm run pkglinux -w terminal && npm run tauri build -w heavy",
     "pkgandroid": "npm run tauri android build -w heavy",
     "pkgios": "npm run tauri ios build -w heavy",
+
     "dev": "npm run dev -w server && npm run tauri:dev -w heavy && npm run dev -w light",
     "dev:terminal": "npm run dev:run -w terminal",
     "dev:server": "npm run dev -w server",
     "dev:heavy": "npm run tauri:dev -w heavy",
     "dev:light": "npm run dev -w light",
+
     "update-template": "node scripts/update-template.js",
+    "scan-translations": "node scripts/scan-translations.js --open --vscode",
     "generate:env": "node scripts/sync-env.js",
     "generate:classes": "node scripts/generate-tailwind-classes.js",
     "generate:icons": "node scripts/generate-icons-manifest.js",
+
     "release:major": "standard-version --release-as major",
     "release:minor": "standard-version --release-as minor",
     "release:patch": "standard-version --release-as patch"
