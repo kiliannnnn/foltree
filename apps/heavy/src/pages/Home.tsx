@@ -1,6 +1,6 @@
 import { Component } from "solid-js";
 import { t } from "../i18n";
-import { Card, CardBody, CardTitle } from "components";
+import { Card, CardBody, CardTitle, Tooltip } from "components";
 import { RadialProgress } from "components";
 import { Progress } from "components";
 
@@ -61,9 +61,13 @@ export const Home: Component = () => {
           <CardBody class="p-4">
             <CardTitle>{t('home.nextWorkoutTitle')}</CardTitle>
             <div class="text-sm text-base-content/60 mb-2">{t('home.nextWorkoutSubtitle')}</div>
-            <div class="flex items-center gap-3">
-              <button class="btn btn-primary btn-sm">{t('button.start')}</button>
-              <button class="btn btn-ghost btn-sm">{t('button.schedule')}</button>
+              <div class="flex items-center gap-3">
+              <Tooltip tip={t('button.start') as string}>
+                <button class="btn btn-primary btn-sm">{t('button.start')}</button>
+              </Tooltip>
+              <Tooltip tip={t('button.schedule') as string}>
+                <button class="btn btn-ghost btn-sm">{t('button.schedule')}</button>
+              </Tooltip>
             </div>
           </CardBody>
         </Card>

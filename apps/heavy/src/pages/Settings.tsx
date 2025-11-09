@@ -1,5 +1,5 @@
 import { Component, createSignal, onMount, onCleanup } from "solid-js";
-import { Card, CardBody, CardTitle, Toggle, Input, Select, Button, Range, Progress } from "components";
+import { Card, CardBody, CardTitle, Toggle, Input, Select, Button, Range, Progress, Tooltip } from "components";
 import { t, currentLocale, setLocale } from "../i18n";
 
 type ThemeSelection = string;
@@ -169,8 +169,14 @@ export const Settings: Component = () => {
       </div>
 
       <div class="mt-6 flex items-center gap-3">
-        <Button class="btn btn-primary" onClick={save}>{t('settings.saveButton')}</Button>
-        <Button class="btn btn-ghost" onClick={() => { setDisplayName('Athlete'); setUnits('metric'); setDailyGoal(8000); }}>{t('settings.resetButton')}</Button>
+        <Tooltip tip={t('settings.saveButton') as string}>
+          <Button class="btn btn-primary" onClick={save}>{t('settings.saveButton')}</Button>
+        </Tooltip>
+
+        <Tooltip tip={t('settings.resetButton') as string}>
+          <Button class="btn btn-ghost" onClick={() => { setDisplayName('Athlete'); setUnits('metric'); setDailyGoal(8000); }}>{t('settings.resetButton')}</Button>
+        </Tooltip>
+
         {saved() && <div class="text-sm text-success">{t('settings.savedText')}</div>}
       </div>
     </div>

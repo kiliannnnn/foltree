@@ -94,7 +94,19 @@ async function main() {
   }
 
   // Fallback: keep some common component classes to be safe
-  ['badge', 'btn', 'input', 'select', 'textarea', 'avatar', 'indicator', 'card'].forEach(c => classSet.add(c));
+  ['badge', 'btn', 'input', 'select', 'textarea', 'avatar', 'indicator', 'card',
+   // tooltip helpers: base, placements, state, content and color variants
+   'tooltip', 'tooltip-top', 'tooltip-right', 'tooltip-bottom', 'tooltip-left', 'tooltip-open', 'tooltip-content',
+   'tooltip-primary','tooltip-secondary','tooltip-accent','tooltip-info','tooltip-success','tooltip-warning','tooltip-error','tooltip-neutral'
+  ].forEach(c => classSet.add(c));
+
+  // Also include responsive visibility utilities used by Tooltip: hidden and prefix:block/prefix:hidden
+  const prefixes = ['sm', 'md', 'lg', 'xl', '2xl'];
+  classSet.add('hidden');
+  prefixes.forEach(p => {
+    classSet.add(`${p}:block`);
+    classSet.add(`${p}:hidden`);
+  });
 
   const content = `<div style="display:none" class="${[...classSet].join(' ')}"></div>`;
   await fs.mkdir(outDir, { recursive: true });
