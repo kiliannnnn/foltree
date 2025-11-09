@@ -35,7 +35,7 @@ export const Main: Component<Props> = (props) => {
       <div class="mt-auto text-sm text-base-content/60 hidden md:block px-2 opacity-80">
         <div class="flex flex-col gap-2">
           <div class="flex items-center gap-2">
-              <LanguageSwitcher value={currentLocale()} onChange={(l) => setLocale(l as any)} />
+              <LanguageSwitcher value={currentLocale} onChange={(l) => setLocale(l as any)} />
             <Theme />
           </div>
 
