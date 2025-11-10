@@ -1,4 +1,4 @@
-import { supabase } from '@/lib/supabase';
+import { supabase } from 'core';
 import { sequence } from "astro:middleware";
 import type { APIContext } from 'astro';
 import { getLangFromUrl, useTranslationsRoute } from "@/i18n/utils";
@@ -7,7 +7,9 @@ interface NextFunction {
     (): Promise<Response>;
 }
 
-const adminWhitelist = import.meta.env.ADMIN_WHITELIST.split(',');
+const adminWhitelist = import.meta.env?.ADMIN_WHITELIST
+    ? import.meta.env.ADMIN_WHITELIST.split(',').map((s: string) => s.trim()).filter(Boolean)
+    : [];
 
 async function status({ url, rewrite }: APIContext, next: NextFunction): Promise<Response> {
     const response = await next();

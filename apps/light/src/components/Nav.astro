@@ -2,7 +2,7 @@
 import { getLangFromUrl, useTranslations, useTranslationsRoute } from "@/i18n/utils";
 import { Icon } from 'astro-icon/components';
 import { getNavLinks } from '@/lib/links';
-import { resolveIconName } from '@/lib/utils';
+import { resolveIconName } from 'core';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);

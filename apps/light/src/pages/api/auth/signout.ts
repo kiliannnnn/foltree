@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { supabase } from "@/lib/supabase";
+import { supabase } from "core";
 
 export const GET: APIRoute = async ({ cookies, redirect }) => {
     if (!supabase) {

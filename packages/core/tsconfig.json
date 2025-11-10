@@ -8,6 +8,7 @@
     "module": "NodeNext",
     "target": "ES2022",
     "moduleResolution": "NodeNext",
-    "moduleDetection": "force"
+    "moduleDetection": "force",
+    "types": ["node", "vite/client", "types"]
   }
 }
