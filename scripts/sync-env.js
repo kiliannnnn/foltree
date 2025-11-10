@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 /*
-  sync-env.js
-  Copy only required env keys from repo root .env into workspace/package .env files.
+sync-env.js
+Copy only required env keys from repo root .env into workspace/package .env files.
 
-  Behavior:
-  - Reads repository root .env and parses key=value lines (ignores comments and blank lines)
-  - Reads `workspaces` from root package.json (supports simple globs like "packages/*")
-  - For each discovered workspace directory, scans textual files for occurrences of each key name
-    (searches only common source file extensions to avoid binaries)
-  - Writes a .env file into the workspace directory containing only the keys used there
-    (skips writing if there would be no keys)
+Behavior:
+- Reads repository root .env and parses key=value lines (ignores comments and blank lines)
+- Reads `workspaces` from root package.json (supports simple globs like "packages/*")
+- For each discovered workspace directory, scans textual files for occurrences of each key name
+(searches only common source file extensions to avoid binaries)
+- Writes a .env file into the workspace directory containing only the keys used there
+(skips writing if there would be no keys)
 
-  Usage: run from repo root: `node scripts/sync-env.js` or `npm run sync-env`
+Usage: run from repo root: `node scripts/sync-env.js` or `npm run sync-env`
 */
 
 import fs from "fs";
@@ -57,7 +57,7 @@ function listWorkspaceDirs(workspacePatterns) {
 function scanFilesForKeys(dir, keys) {
   const exts = new Set(['.js', '.ts', '.tsx', '.jsx', '.rs', '.astro', '.html', '.css', '.json', '.mjs']);
   const found = new Set();
-
+  
   function walk(d) {
     const entries = fs.readdirSync(d, { withFileTypes: true });
     for (const e of entries) {
@@ -81,7 +81,7 @@ function scanFilesForKeys(dir, keys) {
       }
     }
   }
-
+  
   try {
     walk(dir);
   } catch (e) {
@@ -118,17 +118,20 @@ function main() {
     console.log('No keys in root .env');
     return;
   }
-
+  
   const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
   const workspaces = pkg.workspaces || [];
   if (!workspaces.length) {
     console.log('No workspaces defined in package.json');
     return;
   }
-
+  
   const workspaceDirs = listWorkspaceDirs(workspaces);
+  const argv = process.argv.slice(2);
+  const forceUseRoot = argv.includes('--use-root');
+  
   console.log(`Found ${workspaceDirs.length} workspace directories`);
-
+  
   const keys = Array.from(rootEnv.keys());
   for (const wd of workspaceDirs) {
     // scan only if package.json or src exists
@@ -140,10 +143,49 @@ function main() {
       console.log(`[SKIP] ${path.relative(repoRoot, wd)} — no keys used`);
       continue;
     }
+    
+    // If workspace contains an env.example, prefer its keys (more reliable)
+    const examplePaths = [path.join(wd, '.env.example'), path.join(wd, 'env.example')];
+    let usedKeys = null;
+    let usedFromExample = false;
+    for (const ex of examplePaths) {
+      if (fs.existsSync(ex) && fs.statSync(ex).isFile()) {
+        try {
+          const exMap = parseDotEnv(fs.readFileSync(ex, 'utf8'));
+          usedKeys = Array.from(exMap.keys());
+          usedFromExample = true;
+          console.log(`[INFO] Using env.example for ${path.relative(repoRoot, wd)}`);
+        } catch (err) {
+          // ignore parse errors and fall back
+        }
+        break;
+      }
+    }
+    
+    // If there's no env.example or user forced root-based behavior, fall back to scanning files
+    if (!usedKeys || forceUseRoot) {
+      const found = scanFilesForKeys(wd, keys);
+      if (found.size === 0) {
+        console.log(`[SKIP] ${path.relative(repoRoot, wd)} — no keys used`);
+        continue;
+      }
+      usedKeys = Array.from(found);
+    }
+    
+    // Build entries: prefer value from root .env; if missing and the source was env.example, use KEY=KEY default
     const entries = new Map();
-    for (const k of found) entries.set(k, rootEnv.get(k));
+    for (const k of usedKeys) {
+      const val = rootEnv.has(k) ? rootEnv.get(k) : (usedFromExample ? k : undefined);
+      if (typeof val !== 'undefined') entries.set(k, val);
+    }
+    
+    if (entries.size === 0) {
+      console.log(`[SKIP] ${path.relative(repoRoot, wd)} — no keys to write after resolving values`);
+      continue;
+    }
+    
     const changed = writeDotEnv(wd, entries);
-    console.log(`${changed ? '[WRITE]' : '[OK]   '} ${path.relative(repoRoot, wd)} — keys: ${Array.from(found).join(', ')}`);
+    console.log(`${changed ? '[WRITE]' : '[OK]   '} ${path.relative(repoRoot, wd)} — keys: ${Array.from(entries.keys()).join(', ')}`);
   }
 }
 
