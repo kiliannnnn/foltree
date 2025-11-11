@@ -15,6 +15,8 @@ export async function registerAuthRoutes(fastify: FastifyInstance, core: any) {
           properties: {
             email: { type: 'string', format: 'email' },
             password: { type: 'string' },
+            confirmPassword: { type: 'string' },
+            username: { type: 'string' },
           },
         },
         response: {
@@ -28,8 +30,15 @@ export async function registerAuthRoutes(fastify: FastifyInstance, core: any) {
       const body = request.body as any || {};
       const email = body.email;
       const password = body.password;
+      const confirmPassword = body.confirmPassword;
 
       if (!email || !password) return reply.code(400).send({ error: 'Missing email or password' });
+      
+      // Check password confirmation if provided
+      if (confirmPassword && password !== confirmPassword) {
+        return reply.code(400).send({ error: 'Passwords do not match' });
+      }
+      
       if (!supabase) return reply.code(500).send({ error: 'Supabase client not initialized' });
 
       try {

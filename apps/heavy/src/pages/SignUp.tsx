@@ -7,10 +7,15 @@ import { t } from "../i18n";
 export const SignUp: Component = () => {
   const navigate = useNavigate();
 
-  const handleSignUp = async (email: string, password: string) => {
+  const handleSignUp = async (email: string, password: string, username?: string) => {
     const res: any = await supabase?.auth.signUp({
       email,
       password,
+      options: {
+        data: {
+          username,
+        },
+      },
     });
     console.debug("signUp result", res);
     if (res?.error) {

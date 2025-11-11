@@ -36,6 +36,7 @@ export const Profile: Component = () => {
     try {
       await supabase?.auth.signOut();
       setUser(null);
+      navigate("/signin", { replace: false });
     } catch (err: any) {
       console.error("Sign out failed", err);
     }

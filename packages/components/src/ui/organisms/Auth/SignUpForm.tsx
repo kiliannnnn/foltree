@@ -4,11 +4,12 @@ import { Icon } from "../../atoms/Icon";
 import { Theme } from "../Theme";
 
 export interface SignUpFormProps {
-  onSubmit: (email: string, password: string) => Promise<void>;
+  onSubmit: (email: string, password: string, username?: string) => Promise<void>;
   t?: (key: string) => string;
 }
 
 export const SignUpForm: Component<SignUpFormProps> = (props) => {
+  const [username, setUsername] = createSignal("");
   const [email, setEmail] = createSignal("");
   const [password, setPassword] = createSignal("");
   const [confirmPassword, setConfirmPassword] = createSignal("");
@@ -26,7 +27,7 @@ export const SignUpForm: Component<SignUpFormProps> = (props) => {
     setError(null);
     setMessage(null);
     try {
-      await props.onSubmit(email(), password());
+      await props.onSubmit(email(), password(), username());
       setMessage(props.t?.("auth.checkEmailConfirmation") ?? "Check your email for confirmation (if required)");
     } catch (err: any) {
       setError(err?.message || String(err));
@@ -53,6 +54,20 @@ export const SignUpForm: Component<SignUpFormProps> = (props) => {
         </p>
 
         <form onSubmit={handleSubmit} class="space-y-4 mt-6">
+          <div>
+            <label for="username" class="block text-sm font-medium">{props.t?.("auth.username") ?? "Username"}</label>
+            <input
+              type="text"
+              name="username"
+              id="username"
+              placeholder={props.t?.("auth.username") ?? "Username"}
+              class="input input-bordered w-full mt-1"
+              value={username()}
+              onInput={(e: any) => setUsername(e.target.value)}
+              required
+            />
+          </div>
+
           <div>
             <label for="email" class="block text-sm font-medium">{props.t?.("auth.email") ?? "Email"}</label>
             <input
