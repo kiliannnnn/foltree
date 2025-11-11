@@ -1,11 +1,10 @@
-import { JSX, splitProps } from "solid-js";
-import { Dynamic } from "solid-js/web";
+import { JSX, splitProps, createSignal, onMount, onCleanup } from "solid-js";
 
 export type TooltipProps<T extends keyof JSX.IntrinsicElements = "div"> = {
   as?: T;
-  /** text shown via data-tip (if content not provided) */
+  /** text shown in tooltip */
   tip?: string;
-  /** content override element rendered with class tooltip-content */
+  /** content override element rendered in tooltip */
   content?: JSX.Element;
   /** placement: top|bottom|left|right */
   placement?: "top" | "bottom" | "left" | "right";
@@ -27,24 +26,46 @@ export type TooltipProps<T extends keyof JSX.IntrinsicElements = "div"> = {
 
 export const Tooltip = <T extends keyof JSX.IntrinsicElements = "div">(props: TooltipProps<T>) => {
   const [local, others] = splitProps(props, ["as", "tip", "content", "placement", "open", "color", "class", "children"]);
+  const [isVisible, setIsVisible] = createSignal(false);
+  let triggerRef: HTMLDivElement | undefined;
+  let tooltipRef: HTMLDivElement | undefined;
+
   const as = (local.as || "div") as any;
 
   const placementClass = local.placement ? `tooltip-${local.placement}` : "tooltip-top";
-  const openClass = local.open ? "tooltip-open" : null;
+  const openClass = local.open || isVisible() ? "tooltip-open" : null;
   const colorClass = local.color ? `tooltip-${local.color}` : null;
 
   const className = ["tooltip", placementClass, openClass, colorClass, local.class].filter(Boolean).join(" ");
 
-  // If a tip string is provided, set data-tip attribute
-  if (local.tip) {
-    (others as any)["data-tip"] = local.tip;
-  }
+  const handleMouseEnter = () => setIsVisible(true);
+  const handleMouseLeave = () => setIsVisible(false);
+
+  onMount(() => {
+    if (triggerRef) {
+      triggerRef.addEventListener('mouseenter', handleMouseEnter);
+      triggerRef.addEventListener('mouseleave', handleMouseLeave);
+    }
+  });
+
+  onCleanup(() => {
+    if (triggerRef) {
+      triggerRef.removeEventListener('mouseenter', handleMouseEnter);
+      triggerRef.removeEventListener('mouseleave', handleMouseLeave);
+    }
+  });
 
   return (
-    <Dynamic component={as} class={className} {...others}>
-      {local.content ? <div class="tooltip-content">{local.content}</div> : null}
-      {local.children}
-    </Dynamic>
+    <div class={className} {...others}>
+      <div ref={triggerRef}>
+        {local.children}
+      </div>
+      {(local.content || local.tip) && (
+        <div class="tooltip-content" ref={tooltipRef}>
+          {local.content || local.tip}
+        </div>
+      )}
+    </div>
   );
 };
 

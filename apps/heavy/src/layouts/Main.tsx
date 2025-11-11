@@ -22,7 +22,7 @@ export const Main: Component<Props> = (props) => {
         <ul class="menu menu-vertical p-1 gap-1">
           <For each={NAV_LINKS}>{(link) => (
             <li>
-              <Tooltip tip={t(`nav.${link.key}`) ?? link.label} class="p-1" placement="right" >
+              <Tooltip content={<span>{t(`nav.${link.key}`) ?? link.label}</span>} class="p-1" placement="right" >
                 <A href={link.href} class="p-0" activeClass="active" end>
                   <Icon class="icon_outline" name={link.icon} />
                   <Icon class="icon_filled" name={link.iconFilled} />
@@ -37,7 +37,7 @@ export const Main: Component<Props> = (props) => {
       <div class="mt-auto text-sm px-2 opacity-80">
         <div class="flex flex-col gap-2">
           <div class="flex items-center gap-3 flex-col md:flex-row">
-            <Tooltip tip={t('settings.language.title') ?? 'Language'} placement="top">
+            <Tooltip content={<span>{t('settings.language.title') ?? 'Language'}</span>} placement="top">
               <div class="px-0">
                 <LanguageSwitcher
                   value={currentLocale}
@@ -47,7 +47,7 @@ export const Main: Component<Props> = (props) => {
               </div>
             </Tooltip>
 
-            <Tooltip tip={t('settings.appearance.title') ?? 'Theme'} placement="top">
+            <Tooltip content={<span>{t('settings.appearance.title') ?? 'Theme'}</span>} placement="top">
               <div>
                 <Theme />
               </div>
@@ -65,7 +65,7 @@ export const Main: Component<Props> = (props) => {
       <div class="max-w-3xl mx-auto flex justify-around">
           <For each={NAV_LINKS}>{(link) => (
           link.showInDock !== false && (
-            <Tooltip tip={t(`nav.${link.key}`) ?? link.label} placement="top">
+            <Tooltip content={<span>{t(`nav.${link.key}`) ?? link.label}</span>} placement="top">
               <A href={link.href} class="btn btn-ghost btn-circle" activeClass="active" end aria-label={link.label}>
                 <Icon class="icon_outline" name={link.icon} />
                 <Icon class="icon_filled" name={link.iconFilled} />

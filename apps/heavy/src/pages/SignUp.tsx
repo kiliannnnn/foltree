@@ -1,0 +1,36 @@
+import { Component, onMount } from "solid-js";
+import { useNavigate } from "@solidjs/router";
+import { SignUpForm } from "components";
+import { supabase } from "core";
+import { t } from "../i18n";
+
+export const SignUp: Component = () => {
+  const navigate = useNavigate();
+
+  const handleSignUp = async (email: string, password: string) => {
+    const res: any = await supabase?.auth.signUp({
+      email,
+      password,
+    });
+    console.debug("signUp result", res);
+    if (res?.error) {
+      throw new Error(res.error.message || String(res.error));
+    }
+    navigate("/signin", { replace: true });
+  };
+
+  onMount(async () => {
+    const res: any = await supabase?.auth.getUser();
+    if (res?.data?.user) {
+      navigate("/profile", { replace: true });
+    }
+  });
+
+  return (
+    <div class="h-screen flex items-center justify-center">
+      <SignUpForm onSubmit={handleSignUp} t={t} />
+    </div>
+  );
+};
+
+export default SignUp;

@@ -32,4 +32,5 @@ export default defineConfig(async () => ({
   define: {
     __TAURI_APP__: true,
   },
+  envPrefix: ['VITE_', 'TAURI_ENV_*', 'PUBLIC_'],
 }));

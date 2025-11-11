@@ -1,76 +1,121 @@
-import { Component, createSignal } from "solid-js";
-import { Card, CardBody, CardTitle, Avatar, Badge } from "components";
+import { Component, createSignal, onMount, Switch, Match } from "solid-js";
+import { useNavigate } from "@solidjs/router";
+import { Card, CardBody, CardTitle, Avatar, Badge, SignOut } from "components";
+import { supabase } from "core";
 import { t } from "../i18n";
 
 export const Profile: Component = () => {
-  const [name] = createSignal("Kilian Example");
-  const [email] = createSignal("you@example.com");
+  const navigate = useNavigate();
+  const [user, setUser] = createSignal<any | null>(null);
+
+  const refreshUser = async () => {
+    try {
+      const res: any = await supabase?.auth.getUser();
+      if (res?.error) {
+        setUser(null);
+      } else if (res?.data?.user) {
+        setUser(res.data.user);
+      } else {
+        setUser(null);
+      }
+    } catch (err: any) {
+      console.error("getUser failed", err);
+      setUser(null);
+    } finally {
+    }
+  };
+
+  onMount(async () => {
+    await refreshUser();
+    if (!user()) {
+      navigate("/signin", { replace: true });
+    }
+  });
+
+  const handleSignOut = async () => {
+    try {
+      await supabase?.auth.signOut();
+      setUser(null);
+    } catch (err: any) {
+      console.error("Sign out failed", err);
+    }
+  };
 
   return (
-    <div>
-      <header class="flex items-center gap-4 mb-6">
-        <Avatar class="w-16 h-16">K</Avatar>
-        <div>
-          <h1 class="text-2xl font-bold">{name()}</h1>
-          <div class="flex items-center gap-2 mt-1">
-            <Badge class="badge">{t('profile.proLabel')}</Badge>
-            <span class="text-sm text-base-content/60">{email()}</span>
+    <>
+      <Switch fallback={<div class="p-4">Loading…</div>}>
+        <Match when={user()}>
+          <div>
+            <header class="flex items-center gap-4 mb-6">
+              <Avatar class="w-16 h-16">{(user()?.email || "U").slice(0, 1).toUpperCase()}</Avatar>
+              <div>
+                <h1 class="text-2xl font-bold">{user()?.email ?? 'Profile'}</h1>
+                <div class="flex items-center gap-2 mt-1">
+                  <Badge class="badge">{t('profile.proLabel')}</Badge>
+                  <span class="text-sm text-base-content/60">{user()?.email}</span>
+                </div>
+              </div>
+            </header>
+
+            <section class="grid grid-cols-1 gap-4 md:grid-cols-3">
+              <Card class="bg-base-100 shadow md:col-span-2">
+                <CardBody>
+                  <CardTitle>{t('profile.overviewTitle')}</CardTitle>
+                  <p class="text-base-content/70">{t('profile.overviewDescription')}</p>
+
+                  <div class="mt-4">
+                    <h3 class="text-sm text-base-content/60 mb-2">{t('profile.recentActivityHeader')}</h3>
+                    <ul class="space-y-2">
+                      <li class="flex items-center justify-between p-3 bg-base-200 rounded-md">
+                        <div>
+                          <div class="font-medium">{t('activity.eveningRide')}</div>
+                          <div class="text-sm text-base-content/60">{t('activity.eveningRideDetail')}</div>
+                        </div>
+                        <div class="text-sm font-semibold">{t('activity.eveningRideCalories')}</div>
+                      </li>
+                      <li class="flex items-center justify-between p-3 bg-base-200 rounded-md">
+                        <div>
+                          <div class="font-medium">{t('activity.strengthTraining')}</div>
+                          <div class="text-sm text-base-content/60">{t('activity.strengthTrainingDetail')}</div>
+                        </div>
+                        <div class="text-sm font-semibold">{t('activity.strengthTrainingCalories')}</div>
+                      </li>
+                    </ul>
+                  </div>
+                </CardBody>
+              </Card>
+
+              <Card class="bg-base-100 shadow">
+                <CardBody>
+                  <CardTitle>{t('profile.statsTitle')}</CardTitle>
+                  <div class="mt-2 grid grid-cols-1 gap-2">
+                    <div class="p-3 bg-base-200 rounded-md">
+                      <div class="text-sm text-base-content/60">{t('label.steps')}</div>
+                      <div class="text-xl font-semibold">8,320</div>
+                      <div class="text-xs text-base-content/50">{t('label.today')}</div>
+                    </div>
+                    <div class="p-3 bg-base-200 rounded-md">
+                      <div class="text-sm text-base-content/60">{t('label.calories')}</div>
+                      <div class="text-xl font-semibold">1,420 kcal</div>
+                      <div class="text-xs text-base-content/50">{t('label.burned')}</div>
+                    </div>
+                    <div class="p-3 bg-base-200 rounded-md">
+                      <div class="text-sm text-base-content/60">{t('label.sleep')}</div>
+                      <div class="text-xl font-semibold">7h 12m</div>
+                      <div class="text-xs text-base-content/50">{t('label.lastNight')}</div>
+                    </div>
+                  </div>
+                </CardBody>
+              </Card>
+            </section>
+
+            <div class="mt-6 flex justify-center">
+              <SignOut onSignOut={handleSignOut} t={t} />
+            </div>
           </div>
-        </div>
-      </header>
-
-      <section class="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <Card class="bg-base-100 shadow md:col-span-2">
-          <CardBody>
-            <CardTitle>{t('profile.overviewTitle')}</CardTitle>
-            <p class="text-base-content/70">{t('profile.overviewDescription')}</p>
-
-            <div class="mt-4">
-              <h3 class="text-sm text-base-content/60 mb-2">{t('profile.recentActivityHeader')}</h3>
-              <ul class="space-y-2">
-                <li class="flex items-center justify-between p-3 bg-base-200 rounded-md">
-                  <div>
-                    <div class="font-medium">{t('activity.eveningRide')}</div>
-                    <div class="text-sm text-base-content/60">{t('activity.eveningRideDetail')}</div>
-                  </div>
-                  <div class="text-sm font-semibold">{t('activity.eveningRideCalories')}</div>
-                </li>
-                <li class="flex items-center justify-between p-3 bg-base-200 rounded-md">
-                  <div>
-                    <div class="font-medium">{t('activity.strengthTraining')}</div>
-                    <div class="text-sm text-base-content/60">{t('activity.strengthTrainingDetail')}</div>
-                  </div>
-                  <div class="text-sm font-semibold">{t('activity.strengthTrainingCalories')}</div>
-                </li>
-              </ul>
-            </div>
-          </CardBody>
-        </Card>
-
-        <Card class="bg-base-100 shadow">
-          <CardBody>
-            <CardTitle>{t('profile.statsTitle')}</CardTitle>
-            <div class="mt-2 grid grid-cols-1 gap-2">
-              <div class="p-3 bg-base-200 rounded-md">
-                <div class="text-sm text-base-content/60">{t('label.steps')}</div>
-                <div class="text-xl font-semibold">8,320</div>
-                <div class="text-xs text-base-content/50">{t('label.today')}</div>
-              </div>
-              <div class="p-3 bg-base-200 rounded-md">
-                <div class="text-sm text-base-content/60">{t('label.calories')}</div>
-                <div class="text-xl font-semibold">1,420 kcal</div>
-                <div class="text-xs text-base-content/50">{t('label.burned')}</div>
-              </div>
-              <div class="p-3 bg-base-200 rounded-md">
-                <div class="text-sm text-base-content/60">{t('label.sleep')}</div>
-                <div class="text-xl font-semibold">7h 12m</div>
-                <div class="text-xs text-base-content/50">{t('label.lastNight')}</div>
-              </div>
-            </div>
-          </CardBody>
-        </Card>
-      </section>
-    </div>
+        </Match>
+      </Switch>
+    </>
   );
 };
 

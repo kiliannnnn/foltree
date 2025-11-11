@@ -130,5 +130,22 @@
   "activity.strengthTrainingDetail": "45 min",
   "activity.strengthTrainingCalories": "🏋️ 300 kcal",
 
-  "label.kcal": "kcal"
+  "label.kcal": "kcal",
+
+  "auth.signin": "Se connecter",
+  "auth.signup": "S'inscrire",
+  "auth.username": "Nom d'utilisateur",
+  "auth.email": "Email",
+  "auth.password": "Mot de passe",
+  "auth.confirmPassword": "Confirmer le mot de passe",
+  "auth.newHere": "Nouveau ici ?",
+  "auth.createAccount": "Créer un compte",
+  "auth.alreadyHaveAccount": "Vous avez déjà un compte ?",
+  "auth.forgotPassword": "Mot de passe oublié ?",
+  "auth.creatingAccount": "Création du compte...",
+  "auth.signingIn": "Connexion...",
+  "auth.signOut": "Se déconnecter",
+  "auth.forgotPasswordNotImplemented": "Mot de passe oublié pas encore implémenté",
+  "auth.checkEmailConfirmation": "Vérifiez votre email pour la confirmation (si requis)",
+  "auth.passwordsDoNotMatch": "Les mots de passe ne correspondent pas"
 }

@@ -15,15 +15,19 @@ const getInitialLocale = (): Locale => {
 
 const [locale, setLocale] = createSignal<Locale>(getInitialLocale());
 
-async function fetchDictionary(l: Locale) {
-  const mod = await import(`./${l}.json`);
-  const raw = (mod && (mod as any).default) ?? mod;
-  return i18n.flatten(raw as any);
+// Use Vite's import.meta.glob to statically include locale JSON files.
+// This avoids dynamic import patterns that Vite cannot analyze.
+const modules: Record<string, any> = import.meta.glob('./*.json', { eager: true, import: 'default' });
+
+function fetchDictionarySync(l: Locale) {
+  const key = `./${l}.json`;
+  const raw = modules[key];
+  return raw ? i18n.flatten(raw as any) : undefined;
 }
 
 const initial = i18n.flatten(en as any);
 
-const [dict] = createResource<ReturnType<typeof i18n.flatten>, Locale>(locale, fetchDictionary, {
+const [dict] = createResource<ReturnType<typeof i18n.flatten> | undefined, Locale>(locale, (l) => Promise.resolve(fetchDictionarySync(l)), {
   initialValue: initial,
 });
 

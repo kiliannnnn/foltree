@@ -130,5 +130,22 @@
   "activity.strengthTrainingDetail": "45 分",
   "activity.strengthTrainingCalories": "🏋️ 300 kcal",
 
-  "label.kcal": "kcal"
+  "label.kcal": "kcal",
+
+  "auth.signin": "サインイン",
+  "auth.signup": "サインアップ",
+  "auth.username": "ユーザー名",
+  "auth.email": "メール",
+  "auth.password": "パスワード",
+  "auth.confirmPassword": "パスワードを確認",
+  "auth.newHere": "新規ですか？",
+  "auth.createAccount": "アカウントを作成",
+  "auth.alreadyHaveAccount": "すでにアカウントをお持ちですか？",
+  "auth.forgotPassword": "パスワードをお忘れですか？",
+  "auth.creatingAccount": "アカウント作成中...",
+  "auth.signingIn": "サインイン中...",
+  "auth.signOut": "サインアウト",
+  "auth.forgotPasswordNotImplemented": "パスワード忘れ機能はまだ実装されていません",
+  "auth.checkEmailConfirmation": "確認メールを確認してください（必要な場合）",
+  "auth.passwordsDoNotMatch": "パスワードが一致しません"
 }
