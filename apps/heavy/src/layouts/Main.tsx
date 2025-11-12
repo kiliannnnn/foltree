@@ -76,7 +76,7 @@ export const Main: Component<Props> = (props) => {
 
       {/* Mobile dock */}
       <div class="sm:hidden fixed left-0 right-0 bottom-0 px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] z-10">
-        <div class="bg-base-100/60 backdrop-blur-md rounded-xl p-2 shadow-lg max-w-3xl mx-auto flex justify-around">
+        <div class="bg-base-100/60 backdrop-blur-md rounded-xl p-2 shadow-lg max-w-3xl mx-auto flex items-center justify-around flex-nowrap overflow-x-auto gap-2">
           <For each={NAV_LINKS}>
             {(link) =>
               link.showInDock !== false && (
