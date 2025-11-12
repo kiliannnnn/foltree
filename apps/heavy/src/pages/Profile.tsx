@@ -46,7 +46,7 @@ export const Profile: Component = () => {
     <>
       <Switch fallback={<div class="p-4">Loading…</div>}>
         <Match when={user()}>
-          <div>
+          <div class="px-4 py-6">
             <header class="flex items-center gap-4 mb-6">
               <Avatar class="w-16 h-16">{(user()?.email || "U").slice(0, 1).toUpperCase()}</Avatar>
               <div>

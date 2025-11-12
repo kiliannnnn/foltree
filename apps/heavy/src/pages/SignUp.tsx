@@ -11,11 +11,7 @@ export const SignUp: Component = () => {
     const res: any = await supabase?.auth.signUp({
       email,
       password,
-      options: {
-        data: {
-          username,
-        },
-      },
+      options: { data: { username } },
     });
     console.debug("signUp result", res);
     if (res?.error) {
@@ -32,7 +28,7 @@ export const SignUp: Component = () => {
   });
 
   return (
-    <div class="h-screen flex items-center justify-center">
+    <div class="h-dvh flex items-center justify-center overflow-hidden bg-base-200">
       <SignUpForm onSubmit={handleSignUp} t={t} />
     </div>
   );

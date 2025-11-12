@@ -22,8 +22,8 @@ export const Contact: Component = () => {
   }
 
   return (
-    <div>
-  <h1 class="text-2xl font-bold mb-4">{t('contact.title')}</h1>
+    <div class="px-4 py-6">
+      <h1 class="text-2xl font-bold mb-4">{t('contact.title')}</h1>
 
       <div class="grid gap-4 md:grid-cols-3">
         <Card class="bg-base-100 shadow col-span-1">

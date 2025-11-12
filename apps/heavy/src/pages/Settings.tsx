@@ -1,5 +1,5 @@
 import { Component, createSignal, onMount, onCleanup } from "solid-js";
-import { Card, CardBody, CardTitle, Toggle, Input, Select, Button, Range, Progress, Tooltip } from "components";
+import { Card, CardBody, CardTitle, Toggle, Input, Select, Range, Progress } from "components";
 import { t, currentLocale, setLocale } from "../i18n";
 
 type ThemeSelection = string;
@@ -9,20 +9,11 @@ export const Settings: Component = () => {
   const [displayName, setDisplayName] = createSignal("Athlete");
   const [units, setUnits] = createSignal("metric");
   const [dailyGoal, setDailyGoal] = createSignal(8000);
-  const [saved, setSaved] = createSignal(false);
   const [themeSelection, setThemeSelection] = createSignal<ThemeSelection>('light');
   const [langSelection, setLangSelection] = createSignal<string>('en');
 
-  function save() {
-    setSaved(true);
-    setTimeout(() => setSaved(false), 1500);
-  }
-
   onMount(() => {
-    // compose is no longer needed in the simplified theme flow
-
     try {
-      // for simplified app we only care about the variant (light/dark)
       const variant = localStorage.getItem('theme-variant') || document.documentElement.getAttribute('data-theme');
       setThemeSelection((variant as string) ?? 'light');
     } catch (e) {
@@ -42,7 +33,6 @@ export const Settings: Component = () => {
     onCleanup(() => window.removeEventListener('storage', onStorage));
   });
 
-  // initialize language selection from storage or currentLocale
   onMount(() => {
     try {
       const stored = localStorage.getItem('locale');
@@ -65,8 +55,8 @@ export const Settings: Component = () => {
   });
 
   return (
-    <div>
-  <h1 class="text-2xl font-bold mb-4">{t('settings.title')}</h1>
+    <div class="px-4 py-6">
+      <h1 class="text-2xl font-bold mb-4">{t('settings.title')}</h1>
 
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Card class="bg-base-100 shadow">
@@ -166,18 +156,6 @@ export const Settings: Component = () => {
             </div>
           </CardBody>
         </Card>
-      </div>
-
-      <div class="mt-6 flex items-center gap-3">
-        <Tooltip tip={t('settings.saveButton') as string}>
-          <Button class="btn btn-primary" onClick={save}>{t('settings.saveButton')}</Button>
-        </Tooltip>
-
-        <Tooltip tip={t('settings.resetButton') as string}>
-          <Button class="btn btn-ghost" onClick={() => { setDisplayName('Athlete'); setUnits('metric'); setDailyGoal(8000); }}>{t('settings.resetButton')}</Button>
-        </Tooltip>
-
-        {saved() && <div class="text-sm text-success">{t('settings.savedText')}</div>}
       </div>
     </div>
   );

@@ -98,3 +98,14 @@ In order to avoid warnings in this file, create a settings.json in .vscode folde
 /* when parent gets an "active" class (router activeClass), swap visibility */
 .active .icon_filled { display: inline-block !important; }
 .active .icon_outline { display: none !important; }
+
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+  overscroll-behavior: none;
+}
+
+* {
+  box-sizing: border-box;
+}

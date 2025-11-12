@@ -8,10 +8,7 @@ export const SignIn: Component = () => {
   const navigate = useNavigate();
 
   const handleSignIn = async (email: string, password: string) => {
-    const res: any = await supabase?.auth.signInWithPassword({
-      email,
-      password,
-    });
+    const res: any = await supabase?.auth.signInWithPassword({ email, password });
     console.debug("signInWithPassword result", res);
     if (res?.error) {
       throw new Error(res.error.message || String(res.error));
@@ -22,7 +19,6 @@ export const SignIn: Component = () => {
   };
 
   const handleForgotPassword = () => {
-    // TODO: Implement forgot password
     alert(t("auth.forgotPasswordNotImplemented"));
   };
 
@@ -34,8 +30,12 @@ export const SignIn: Component = () => {
   });
 
   return (
-    <div class="h-screen flex items-center justify-center">
-      <SignInForm onSubmit={handleSignIn} onForgotPassword={handleForgotPassword} t={t} />
+    <div class="h-dvh flex items-center justify-center overflow-hidden bg-base-200">
+      <SignInForm
+        onSubmit={handleSignIn}
+        onForgotPassword={handleForgotPassword}
+        t={t}
+      />
     </div>
   );
 };

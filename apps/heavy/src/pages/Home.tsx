@@ -6,7 +6,7 @@ import { Progress } from "components";
 
 export const Home: Component = () => {
   return (
-    <div>
+    <div class="px-4 py-6">
       <header class="mb-6">
         <h1 class="text-3xl font-bold">{t('home.greeting')}</h1>
         <p class="text-base-content/60">{t('home.subtitle')}</p>
