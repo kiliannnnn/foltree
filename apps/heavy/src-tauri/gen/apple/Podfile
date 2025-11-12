@@ -1,13 +1,13 @@
 # Uncomment the next line to define a global platform for your project
 
-target 'galaxy-gui_iOS' do
-platform :ios, '13.0'
-  # Pods for galaxy-gui_iOS
+target 'galaxy_iOS' do
+platform :ios, '14.0'
+  # Pods for galaxy_iOS
 end
 
-target 'galaxy-gui_macOS' do
+target 'galaxy_macOS' do
 platform :osx, '11.0'
-  # Pods for galaxy-gui_macOS
+  # Pods for galaxy_macOS
 end
 
 # Delete the deployment target for iOS and macOS, causing it to be inherited from the Podfile

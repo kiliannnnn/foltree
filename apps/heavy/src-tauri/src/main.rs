@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    galaxy_gui_lib::run()
+    galaxy_lib::run()
 }

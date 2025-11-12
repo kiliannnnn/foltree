@@ -1,8 +1,8 @@
-name: galaxy-gui
+name: galaxy
 options:
-  bundleIdPrefix: com.kilian.galaxy-gui
+  bundleIdPrefix: com.kilian.galaxy
   deploymentTarget:
-    iOS: 13.0
+    iOS: 14.0
 fileGroups: [../../src]
 configs:
   debug: debug
@@ -10,8 +10,8 @@ configs:
 settingGroups:
   app:
     base:
-      PRODUCT_NAME: galaxy-gui
-      PRODUCT_BUNDLE_IDENTIFIER: com.kilian.galaxy-gui
+      PRODUCT_NAME: galaxy
+      PRODUCT_BUNDLE_IDENTIFIER: com.kilian.galaxy
 targetTemplates:
   app:
     type: application
@@ -24,20 +24,20 @@ targetTemplates:
     settings:
       groups: [app]
 targets:
-  galaxy-gui_iOS:
+  galaxy_iOS:
     type: application
     platform: iOS
     sources:
       - path: Sources
       - path: Assets.xcassets
       - path: Externals
-      - path: galaxy-gui_iOS
+      - path: galaxy_iOS
       - path: assets
         buildPhase: resources
         type: folder
       - path: LaunchScreen.storyboard
     info:
-      path: galaxy-gui_iOS/Info.plist
+      path: galaxy_iOS/Info.plist
       properties:
         LSRequiresIPhoneOS: true
         UILaunchStoryboardName: LaunchScreen
@@ -54,7 +54,7 @@ targets:
         CFBundleShortVersionString: 0.1.0
         CFBundleVersion: "0.1.0"
     entitlements:
-      path: galaxy-gui_iOS/galaxy-gui_iOS.entitlements
+      path: galaxy_iOS/galaxy_iOS.entitlements
     scheme:
       environmentVariables:
         RUST_BACKTRACE: full

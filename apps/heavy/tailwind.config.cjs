@@ -30,6 +30,7 @@ module.exports = {
 		'badge-sm',
 		'badge-md',
 		'badge-lg',
+		'tooltip-right',
 		{ pattern: /^btn(-.*)?$/ },
 		{ pattern: /^input(-.*)?$/ },
 		{ pattern: /^select(-.*)?$/ },

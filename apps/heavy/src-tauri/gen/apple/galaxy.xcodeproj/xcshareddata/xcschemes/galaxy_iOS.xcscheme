@@ -14,10 +14,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "8AB26F13C6399DAB25FF9CBE"
-               BuildableName = "galaxy-gui.app"
-               BlueprintName = "galaxy-gui_iOS"
-               ReferencedContainer = "container:galaxy-gui.xcodeproj">
+               BlueprintIdentifier = "A8E195606A2E91A2B11CE219"
+               BuildableName = "galaxy.app"
+               BlueprintName = "galaxy_iOS"
+               ReferencedContainer = "container:galaxy.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -30,10 +30,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "8AB26F13C6399DAB25FF9CBE"
-            BuildableName = "galaxy-gui.app"
-            BlueprintName = "galaxy-gui_iOS"
-            ReferencedContainer = "container:galaxy-gui.xcodeproj">
+            BlueprintIdentifier = "A8E195606A2E91A2B11CE219"
+            BuildableName = "galaxy.app"
+            BlueprintName = "galaxy_iOS"
+            ReferencedContainer = "container:galaxy.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <EnvironmentVariables>
@@ -65,10 +65,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "8AB26F13C6399DAB25FF9CBE"
-            BuildableName = "galaxy-gui.app"
-            BlueprintName = "galaxy-gui_iOS"
-            ReferencedContainer = "container:galaxy-gui.xcodeproj">
+            BlueprintIdentifier = "A8E195606A2E91A2B11CE219"
+            BuildableName = "galaxy.app"
+            BlueprintName = "galaxy_iOS"
+            ReferencedContainer = "container:galaxy.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <EnvironmentVariables>
@@ -94,10 +94,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "8AB26F13C6399DAB25FF9CBE"
-            BuildableName = "galaxy-gui.app"
-            BlueprintName = "galaxy-gui_iOS"
-            ReferencedContainer = "container:galaxy-gui.xcodeproj">
+            BlueprintIdentifier = "A8E195606A2E91A2B11CE219"
+            BuildableName = "galaxy.app"
+            BlueprintName = "galaxy_iOS"
+            ReferencedContainer = "container:galaxy.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <EnvironmentVariables>

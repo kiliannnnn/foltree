@@ -1,4 +1,4 @@
-package com.kilian.galaxy_gui
+package com.kilian.galaxy
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
