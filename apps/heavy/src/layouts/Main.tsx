@@ -102,7 +102,8 @@ export const Main: Component<Props> = (props) => {
       </div>
 
       {/* Main content */}
-      <main class="flex-1 container mx-auto max-w-7xl">
+      {/* Add bottom padding on small screens so the fixed mobile dock doesn't cover the page content when scrolled to the bottom. */}
+      <main class="flex-1 container mx-auto max-w-7xl pb-[calc(env(safe-area-inset-bottom)+3rem)] sm:pb-0">
         {props.children}
       </main>
 

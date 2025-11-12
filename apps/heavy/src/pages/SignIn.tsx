@@ -30,7 +30,7 @@ export const SignIn: Component = () => {
   });
 
   return (
-    <div class="h-dvh flex items-center justify-center overflow-hidden bg-base-200">
+    <div class="h-dvh flex items-center justify-center overflow-hidden bg-base-200 px-4">
       <SignInForm
         onSubmit={handleSignIn}
         onForgotPassword={handleForgotPassword}

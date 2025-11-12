@@ -28,7 +28,7 @@ export const SignUp: Component = () => {
   });
 
   return (
-    <div class="h-dvh flex items-center justify-center overflow-hidden bg-base-200">
+    <div class="h-dvh flex items-center justify-center overflow-hidden bg-base-200 px-4">
       <SignUpForm onSubmit={handleSignUp} t={t} />
     </div>
   );
