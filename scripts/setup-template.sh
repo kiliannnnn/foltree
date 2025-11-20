@@ -101,6 +101,62 @@ CHANGELOG_EOF
   echo "- replaced CHANGELOG.md with minimal changelog"
 fi
 
+echo "Updating package.json (root)..."
+if command -v node >/dev/null 2>&1; then
+  # Reset version to a default and set new name
+  node -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync("package.json"));p.name=process.argv[1];p.version="0.1.0";fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n");' "$NEW_NAME"
+  echo "- package.json name set to '$NEW_NAME' and version reset to '0.1.0'"
+else
+  echo "Warning: node not found; skipping package.json update" >&2
+fi
+
+TAURI_CONF="apps/heavy/src-tauri/tauri.conf.json"
+if [[ -f "$TAURI_CONF" ]]; then
+  echo "Updating Tauri config: $TAURI_CONF"
+  if command -v node >/dev/null 2>&1; then
+    node -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync(process.argv[1]));p.productName=process.argv[2];if(p.app && p.app.windows && p.app.windows[0]) p.app.windows[0].title=process.argv[2];if(p.identifier){const id=p.identifier.split(".");id[id.length-1]=process.argv[2].toLowerCase();p.identifier=id.join(".")}fs.writeFileSync(process.argv[1],JSON.stringify(p,null,2)+"\n");' "$TAURI_CONF" "$NEW_NAME"
+    echo "- updated productName / window title / identifier"
+  else
+    echo "Warning: node not found; skipping tauri.conf.json update" >&2
+  fi
+fi
+
+CARGO_TOML="apps/heavy/src-tauri/Cargo.toml"
+if [[ -f "$CARGO_TOML" ]]; then
+  echo "Updating Cargo.toml: $CARGO_TOML"
+  if command -v python3 >/dev/null 2>&1; then
+    # pass arguments to the python stdin script: '-' tells python to read the script from stdin
+    python3 - "$CARGO_TOML" "$NEW_NAME" <<PY
+import sys
+path=sys.argv[1]
+name=sys.argv[2]
+s=open(path).read()
+s=s.replace('name = "galaxy"',f'name = "{name}"')
+s=s.replace('name = "galaxy_lib"',f'name = "{name}_lib"')
+open(path,'w').write(s)
+PY
+    echo "- updated package and lib names in Cargo.toml"
+  else
+    echo "Warning: python3 not found; skipping Cargo.toml update" >&2
+  fi
+fi
+
+MAIN_RS="apps/heavy/src-tauri/src/main.rs"
+if [[ -f "$MAIN_RS" ]]; then
+  echo "Updating $MAIN_RS (rust crate call)..."
+  OLD_CALL="galaxy_lib::run()"
+  NEW_CALL="${NEW_NAME}_lib::run()"
+  if grep -q "$OLD_CALL" "$MAIN_RS"; then
+    # Use perl inplace for macOS compatibility
+    perl -0777 -pe "s/\Q$OLD_CALL\E/$NEW_CALL/g" -i.bak "$MAIN_RS"
+    rm -f "${MAIN_RS}.bak"
+    echo "- replaced '$OLD_CALL' with '$NEW_CALL'"
+  else
+    echo "- no occurrence of $OLD_CALL found, skipping"
+  fi
+fi
+
+
 echo "Configuring git remotes..."
 # If there is an existing 'origin', try to rename it to 'galaxy' unless 'galaxy' already exists
 if git remote get-url origin >/dev/null 2>&1; then
@@ -174,61 +230,6 @@ else
     else
       echo "! push failed. You can try: git push --set-upstream origin $CURRENT_BRANCH" >&2
     fi
-  fi
-fi
-
-echo "Updating package.json (root)..."
-if command -v node >/dev/null 2>&1; then
-  # Reset version to a default and set new name
-  node -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync("package.json"));p.name=process.argv[1];p.version="0.1.0";fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n");' "$NEW_NAME"
-  echo "- package.json name set to '$NEW_NAME' and version reset to '0.1.0'"
-else
-  echo "Warning: node not found; skipping package.json update" >&2
-fi
-
-TAURI_CONF="apps/heavy/src-tauri/tauri.conf.json"
-if [[ -f "$TAURI_CONF" ]]; then
-  echo "Updating Tauri config: $TAURI_CONF"
-  if command -v node >/dev/null 2>&1; then
-    node -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync(process.argv[1]));p.productName=process.argv[2];if(p.app && p.app.windows && p.app.windows[0]) p.app.windows[0].title=process.argv[2];if(p.identifier){const id=p.identifier.split(".");id[id.length-1]=process.argv[2].toLowerCase();p.identifier=id.join(".")}fs.writeFileSync(process.argv[1],JSON.stringify(p,null,2)+"\n");' "$TAURI_CONF" "$NEW_NAME"
-    echo "- updated productName / window title / identifier"
-  else
-    echo "Warning: node not found; skipping tauri.conf.json update" >&2
-  fi
-fi
-
-CARGO_TOML="apps/heavy/src-tauri/Cargo.toml"
-if [[ -f "$CARGO_TOML" ]]; then
-  echo "Updating Cargo.toml: $CARGO_TOML"
-  if command -v python3 >/dev/null 2>&1; then
-    # pass arguments to the python stdin script: '-' tells python to read the script from stdin
-    python3 - "$CARGO_TOML" "$NEW_NAME" <<PY
-import sys
-path=sys.argv[1]
-name=sys.argv[2]
-s=open(path).read()
-s=s.replace('name = "galaxy"',f'name = "{name}"')
-s=s.replace('name = "galaxy_lib"',f'name = "{name}_lib"')
-open(path,'w').write(s)
-PY
-    echo "- updated package and lib names in Cargo.toml"
-  else
-    echo "Warning: python3 not found; skipping Cargo.toml update" >&2
-  fi
-fi
-
-MAIN_RS="apps/heavy/src-tauri/src/main.rs"
-if [[ -f "$MAIN_RS" ]]; then
-  echo "Updating $MAIN_RS (rust crate call)..."
-  OLD_CALL="galaxy_lib::run()"
-  NEW_CALL="${NEW_NAME}_lib::run()"
-  if grep -q "$OLD_CALL" "$MAIN_RS"; then
-    # Use perl inplace for macOS compatibility
-    perl -0777 -pe "s/\Q$OLD_CALL\E/$NEW_CALL/g" -i.bak "$MAIN_RS"
-    rm -f "${MAIN_RS}.bak"
-    echo "- replaced '$OLD_CALL' with '$NEW_CALL'"
-  else
-    echo "- no occurrence of $OLD_CALL found, skipping"
   fi
 fi
 
