@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.2.0](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.1.0...v1.2.0) (2025-11-20)
+
+
+### Features
+
+* setup script ([05c9cb4](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/05c9cb4fd610a7e1b87c918319006eea3b2da94d))
+
+
+### Bug Fixes
+
+* ignore .github ([f9471ec](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/f9471ec5a07ce9afe0db4861c4e6a1a85e6883eb))
+* renamed project ([631e84d](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/631e84d6a192c691b698c527f0741f211a582f58))
+* renamed project ([ae05c82](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/ae05c822f116571ca8058b0de56013cf33d455ea))
+* setup script ([b9205f8](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/b9205f889507b632bcb96749230621b4fed26c94))
+
 ## 1.1.0 (2025-11-12)
 
 
