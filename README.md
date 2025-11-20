@@ -51,34 +51,27 @@ git clone <template-repo-url> <project-folder>
 cd <project-folder>
 ```
 
-2) (Optional) If you already created a remote repository for your new project, run the setup script to make this repo independent and update a few important files:
+2) Run the setup script to make this repo independent and update a few important files; the script will commit changes and push the first commit to your new `origin` by default.
 
 ```bash
 # make the script executable the first time
 chmod +x scripts/setup-template.sh
 
-# run the setup script
+# run the setup script (required params: --name and --origin)
 ./scripts/setup-template.sh --name <new-project-name> \
-  --template <template-repo-url> \
-  --origin <your-new-repo-url> \
-  --version 0.1.0
+  --origin <your-new-repo-url>
 ```
 
 What the script does:
-- Adds a read-only `template` remote (so you can fetch upstream template commits).
-- Renames any existing `origin` remote to `galaxy` and adds your `origin` remote.
-- Backs up `README.md` -> `README.template.md` and `CHANGELOG.md` -> `CHANGELOG.template.md`.
-- Updates the root `package.json` name & version.
-- Updates `apps/heavy/src-tauri/tauri.conf.json` (productName/title/identifier).
-- Updates `apps/heavy/src-tauri/Cargo.toml` package/lib names and `apps/heavy/src-tauri/src/main.rs` crate call.
+- Adds a read-only `galaxy` remote (renames the cloned `origin` when present) so you can fetch upstream template commits.
+- Adds your `origin` remote and sets the current branch to track `origin/<branch>`.
+- Backs up `README.md` -> `README.galaxy.md` and `CHANGELOG.md` -> `CHANGELOG.galaxy.md`.
+- Replaces `README.md` and `CHANGELOG.md` with minimal placeholders (backups keep the template docs).
+- Updates the root `package.json` name & resets version to `0.1.0`.
+- Updates `apps/heavy/src-tauri/tauri.conf.json`, `apps/heavy/src-tauri/Cargo.toml`, and `apps/heavy/src-tauri/src/main.rs` with the new name.
+- Commits local changes (if any) and pushes the current branch to `origin`, setting upstream.
 
-Note: the script does not push; after reviewing/committing the changes, push to your origin:
-
-```bash
-git add -A
-git commit -m "chore: initialize project from template"
-git push --set-upstream origin main
-```
+After the script completes you can continue working and `git push` will default to your `origin` remote.
 
 2. Copy or create a root `.env` containing any secret keys and configuration you want to use across workspaces.
 
