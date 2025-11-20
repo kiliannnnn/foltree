@@ -42,12 +42,42 @@ Minimum recommended tools (macOS notes included):
 
 ## Quick start
 
-1. Clone and install dependencies:
+This repository is a development template. To initialise a new project from this template, follow the steps below.
+
+1) Clone the template repository:
 
 ```bash
-git clone <repo>
-cd Galaxy
-npm install
+git clone <template-repo-url> <project-folder>
+cd <project-folder>
+```
+
+2) (Optional) If you already created a remote repository for your new project, run the setup script to make this repo independent and update a few important files:
+
+```bash
+# make the script executable the first time
+chmod +x scripts/setup-template.sh
+
+# run the setup script
+./scripts/setup-template.sh --name <new-project-name> \
+  --template <template-repo-url> \
+  --origin <your-new-repo-url> \
+  --version 0.1.0
+```
+
+What the script does:
+- Adds a read-only `template` remote (so you can fetch upstream template commits).
+- Renames any existing `origin` remote to `galaxy` and adds your `origin` remote.
+- Backs up `README.md` -> `README.template.md` and `CHANGELOG.md` -> `CHANGELOG.template.md`.
+- Updates the root `package.json` name & version.
+- Updates `apps/heavy/src-tauri/tauri.conf.json` (productName/title/identifier).
+- Updates `apps/heavy/src-tauri/Cargo.toml` package/lib names and `apps/heavy/src-tauri/src/main.rs` crate call.
+
+Note: the script does not push; after reviewing/committing the changes, push to your origin:
+
+```bash
+git add -A
+git commit -m "chore: initialize project from template"
+git push --set-upstream origin main
 ```
 
 2. Copy or create a root `.env` containing any secret keys and configuration you want to use across workspaces.
@@ -75,8 +105,11 @@ node scripts/sync-env.js
 
 Or run the combined dev flow configured in the root `package.json` (may spawn multiple processes):
 
+To fetch and merge template changes later:
+
 ```bash
-npm run dev
+git fetch template
+git merge template/main
 ```
 
 Note: workspace-aware invocations use `-w <workspace>` when running from the repo root (npm v7+ workspaces).
