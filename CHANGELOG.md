@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.2.2](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.2.1...v1.2.2) (2025-12-15)
+
+
+### Features
+
+* Astronomia 1.1.0 merge ([1cd18b5](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/1cd18b5251775d0f06c6d7bb8975228cb5354e05))
+
+
+### Bug Fixes
+
+* dependencies update ([e216ecc](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/e216eccf8e24db858fb1270c47bd2d3523d00b56))
+
 ### [1.2.1](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.2.0...v1.2.1) (2025-11-20)
 
 
