@@ -1,8 +1,15 @@
 ---
+import Layout from "@/layouts/Base.astro";
+import ErrorPage from "@/components/ErrorPage.astro";
+
 interface Props {
   error: unknown;
 }
 
 const { error } = Astro.props;
+const message = error instanceof Error ? error.message : "Unknown error";
 ---
-<div>{error instanceof Error ? error.message : "Unknown error"}</div>
+
+<Layout title="Server error">
+  <ErrorPage code="500" title="Server error" message={message} primaryHref="/" primaryLabel="Return home" />
+</Layout>

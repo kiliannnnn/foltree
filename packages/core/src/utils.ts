@@ -141,12 +141,12 @@ export function isTouchDevice(): boolean {
 
 
 /**
- * Checks whether a given string is a valid URL.
- *
- * @param url - The string to validate as a URL. If `undefined`, returns `false`.
+ * Validates whether a given string is a well-formed URL.
+ * 
+ * @param url - The string to validate as a URL. If `null`/`undefined`, returns `false`.
  * @returns `true` if the input is a valid URL, otherwise `false`.
  */
-export function isValidUrl(url?: string): boolean {
+export function isValidUrl(url?: string | null): boolean {
   if (!url) return false;
   try {
     new URL(url);
@@ -169,13 +169,16 @@ export function isValidUrl(url?: string): boolean {
  * isInteger("")    // false
  * isInteger("-1")  // false
  * isInteger("1.0") // false
+ * isInteger(null)   // false
+ * isInteger()       // false
  * ```
  *
  * @remarks
  * This uses a regular expression that matches only ASCII digits (/\d/ ≡ [0-9]). It does not
  * accept signs, decimal separators, whitespace, or Unicode numeral characters.
  */
-export function isInteger(input: string): boolean {
+export function isInteger(input?: string | null): boolean {
+  if (typeof input !== 'string' || input.length === 0) return false;
   return /^\d+$/.test(input);
 }
 

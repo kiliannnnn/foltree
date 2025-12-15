@@ -1,4 +1,4 @@
-import { Component, createSignal, onMount, JSX } from "solid-js";
+import { Component, createSignal, onMount, JSX, createMemo } from "solid-js";
 import { isTauri, tauriInvoke } from "core";
 
 // Minimal local UI pieces (inlined to avoid cross-imports)
@@ -46,26 +46,41 @@ const ModeTabs: Component<any> = (props) => {
   );
 };
 
+const normalizeUser = (u: any): User | null => {
+  if (!u) return null;
+  const id = u.id ?? u._id;
+  const name = u.name ?? u._name;
+  const email = u.email ?? u._email;
+  if (!id && !name && !email) return null;
+  return { id: id ?? '', name: name ?? '', email: email ?? '' };
+};
+
 const UserList: Component<any> = (props) => {
-  const users: User[] = props.users ?? [];
+  const resolved = createMemo<User[]>(() => {
+    const raw = typeof props.users === 'function' ? props.users() : props.users;
+    if (!Array.isArray(raw)) return [];
+    return (raw as any[]).map(normalizeUser).filter(Boolean) as User[];
+  });
+
+  const hasUsers = () => resolved().length > 0;
   return (
     <div class="space-y-2">
-      {users.length === 0 ? (
+      {!hasUsers() ? (
         <div class="text-sm text-base-content/60">No users</div>
       ) : (
-        <ul class="menu bg-base-100 p-2 rounded-lg">
-          {users.map((u: User) => (
-            <li class="flex items-center justify-between">
-              <div>
-                <div class="font-medium">{u.name}</div>
-                <div class="text-sm text-base-content/60">{u.email}</div>
+        <div class="list bg-base-100 rounded-lg border border-base-200 divide-y divide-base-200">
+          {resolved().map((u: User) => (
+            <div class="list-row items-center gap-3 py-3 px-3">
+              <div class="list-col-grow min-w-0">
+                <div class="font-medium truncate">{u?.name || '(no name)'}</div>
+                <div class="text-sm text-base-content/60 truncate">{u?.email || '—'}</div>
               </div>
-              <div>
+              <div class="flex items-center gap-2">
                 <button class="btn btn-ghost btn-sm" onClick={() => props.onDelete && props.onDelete(u.id)}>Delete</button>
               </div>
-            </li>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );
@@ -121,7 +136,7 @@ export const UsersPanel: Component<UsersPanelProps> = (props) => {
       const resp = await fetch(`${API_BASE}/users`, { credentials: "include" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const data = await resp.json();
-      setUsers(data as any[]);
+      setUsers((data as any[]).map(normalizeUser).filter(Boolean) as User[]);
     } catch (e) {
       console.error("UsersPanel: failed to load users", e);
       setError("Failed to load users");

@@ -1,0 +1,22 @@
+---
+import Layout from "@/layouts/Base.astro";
+import ErrorPage from "@/components/ErrorPage.astro";
+import { getLangFromUrl, useTranslations } from "@/i18n/utils";
+
+const lang = Astro.url.searchParams.get('l') || getLangFromUrl(Astro.url);
+const t = useTranslations(lang as any);
+---
+
+<Layout title={t('error.maintenance.title')}>
+  <ErrorPage
+    code="503"
+    title={t('error.maintenance.title')}
+    message={t('error.maintenance.message')}
+    primaryHref="/"
+    primaryLabel={t('error.home')}
+  >
+    <div slot="actions" class="flex items-center gap-4">
+      <a href="/" class="btn btn-primary px-8 text-base font-semibold">{t('error.home')}</a>
+    </div>
+  </ErrorPage>
+</Layout>

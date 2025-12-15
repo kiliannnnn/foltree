@@ -1,14 +1,104 @@
+import { createBrowserClient, createServerClient, parseCookieHeader, type CookieOptions } from '@supabase/ssr';
 import { createClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { AstroCookies } from 'astro';
 import type { Database } from 'types';
-import { isValidUrl } from "./utils.js";
+import { isValidUrl } from './utils.js';
 
-const supabaseUrl = import.meta.env?.PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env?.PUBLIC_SUPABASE_ANON_KEY;
+type SupabaseEnv = { url?: string; anonKey?: string };
+type SupabaseClientTyped = ReturnType<typeof createClient<Database>>;
 
-// Guarded client creation: returns `null` if env is missing/invalid so calling code can fall back safely.
-export const supabase =
-  isValidUrl(supabaseUrl) && typeof supabaseAnonKey === 'string' && supabaseAnonKey.length > 0
-    ? createClient<Database>(supabaseUrl!, supabaseAnonKey!)
-    : null;
-    
-export default supabase;
+let browserClient: SupabaseClientTyped | null;
+let nodeClient: SupabaseClientTyped | null;
+
+function resolveSupabaseEnv(): SupabaseEnv {
+  const metaEnv = typeof import.meta !== 'undefined' ? (import.meta as any).env : undefined;
+  const url =
+    metaEnv?.PUBLIC_SUPABASE_URL ??
+    metaEnv?.SUPABASE_URL ??
+    process.env.PUBLIC_SUPABASE_URL ??
+    process.env.SUPABASE_URL;
+
+  const anonKey =
+    metaEnv?.PUBLIC_SUPABASE_ANON_KEY ??
+    metaEnv?.SUPABASE_ANON_KEY ??
+    process.env.PUBLIC_SUPABASE_ANON_KEY ??
+    process.env.SUPABASE_ANON_KEY;
+
+  return { url, anonKey };
+}
+
+/**
+ * Creates a per-request Supabase client for server-side use (Astro middleware, endpoints, SSR).
+ * Returns null when env vars are missing/invalid so callers can gracefully skip Supabase logic.
+ */
+export function createSupabaseServerClient(request: Request, cookies: AstroCookies) {
+  const { url, anonKey } = resolveSupabaseEnv();
+
+  if (typeof url !== 'string' || typeof anonKey !== 'string' || !isValidUrl(url) || anonKey.length === 0) {
+    return null;
+  }
+
+  return createServerClient<Database>(url, anonKey, {
+    cookies: {
+      getAll() {
+        return parseCookieHeader(request.headers.get('cookie') ?? '').map(
+          ({ name, value }: { name: string; value?: string }) => ({ name, value: value ?? '' })
+        );
+      },
+      setAll(cookiesToSet: { name: string; value: string; options?: CookieOptions }[]) {
+        cookiesToSet.forEach(({ name, value, options }) => cookies.set(name, value, options));
+      },
+    },
+  });
+}
+
+/**
+ * Creates (and memoizes) a browser client for SPA contexts (Tauri/web). Returns null when
+ * running outside the browser or when env vars are missing/invalid.
+ */
+export function getSupabaseBrowserClient(): SupabaseClient<Database> | null {
+  if (browserClient) return browserClient;
+
+  if (typeof window === 'undefined') {
+    return null;
+  }
+
+  const { url, anonKey } = resolveSupabaseEnv();
+
+  if (typeof url !== 'string' || typeof anonKey !== 'string' || !isValidUrl(url) || anonKey.length === 0) {
+    return null;
+  }
+
+  browserClient = createBrowserClient<Database>(url, anonKey) as SupabaseClientTyped;
+  return browserClient;
+}
+
+/**
+ * Creates (and memoizes) a Node/server client for long-lived contexts (CLI/server).
+ * Uses process.env fallbacks so it works when import.meta.env is unavailable.
+ */
+export function getSupabaseServiceClient(): SupabaseClient<Database> | null {
+  if (nodeClient) return nodeClient;
+
+  // If we're actually in a browser, defer to the browser client instead.
+  if (typeof window !== 'undefined') {
+    return getSupabaseBrowserClient();
+  }
+
+  const { url, anonKey } = resolveSupabaseEnv();
+
+  if (typeof url !== 'string' || typeof anonKey !== 'string' || !isValidUrl(url) || anonKey.length === 0) {
+    return null;
+  }
+
+  nodeClient = createClient<Database>(url, anonKey) as SupabaseClientTyped;
+  return nodeClient;
+}
+
+// Convenience export for existing imports in client-only contexts (e.g. Tauri app)
+export const supabase = typeof window !== 'undefined' ? getSupabaseBrowserClient() : getSupabaseServiceClient();
+
+// Usage notes:
+// - Fill `src/database.types.ts` with your DB types and export `Database` so the client is strongly typed.
+// - Do NOT commit real secret keys. Use a `.env` file locally and set env vars in your deployment platform.

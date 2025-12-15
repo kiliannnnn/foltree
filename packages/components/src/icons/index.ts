@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT
-// Icons manifest generated from /Users/kilian/Web/Galaxy/packages/components/src/icons
+// Icons manifest generated from /Users/kilian/Dev/Galaxy/packages/components/src/icons
 
 import Icon_about_fill from './tsx/about_fill';
 import Icon_about_outline from './tsx/about_outline';

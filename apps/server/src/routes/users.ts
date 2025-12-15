@@ -17,7 +17,18 @@ export async function registerUserRoutes(fastify: FastifyInstance, core: any) {
     schema: {
       summary: '',
       response: {
-        200: { type: 'array', items: { type: 'object' } },
+        200: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              id: { type: 'string' },
+              name: { type: 'string' },
+              email: { type: 'string' },
+            },
+            additionalProperties: false,
+          },
+        },
       },
     },
   }, async (request, reply) => {

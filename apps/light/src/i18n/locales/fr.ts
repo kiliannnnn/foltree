@@ -17,16 +17,18 @@ export const fr = {
   'nav.accessibility': 'Déclaration d\'accessibilite',
 
   // error pages
-  'error.401.title': "401 Non autorisé",
+  'error.401.title': "Non autorisé",
   'error.401.message': "Accès non autorisé. Vous devez être connecté pour voir cette page.",
-  'error.403.title': "403 Interdit",
+  'error.403.title': "Interdit",
   'error.403.message': "Vous n'avez pas la permission d'accéder à cette page.",
-  'error.404.title': "404 Introuvable",
+  'error.404.title': "Introuvable",
   'error.404.message': "L'étoile que vous recherchez est introuvable dans cette galaxie.",
-  'error.418.title': "418 Je suis une théière",
+  'error.418.title': "Je suis une théière",
   'error.418.message': "Je suis une théière — le serveur refuse de préparer du café pour cette requête.",
-  'error.503.title': "503 Service indisponible",
+  'error.503.title': "Service indisponible",
   'error.503.message': "Service indisponible. Veuillez réessayer plus tard.",
+    'error.maintenance.title': 'Maintenance en cours',
+    'error.maintenance.message': 'Nous améliorons le site. Revenez dans quelques instants.',
   'error.goBack': 'Retour',
   'error.home': 'Accueil',
 

@@ -1,4 +1,4 @@
-import { supabase } from 'core';
+import { createSupabaseServerClient } from 'core';
 import { sequence } from "astro:middleware";
 import type { APIContext } from 'astro';
 import { getLangFromUrl, useTranslationsRoute } from "@/i18n/utils";
@@ -7,9 +7,29 @@ interface NextFunction {
     (): Promise<Response>;
 }
 
-const adminWhitelist = import.meta.env?.ADMIN_WHITELIST
-    ? import.meta.env.ADMIN_WHITELIST.split(',').map((s: string) => s.trim()).filter(Boolean)
-    : [];
+async function maintenance(context: APIContext, next: NextFunction): Promise<Response> {
+    const response = await next();
+
+    const MAINTENANCE_LEVEL = import.meta.env.MAINTENANCE_LEVEL || '0';
+    const blockedPages = ['/contact'];
+    const pathname = context.url.pathname;
+    const lang = getLangFromUrl(context.url);
+
+    if (pathname === '/error/maintenance') {
+        return response;
+    }
+
+    // Level 2: Block all
+    if (MAINTENANCE_LEVEL === '2') {
+        return context.rewrite(`/error/maintenance?l=${lang}`);
+    }
+    // Level 1: Block only specific pages
+    if (MAINTENANCE_LEVEL === '1' && blockedPages.some(page => pathname.startsWith(page))) {
+        return context.rewrite(`/error/maintenance?l=${lang}`);
+    }
+
+    return response;
+}
 
 async function status({ url, rewrite }: APIContext, next: NextFunction): Promise<Response> {
     const response = await next();
@@ -32,7 +52,7 @@ async function status({ url, rewrite }: APIContext, next: NextFunction): Promise
     return response;
 }
 
-async function auth({ locals, url, cookies, redirect }: APIContext, next: NextFunction): Promise<Response> {
+async function auth({ locals, url, cookies, redirect, request }: APIContext, next: NextFunction): Promise<Response> {
     const pathname = url.pathname;
     const lang = getLangFromUrl(url);
     const tRoute = useTranslationsRoute(lang);
@@ -42,29 +62,12 @@ async function auth({ locals, url, cookies, redirect }: APIContext, next: NextFu
     // TODO : add your admin routes
     const adminRoutes = [tRoute('/admin')];
     
-    const accessToken = cookies.get("sb-access-token");
-    const refreshToken = cookies.get("sb-refresh-token");
-
     let user: App.Locals['sb_user'] | null = null;
-    if (supabase) {
-        let session;
-        try {
-            if (refreshToken && accessToken) {
-                session = await supabase.auth.setSession({
-                    refresh_token: refreshToken.value,
-                    access_token: accessToken.value,
-                });
-                if (session.error) {
-                    cookies.delete("sb-access-token", { path: "/" });
-                    cookies.delete("sb-refresh-token", { path: "/" });
-                }
-            }
-        } catch (error) {
-            cookies.delete("sb-access-token", { path: "/" });
-            cookies.delete("sb-refresh-token", { path: "/" });
-        }
+    const supabase = createSupabaseServerClient(request, cookies);
+    locals.supabase = supabase;
 
-        if (accessToken && refreshToken) {
+    if (supabase) {
+        try {
             const { data, error } = await supabase.auth.getUser();
             if (error) {
                 cookies.delete("sb-access-token", { path: "/" });
@@ -83,6 +86,9 @@ async function auth({ locals, url, cookies, redirect }: APIContext, next: NextFu
             } else {
                 user = null;
             }
+        } catch (error) {
+            cookies.delete("sb-access-token", { path: "/" });
+            cookies.delete("sb-refresh-token", { path: "/" });
         }
         locals.sb_user = user as App.Locals['sb_user'] | null;
     } else {
@@ -111,6 +117,11 @@ async function auth({ locals, url, cookies, redirect }: APIContext, next: NextFu
         return redirect(tRoute('/'));
     }
 
+    const adminWhitelist = (import.meta.env.ADMIN_WHITELIST ?? '')
+        .split(',')
+        .map((id: string) => id.trim())
+        .filter(Boolean);
+
     if (user && adminWhitelist.includes(user.id)) {
         locals.isAdmin = true;
     } else {
@@ -124,4 +135,4 @@ async function auth({ locals, url, cookies, redirect }: APIContext, next: NextFu
     return response;
 }
 
-export const onRequest = sequence(status, auth);
+export const onRequest = sequence(maintenance, status, auth);

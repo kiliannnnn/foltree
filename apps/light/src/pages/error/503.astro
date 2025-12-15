@@ -1,6 +1,6 @@
 ---
 import Layout from "@/layouts/Base.astro";
-import Theme from '@/components/Theme';
+import ErrorPage from "@/components/ErrorPage.astro";
 import { getLangFromUrl, useTranslations } from '@/i18n/utils';
 
 const lang = Astro.url.searchParams.get('l') || getLangFromUrl(Astro.url);
@@ -8,88 +8,18 @@ const t = useTranslations(lang as any);
 ---
 
 <Layout title={t('error.503.title')}>
-    <main class="relative flex flex-col justify-center items-center min-h-screen w-full bg-linear-to-br from-base-100 to-base-200 overflow-hidden px-8 py-12">
-        <div class="absolute inset-0 animate-float pointer-events-none z-0" style="background: radial-gradient(circle at 60% 40%, #a5b4fc33 0%, transparent 70%), radial-gradient(circle at 30% 70%, #fca5a533 0%, transparent 70%);"></div>
-        <div class="flex flex-col gap-10 w-full max-w-xl z-10">
-            <div class="w-full flex flex-col items-center">
-                <span class="relative text-[12rem] font-extrabold bg-clip-text gradient-404 animate-glow-bg outlined-text" style="z-index:2; color: transparent;">503</span>
-                <span class="mt-2 text-lg text-base-content/80 italic animate-detail">{t('error.503.message')}</span>
-            </div>
-
-            <div class="w-full flex flex-row gap-4 justify-center items-center mt-6 animate-buttons">
-                <button onclick="history.back()" class="btn btn-secondary text-lg px-6 py-3 shadow-lg transition-transform duration-200 hover:scale-110">{t('error.goBack')}</button>
-                <a href="/" class="btn btn-primary text-lg px-6 py-3 shadow-lg transition-transform duration-200 hover:scale-110">{t('error.home')}</a>
-                <div class="animate-theme"><Theme client:only="solid-js" /></div>
-            </div>
+    <ErrorPage
+        code="503"
+        title={t('error.503.title')}
+        message={t('error.503.message')}
+        primaryHref="/"
+        primaryLabel={t('error.home')}
+    >
+        <div slot="actions" class="flex items-center gap-4">
+            <button type="button" onclick="history.back()" class="btn btn-secondary px-8 text-base font-semibold">
+                {t('error.goBack')}
+            </button>
+            <a href="/" class="btn btn-primary px-8 text-base font-semibold">{t('error.home')}</a>
         </div>
-        <style>
-            .animate-float {
-                animation: floatBg 8s ease-in-out infinite alternate;
-            }
-            @keyframes floatBg {
-                0% { transform: translateY(0px) scale(1); }
-                100% { transform: translateY(-30px) scale(1.03); }
-            }
-            .animate-glow-bg::before {
-                content: '';
-                position: absolute;
-                left: 50%;
-                top: 50%;
-                transform: translate(-50%, -50%);
-                width: 130%;
-                height: 110%;
-                border-radius: 40% 60% 55% 45% / 50% 40% 60% 50%;
-                background: radial-gradient(ellipse at 60% 40%, #6366f1ff 0%, #a78bfaff 40%, #f472b6ff 80%, transparent 100%),
-                            radial-gradient(ellipse at 30% 70%, #818cf8ff 0%, transparent 70%);
-                filter: blur(56px);
-                opacity: 0.8;
-                z-index: -1;
-                pointer-events: none;
-                animation: glowBgAnim 5.5s cubic-bezier(.4,.7,.3,1) infinite alternate;
-            }
-            @keyframes glowBgAnim {
-                0% { opacity: 0.6; filter: blur(36px); border-radius: 40% 60% 55% 45% / 50% 40% 60% 50%; }
-                50% { opacity: 1; filter: blur(80px); border-radius: 60% 40% 45% 55% / 40% 60% 50% 60%; }
-                100% { opacity: 0.6; filter: blur(36px); border-radius: 40% 60% 55% 45% / 50% 40% 60% 50%; }
-            }
-            .gradient-404 {
-                background: linear-gradient(90deg,
-                    var(--color-primary),
-                    var(--color-secondary) 50%,
-                    var(--color-accent)
-                );
-                -webkit-background-clip: text;
-                background-clip: text;
-                color: transparent;
-            }
-            .animate-detail {
-                animation: fadeSlideUp 1.5s cubic-bezier(.4,.7,.3,1) 0.5s both;
-            }
-            @keyframes fadeSlideUp {
-                0% { opacity: 0; transform: translateY(30px); }
-                60% { opacity: 1; transform: translateY(-4px); }
-                100% { opacity: 1; transform: translateY(0px); }
-            }
-            .animate-buttons {
-                animation: fadeInButtons 1.2s cubic-bezier(.4,.7,.3,1) 1.2s both;
-            }
-            @keyframes fadeInButtons {
-                0% { opacity: 0; transform: scale(0.8) translateY(20px); }
-                60% { opacity: 1; transform: scale(1.05) translateY(-2px); }
-                100% { opacity: 1; transform: scale(1) translateY(0px); }
-            }
-            .animate-theme {
-                animation: themePulse 2.5s cubic-bezier(.4,.7,.3,1) infinite alternate;
-            }
-            @keyframes themePulse {
-                0% { filter: drop-shadow(0 0 0px #a5b4fc); }
-                100% { filter: drop-shadow(0 0 12px #a5b4fc); }
-            }
-
-            .outlined-text {
-                -webkit-text-stroke: 2px var(--color-base-300);
-                paint-order: stroke fill;
-            }
-        </style>
-    </main>
+    </ErrorPage>
 </Layout>
