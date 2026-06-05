@@ -1,34 +1,17 @@
 {
   "name": "terminal",
   "version": "1.0.0",
-  "description": "",
-  "main": "dist/index.js",
+  "private": true,
+  "description": "Rust terminal template for Galaxy projects",
   "scripts": {
-    "clean": "rimraf dist",
-    "build": "npm run clean && tsc",
-    "pkgmac": "pkg . --targets node18-macos-arm64 --output bin/galaxy-macos",
-    "pkgwin": "pkg . --targets node18-win-x64 --output bin/galaxy-win.exe",
-    "pkglinux": "pkg . --targets node18-linux-x64 --output bin/galaxy-linux",
-    "dev:watch": "nodemon --watch src --ext ts --exec tsx src/index.ts",
-    "dev:run": "ts-node src/index.ts",
-    "start": "node dist/index.js"
+    "build": "cargo build --release -p galaxy",
+    "dev:run": "cargo run -p galaxy --",
+    "pkgmac": "bash ../../scripts/build-cli.sh",
+    "pkgwin": "bash ../../scripts/build-cli.sh",
+    "pkglinux": "bash ../../scripts/build-cli.sh",
+    "start": "cargo run -p galaxy --"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "commander": "^14.0.0"
-  },
-  "bin": "dist/index.js",
-  "pkg": {
-    "scripts": [
-      "dist/**/*.js"
-    ],
-    "assets": []
-  },
-  "devDependencies": {
-    "@types/commander": "^2.12.0",
-    "pkg": "^5.8.1"
-  }
+  "license": "ISC"
 }

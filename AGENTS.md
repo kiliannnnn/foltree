@@ -1,0 +1,62 @@
+<!-- AI agent instructions for contributors -->
+# Agent Instructions — Galaxy monorepo
+
+Purpose: give an AI coding assistant the exact, actionable knowledge it needs to be productive in this repository.
+
+- Big picture: this is a Node.js monorepo (npm workspaces) with Rust workspaces for native apps/tooling. It builds a Tauri desktop app (`apps/heavy`), an Astro web site (`apps/light`), a small API/server (`apps/server`) and a Rust CLI template (`apps/terminal`). Shared TS code lives in `packages/*` (`core`, `components`, `types`). The root `package.json` orchestrates multi-workspace builds and helper scripts.
+
+- Use these anchors when reasoning or making changes:
+  - `package.json` (repo root): composite build/dev scripts and workspace orchestration.
+  - `scripts/` folder: `sync-env.js`, `generate-tailwind-classes.js`, `generate-icons-manifest.js`, `scan-translations.js` — these are side-effectful helpers the repo relies on.
+  - `apps/heavy`: Tauri + Solid + Vite. Look at `apps/heavy/src-tauri/tauri.conf.json` and `apps/heavy/src-tauri/` for native integration and Rust build steps.
+  - `apps/light`: Astro + Solid and the Supabase auth flows (`apps/light/src/lib/supabase.ts`).
+  - `apps/terminal`: Rust CLI template. Look at `apps/terminal/src/cli.rs`, `apps/terminal/src/commands/update.rs`, `apps/terminal/Cargo.toml`, `scripts/build-cli.sh`, and `scripts/install-cli.sh`.
+  - `packages/core`, `packages/components`, `packages/types`: compiled/shared artifacts used across apps. `packages/core` contains `vitest` tests in `packages/core/tests`.
+
+- Common developer flows (explicit commands):
+  - Install dependencies: `npm install` at repo root (workspaces). Use `-w <workspace>` to run workspace-specific scripts from root.
+  - Dev web (light): `npm run dev -w light` or from `apps/light`: `npm run dev`.
+  - Dev desktop (heavy / Tauri): `npm run dev:heavy` or `npm run tauri:dev -w heavy`.
+  - Dev server: `npm run dev:server`.
+  - Dev terminal CLI: `npm run dev:terminal` or `npm run dev:run -w terminal`.
+  - Full repo build: `npm run build` (runs `scripts/sync-env.js`, builds `types`, generates tailwind/classes, builds `core/components/terminal/server/heavy/light`).
+  - Generate per-workspace env files: `npm run generate:env` (runs `scripts/sync-env.js`). Important before running apps that expect `.env`.
+  - Regenerate Tailwind classes: `npm run generate:classes` (`scripts/generate-tailwind-classes.js`).
+  - Regenerate icon manifest & components: `npm run generate:icons` (`scripts/generate-icons-manifest.js`).
+  - Scan translations / i18n reports: `npm run scan-translations -- --open --vscode`.
+  - Test Rust terminal: `cargo test -p galaxy` before setup, or `cargo test -p <project-slug>` after setup.
+
+- Project-specific conventions and patterns:
+  - Workspace-aware commands: prefer `npm run <script> -w <workspace>` when invoking from repo root to ensure the correct working directory and package context.
+  - Env handling: the canonical flow is a root `.env` + `npm run generate:env` to create minimal `.env` files per workspace. Do not assume a workspace has a complete `.env` unless generated.
+  - Tailwind class extraction: the repo uses a generator that writes `packages/core/classes.html` to keep utilities visible to Tailwind’s JIT/purge. When adding dynamic classes, run the generator.
+  - Icons: SVG sources live under `packages/components/src/icons`. Add SVGs there and run `npm run generate:icons` so the manifest and TSX components stay in sync.
+  - i18n: translations live under `apps/*/src/i18n`. Use `scripts/scan-translations.js` to detect missing/unused keys and produce reports in `scripts/output`.
+  - Template setup: `scripts/setup-template.sh --name <project-name> --origin <repo-url>` derives a package slug, Rust crate identifier, and release env prefix. It renames common `Galaxy`/`galaxy` occurrences across package metadata, Tauri config, Rust crates, the terminal binary/artifacts, release scripts, app labels, README, CHANGELOG, and AGENTS.
+  - Terminal release lifecycle: the Rust CLI keeps only `update` and `uninstall` by default. `update` and `scripts/install-cli.sh` require `<PROJECT>_RELEASE_REPO=owner/repo`; artifact names are generated from the project slug.
+
+- Code and architecture cues to reference in PRs or patches:
+  - For auth flows and env-sensitive code: `apps/light/src/lib/supabase.ts` and `apps/heavy/src-tauri/*` (native hooks).
+  - Shared types: `packages/types/src` — prefer adding or updating types here when changing data models used across workspaces.
+  - UI components: `packages/components/src/ui` and icons under `packages/components/src/icons`.
+  - Server entry: `apps/server/src/index.ts` (start here for API changes).
+  - Terminal entry: `apps/terminal/src/cli.rs`; lifecycle command implementations live under `apps/terminal/src/commands`.
+
+- Tests & verification:
+  - `packages/core` uses `vitest` (`npm run test` in that package). Run package-local tests with `npm run test -w core` from root.
+  - `apps/terminal` uses Cargo tests/builds. Run `cargo test -p galaxy`, `cargo build --release -p galaxy`, and `npm run build -w terminal` before setup. After setup, replace `galaxy` with the generated package slug.
+  - No global `test` script at root: inspect each workspace/package for its own test targets.
+
+- Safety & expectations for AI edits:
+  - Prefer small, focused changes limited to a single package/app unless the change explicitly needs workspace-wide edits (e.g., a type change in `packages/types`).
+  - If modifying build scripts or `scripts/*`, ensure to preserve flags used by the root `build` sequence (`sync-env`, tailwind/classes, icons manifest generation).
+  - If modifying `scripts/setup-template.sh`, check that renamed projects still build with npm workspace scripts and Cargo package names. Avoid broad text replacement that renames the `galaxy` icon key unless the icon manifest is regenerated.
+  - Avoid making unverifiable assumptions about external toolchains (Rust, Android SDK, Xcode). When a change touches native packaging, add comments/instructions for manual verification.
+
+- Example quick fixes (what to do and where):
+  - Missing env variable used by `apps/light`: add to `packages/types` and update `.env.example` at repo root, then run `npm run generate:env`.
+  - New shared React/Solid/TS type: add to `packages/types/src`, run `npm run build -w types`, and update consumers via import paths like `import { Foo } from 'types'`.
+  - New UI icon: add `my-icon.svg` into `packages/components/src/icons/svg/`, run `npm run generate:icons`, and import the generated icon from `packages/components`.
+  - New terminal command: add a Rust module under `apps/terminal/src/commands`, expose it in `commands/mod.rs`, wire it through `apps/terminal/src/cli.rs`, then run `cargo test -p galaxy` and `npm run build -w terminal`.
+
+If anything here is unclear or you'd like more examples (e.g., the exact Vite/Tauri dev sequence or how tests are organized across packages), tell me which area to expand and I'll iterate.

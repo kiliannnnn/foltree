@@ -1,4 +1,4 @@
-# 🌌 Galaxy — Monorepo
+# Galaxy — Monorepo
 
 Galaxy is a modern monorepo template and app collection used as the foundation for an example desktop/web/cli project. This README replaces the older, out-of-date document and focuses on practical developer workflows, workspace layout, and the many custom scripts included in this repository.
 
@@ -63,12 +63,13 @@ chmod +x scripts/setup-template.sh
 ```
 
 What the script does:
-- Adds a read-only `galaxy` remote (renames the cloned `origin` when present) so you can fetch upstream template commits.
+- Derives a package/binary slug, Rust crate identifier, and release env prefix from `--name`.
+- Adds a read-only `template` remote (renames the cloned `origin` when present) so you can fetch upstream template commits.
 - Adds your `origin` remote and sets the current branch to track `origin/<branch>`.
-- Backs up `README.md` -> `README.galaxy.md` and `CHANGELOG.md` -> `CHANGELOG.galaxy.md`.
-- Replaces `README.md` and `CHANGELOG.md` with minimal placeholders (backups keep the template docs).
-- Updates the root `package.json` name & resets version to `0.1.0`.
-- Updates `apps/heavy/src-tauri/tauri.conf.json`, `apps/heavy/src-tauri/Cargo.toml`, and `apps/heavy/src-tauri/src/main.rs` with the new name.
+- Backs up `README.md`, `CHANGELOG.md`, and `AGENTS.md` to `*.template.md`.
+- Replaces `README.md`, `CHANGELOG.md`, and `AGENTS.md` with minimal project-specific placeholders.
+- Updates root package metadata and lock metadata, then resets the root version to `0.1.0`.
+- Updates Tauri config, Tauri Rust package/lib names, the Rust terminal package/binary name, release artifact names, install/update env vars, and common app-facing labels.
 - Commits local changes (if any) and pushes the current branch to `origin`, setting upstream.
 
 After the script completes you can continue working and `git push` will default to your `origin` remote.
@@ -117,7 +118,7 @@ Top-level layout (relevant parts):
   - heavy/    — Tauri desktop app (Solid + Tailwind + DaisyUI)
   - light/    — Web site (Astro + Solid)
   - server/   — Fastify API (TypeScript)
-  - terminal/ — CLI utility (Node.js)
+  - terminal/ — Rust CLI template with update/uninstall lifecycle commands
 - packages/
   - components/ — shared UI components
   - core/       — shared utilities and logic
@@ -150,10 +151,10 @@ Examples and commonly used scripts:
   - `npm run build` — compile TypeScript to `dist`
 
 - apps/terminal (CLI):
-  - `npm run dev:watch` — watch and run `tsx` with `nodemon` while editing
-  - `npm run dev:run` — run CLI directly via `ts-node`
-  - `npm run build` — compile the CLI (tsc)
-  - `npm run pkgmac|pkgwin|pkglinux` — create packaged executables for target platforms using `pkg`
+  - `npm run dev:run` — run the Rust CLI through Cargo
+  - `npm run build` — build the release CLI binary with Cargo
+  - `npm run pkgmac|pkgwin|pkglinux` — run the cross-platform CLI artifact builder
+  - Runtime commands exposed by default: `update`, `uninstall`, `help`, `--version`
 
 - packages/components, packages/core, packages/types
   - `npm run build` — build or compile the package
@@ -182,7 +183,7 @@ Note on workspace flags: The root uses npm workspace flags (`-w <workspace>`). F
   - Purpose: Remove dist artifacts across packages/apps using `rimraf`.
 
 - Packaging helpers: `pkgmac`, `pkgwin`, `pkglinux`, `pkgandroid`, `pkgios`
-  - These scripts combine steps: build the CLI artifact in `terminal` (via `pkg`) and then run `tauri build -w heavy` or platform-specific tauri builds.
+  - These scripts combine steps: build the Rust CLI artifact in `terminal` and then run `tauri build -w heavy` or platform-specific tauri builds.
   - Use carefully — building native packages depends on platform tooling (Rust, Android SDK, Xcode, WiX, etc.).
 
 - `npm run dev` (root)
@@ -206,6 +207,8 @@ Note on workspace flags: The root uses npm workspace flags (`-w <workspace>`). F
 
 - Release helpers: `release:major`, `release:minor`, `release:patch`
   - Uses `standard-version` to bump and tag releases.
+  - The terminal updater/installer expects GitHub release artifacts named `<binary>-macos-amd64`, `<binary>-macos-arm64`, `<binary>-linux-amd64`, `<binary>-win-amd64.exe`, plus `checksums.txt`.
+  - Set `<PROJECT>_RELEASE_REPO=owner/repo` before using the generated installer or CLI `update` command. The exact prefix is derived from the project name by `scripts/setup-template.sh`.
 
 ---
 

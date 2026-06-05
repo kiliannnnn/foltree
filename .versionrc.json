@@ -1,0 +1,14 @@
+{
+  "bumpFiles": [
+    "package.json",
+    "package-lock.json",
+    {
+      "filename": "apps/terminal/Cargo.toml",
+      "updater": "scripts/standard-version-cargo-toml.cjs"
+    },
+    {
+      "filename": "Cargo.lock",
+      "updater": "scripts/standard-version-cargo-lock.cjs"
+    }
+  ]
+}

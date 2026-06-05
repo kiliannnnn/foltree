@@ -27,3 +27,6 @@ pnpm-debug.log*
 .idea/
 .vscode/
 .github/
+
+# rust build artifacts 
+target/
