@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.3.0](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.2.2...v1.3.0) (2026-06-05)
+
 ### [1.2.2](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.2.1...v1.2.2) (2025-12-15)
 
 
