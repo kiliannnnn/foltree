@@ -20,7 +20,7 @@ Galaxy is a modern monorepo template and app collection used as the foundation f
 
 This repository contains multiple apps and shared packages in a single workspace. The main goals are:
 
-- Provide a cross-platform desktop GUI (Tauri + Solid) alongside a web frontend (Astro + Solid) and a small server and CLI tooling.
+- Provide a cross-platform desktop GUI (Tauri + Solid) alongside a web frontend (Astro + Solid), browser extension starter, small server and CLI tooling.
 - Share types and utilities between packages.
 - Provide small helper scripts to automate common tasks (env syncing, icon manifest generation, i18n scanning, etc.).
 
@@ -96,6 +96,9 @@ node scripts/sync-env.js
   - npm run dev:server
 - Terminal CLI (dev mode):
   - npm run dev:run -w terminal
+- Browser extension:
+  - npm run dev:extension
+  - npm run dev:firefox -w extension
 
 Or run the combined dev flow configured in the root `package.json` (may spawn multiple processes):
 
@@ -117,6 +120,7 @@ Top-level layout (relevant parts):
 - apps/
   - heavy/    — Tauri desktop app (Solid + Tailwind + DaisyUI)
   - light/    — Web site (Astro + Solid)
+  - extension/ — Browser extension template (WXT + Solid)
   - server/   — Fastify API (TypeScript)
   - terminal/ — Rust CLI template with update/uninstall lifecycle commands
 - packages/
@@ -156,6 +160,13 @@ Examples and commonly used scripts:
   - `npm run pkgmac|pkgwin|pkglinux` — run the cross-platform CLI artifact builder
   - Runtime commands exposed by default: `update`, `uninstall`, `help`, `--version`
 
+- apps/extension (browser extension):
+  - `npm run dev` — run WXT dev mode for Chrome
+  - `npm run dev:chrome|dev:firefox|dev:edge|dev:safari` — run WXT dev mode for a specific browser target
+  - `npm run build:chrome|build:firefox|build:edge|build:safari` — build the default browser-family outputs
+  - `npm run build:all` — build Chromium, Firefox, Edge, and Safari targets
+  - `npm run zip:*` — create store-ready archives for a target
+
 - packages/components, packages/core, packages/types
   - `npm run build` — build or compile the package
   - `npm run build:watch` (when present) — start watch mode
@@ -172,7 +183,7 @@ Note on workspace flags: The root uses npm workspace flags (`-w <workspace>`). F
 
 - `npm run build`
   - Purpose: Full repo build pipeline. It runs `scripts/sync-env.js`, then builds packages in the correct order and runs the tailwind/icon generation helpers.
-  - Behavior: Runs `build` for `types`, generates tailwind classes, builds `core`, generates icons manifest, then builds `components`, `terminal`, `server`, `heavy`, and `light`.
+  - Behavior: Runs `build` for `types`, generates tailwind classes, builds `core`, generates icons manifest, then builds `components`, `terminal`, `extension`, `server`, `heavy`, and `light`.
   - Use when: preparing artifacts for packaging or release.
 
 - `npm run build:apps` and `npm run build:packages`
@@ -190,7 +201,7 @@ Note on workspace flags: The root uses npm workspace flags (`-w <workspace>`). F
   - Purpose: convenience composite for development. It runs server dev, Tauri dev for heavy, and `light` dev (if configured).
   - Note: depending on how you run it, this may spawn multiple processes. You may prefer to run each app individually.
 
-- Shortcuts: `dev:server`, `dev:heavy`, `dev:light`, `dev:terminal`
+- Shortcuts: `dev:server`, `dev:heavy`, `dev:light`, `dev:terminal`, `dev:extension`
   - Each runs the corresponding workspace's dev script.
 
 - `npm run update-template` — wrapper for `scripts/update-template.js`.
@@ -209,6 +220,28 @@ Note on workspace flags: The root uses npm workspace flags (`-w <workspace>`). F
   - Uses `standard-version` to bump and tag releases.
   - The terminal updater/installer expects GitHub release artifacts named `<binary>-macos-amd64`, `<binary>-macos-arm64`, `<binary>-linux-amd64`, `<binary>-win-amd64.exe`, plus `checksums.txt`.
   - Set `<PROJECT>_RELEASE_REPO=owner/repo` before using the generated installer or CLI `update` command. The exact prefix is derived from the project name by `scripts/setup-template.sh`.
+
+- `npm run build:extension`
+  - Purpose: Build the WXT browser extension for Chromium, Firefox/Gecko, Edge, and Safari targets.
+  - Output: WXT writes generated manifests and bundles under `apps/extension/dist/extension`.
+  - Loading locally: use `apps/extension/dist/extension/chrome-mv3` as an unpacked extension in Chromium browsers such as Chrome, Arc, Brave, and Chromium. Use `firefox-mv3` for Firefox temporary add-ons. Safari output still requires Safari’s platform-specific wrapping/signing flow before distribution.
+  - Production: run `npm run zip:chrome -w extension`, `npm run zip:firefox -w extension`, `npm run zip:edge -w extension`, or `npm run zip:safari -w extension` to create upload archives. Chrome/Arc/Chromium-compatible builds use the Chromium ZIP; Edge can usually use the Chromium code path, but `npm run zip:edge -w extension` is available for an Edge Add-ons-specific package.
+
+### Browser extension workflow
+
+Development has two useful paths:
+
+- Fast WXT runner: `npm run dev:extension` starts WXT dev mode for the Chromium target and opens a browser with the extension installed. Use `npm run dev:firefox -w extension` for Firefox. To make WXT open Arc, create a local `apps/extension/web-ext.config.ts` and point the Chromium binary to Arc; keep that file uncommitted because the path is machine-specific.
+- Manual unpacked loading: run `npm run build:chrome -w extension`, then load `apps/extension/dist/extension/chrome-mv3` in Arc/Chrome/Brave/Chromium. The selected folder must contain the generated `manifest.json`.
+
+Production is ZIP-based:
+
+- Chromium family: `npm run zip:chrome -w extension`
+- Firefox/Gecko: `npm run zip:firefox -w extension`
+- Safari: `npm run zip:safari -w extension`
+- Default multi-target package: `npm run zip:all -w extension`
+
+The generated ZIPs are the artifacts to upload to browser stores or hand to a release pipeline. First-time store listings, review metadata, signing, and Safari app wrapping are still platform-specific steps outside WXT's normal build output.
 
 ---
 

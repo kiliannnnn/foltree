@@ -6,6 +6,7 @@ bin/
 
 # generated types
 .astro/
+.wxt/
 
 # dependencies
 node_modules/
@@ -30,3 +31,6 @@ pnpm-debug.log*
 
 # rust build artifacts 
 target/
+
+# web extension build output
+.output/

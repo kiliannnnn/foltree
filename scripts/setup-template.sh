@@ -12,7 +12,7 @@ Actions performed:
 - backup README.md / CHANGELOG.md / AGENTS.md to *.template.md
 - replace README.md / CHANGELOG.md / AGENTS.md with project-specific placeholders
 - update root package metadata, package lock metadata and versions
-- update Tauri product name, app title, identifier, Cargo package/lib names and Rust crate call
+- update Tauri product name, app title, extension name, identifier, Cargo package/lib names and Rust crate call
 - update the Rust terminal package, binary name, artifact names, release env vars and install/update scripts
 - replace common app-facing Galaxy labels with the new project name
 - commit changes and push the current branch to origin
@@ -211,6 +211,10 @@ updateJson("apps/terminal/package.json", (data) => {
   }
 });
 
+updateJson("apps/extension/package.json", (data) => {
+  data.description = `Cross-browser WebExtension template for ${displayName}`;
+});
+
 replaceText("apps/heavy/src-tauri/Cargo.toml", [
   [/name = "galaxy"/g, `name = "${slug}"`],
   [/name = "galaxy_lib"/g, `name = "${libName}"`],
@@ -321,6 +325,28 @@ replaceText("apps/heavy/src/pages/Contact.tsx", [
 
 replaceText("scripts/update-template.js", [
   [/Galaxy Template Updater/g, `${displayName} Template Updater`],
+]);
+
+replaceText("apps/extension/wxt.config.ts", [
+  [/Galaxy Extension/g, `${displayName} Extension`],
+  [/Galaxy projects/g, `${displayName} projects`],
+  [/short_name: "Galaxy"/g, `short_name: "${displayName.slice(0, 12)}"`],
+]);
+
+replaceText("apps/extension/entrypoints/popup/index.html", [
+  [/Galaxy Extension/g, `${displayName} Extension`],
+]);
+
+replaceText("apps/extension/entrypoints/popup/App.tsx", [
+  [/Galaxy Extension/g, `${displayName} Extension`],
+]);
+
+replaceText("apps/extension/entrypoints/options/index.html", [
+  [/Galaxy Extension Options/g, `${displayName} Extension Options`],
+]);
+
+replaceText("apps/extension/entrypoints/options/App.tsx", [
+  [/Galaxy Extension Options/g, `${displayName} Extension Options`],
 ]);
 NODE
   echo "- updated package, Tauri, Cargo, terminal, release script and common app labels"

@@ -3,13 +3,14 @@
 
 Purpose: give an AI coding assistant the exact, actionable knowledge it needs to be productive in this repository.
 
-- Big picture: this is a Node.js monorepo (npm workspaces) with Rust workspaces for native apps/tooling. It builds a Tauri desktop app (`apps/heavy`), an Astro web site (`apps/light`), a small API/server (`apps/server`) and a Rust CLI template (`apps/terminal`). Shared TS code lives in `packages/*` (`core`, `components`, `types`). The root `package.json` orchestrates multi-workspace builds and helper scripts.
+- Big picture: this is a Node.js monorepo (npm workspaces) with Rust workspaces for native apps/tooling. It builds a Tauri desktop app (`apps/heavy`), an Astro web site (`apps/light`), a WXT browser extension (`apps/extension`), a small API/server (`apps/server`) and a Rust CLI template (`apps/terminal`). Shared TS code lives in `packages/*` (`core`, `components`, `types`). The root `package.json` orchestrates multi-workspace builds and helper scripts.
 
 - Use these anchors when reasoning or making changes:
   - `package.json` (repo root): composite build/dev scripts and workspace orchestration.
   - `scripts/` folder: `sync-env.js`, `generate-tailwind-classes.js`, `generate-icons-manifest.js`, `scan-translations.js` — these are side-effectful helpers the repo relies on.
   - `apps/heavy`: Tauri + Solid + Vite. Look at `apps/heavy/src-tauri/tauri.conf.json` and `apps/heavy/src-tauri/` for native integration and Rust build steps.
   - `apps/light`: Astro + Solid and the Supabase auth flows (`apps/light/src/lib/supabase.ts`).
+  - `apps/extension`: WXT + Solid browser extension. Look at `apps/extension/wxt.config.ts` and `apps/extension/entrypoints/*` for manifest and extension surfaces.
   - `apps/terminal`: Rust CLI template. Look at `apps/terminal/src/cli.rs`, `apps/terminal/src/commands/update.rs`, `apps/terminal/Cargo.toml`, `scripts/build-cli.sh`, and `scripts/install-cli.sh`.
   - `packages/core`, `packages/components`, `packages/types`: compiled/shared artifacts used across apps. `packages/core` contains `vitest` tests in `packages/core/tests`.
 
@@ -19,12 +20,14 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
   - Dev desktop (heavy / Tauri): `npm run dev:heavy` or `npm run tauri:dev -w heavy`.
   - Dev server: `npm run dev:server`.
   - Dev terminal CLI: `npm run dev:terminal` or `npm run dev:run -w terminal`.
-  - Full repo build: `npm run build` (runs `scripts/sync-env.js`, builds `types`, generates tailwind/classes, builds `core/components/terminal/server/heavy/light`).
+  - Dev extension: `npm run dev:extension` or browser-specific scripts like `npm run dev:chromium -w extension` and `npm run dev:firefox -w extension`.
+  - Full repo build: `npm run build` (runs `scripts/sync-env.js`, builds `types`, generates tailwind/classes, builds `core/components/terminal/extension/server/heavy/light`).
   - Generate per-workspace env files: `npm run generate:env` (runs `scripts/sync-env.js`). Important before running apps that expect `.env`.
   - Regenerate Tailwind classes: `npm run generate:classes` (`scripts/generate-tailwind-classes.js`).
   - Regenerate icon manifest & components: `npm run generate:icons` (`scripts/generate-icons-manifest.js`).
   - Scan translations / i18n reports: `npm run scan-translations -- --open --vscode`.
   - Test Rust terminal: `cargo test -p galaxy` before setup, or `cargo test -p <project-slug>` after setup.
+  - Build browser extension: `npm run build:extension` or a target-specific command like `npm run build:chromium -w extension`.
 
 - Project-specific conventions and patterns:
   - Workspace-aware commands: prefer `npm run <script> -w <workspace>` when invoking from repo root to ensure the correct working directory and package context.
@@ -34,6 +37,7 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
   - i18n: translations live under `apps/*/src/i18n`. Use `scripts/scan-translations.js` to detect missing/unused keys and produce reports in `scripts/output`.
   - Template setup: `scripts/setup-template.sh --name <project-name> --origin <repo-url>` derives a package slug, Rust crate identifier, and release env prefix. It renames common `Galaxy`/`galaxy` occurrences across package metadata, Tauri config, Rust crates, the terminal binary/artifacts, release scripts, app labels, README, CHANGELOG, and AGENTS.
   - Terminal release lifecycle: the Rust CLI keeps only `update` and `uninstall` by default. `update` and `scripts/install-cli.sh` require `<PROJECT>_RELEASE_REPO=owner/repo`; artifact names are generated from the project slug.
+  - Extension manifests: WXT generates `manifest.json` per target under `apps/extension/dist/extension`. Keep requested permissions narrow, use `permissions: ["storage"]` by default, and add host permissions only for features that require them.
 
 - Code and architecture cues to reference in PRs or patches:
   - For auth flows and env-sensitive code: `apps/light/src/lib/supabase.ts` and `apps/heavy/src-tauri/*` (native hooks).
@@ -41,10 +45,12 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
   - UI components: `packages/components/src/ui` and icons under `packages/components/src/icons`.
   - Server entry: `apps/server/src/index.ts` (start here for API changes).
   - Terminal entry: `apps/terminal/src/cli.rs`; lifecycle command implementations live under `apps/terminal/src/commands`.
+  - Extension entrypoints: `apps/extension/entrypoints/background.ts`, `content.ts`, `popup`, and `options`.
 
 - Tests & verification:
   - `packages/core` uses `vitest` (`npm run test` in that package). Run package-local tests with `npm run test -w core` from root.
   - `apps/terminal` uses Cargo tests/builds. Run `cargo test -p galaxy`, `cargo build --release -p galaxy`, and `npm run build -w terminal` before setup. After setup, replace `galaxy` with the generated package slug.
+  - `apps/extension` uses WXT builds. Run `npm run build -w extension`, `npm run build:firefox -w extension`, and `npm run build:extension` for the default Chromium, Firefox, and Safari targets.
   - No global `test` script at root: inspect each workspace/package for its own test targets.
 
 - Safety & expectations for AI edits:
