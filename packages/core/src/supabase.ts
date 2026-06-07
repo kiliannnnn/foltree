@@ -13,17 +13,22 @@ let nodeClient: SupabaseClientTyped | null;
 
 function resolveSupabaseEnv(): SupabaseEnv {
   const metaEnv = typeof import.meta !== 'undefined' ? (import.meta as any).env : undefined;
+  const nodeEnv =
+    typeof process !== 'undefined' && typeof process.env !== 'undefined'
+      ? process.env
+      : undefined;
+
   const url =
     metaEnv?.PUBLIC_SUPABASE_URL ??
     metaEnv?.SUPABASE_URL ??
-    process.env.PUBLIC_SUPABASE_URL ??
-    process.env.SUPABASE_URL;
+    nodeEnv?.PUBLIC_SUPABASE_URL ??
+    nodeEnv?.SUPABASE_URL;
 
   const anonKey =
     metaEnv?.PUBLIC_SUPABASE_ANON_KEY ??
     metaEnv?.SUPABASE_ANON_KEY ??
-    process.env.PUBLIC_SUPABASE_ANON_KEY ??
-    process.env.SUPABASE_ANON_KEY;
+    nodeEnv?.PUBLIC_SUPABASE_ANON_KEY ??
+    nodeEnv?.SUPABASE_ANON_KEY;
 
   return { url, anonKey };
 }
@@ -70,7 +75,7 @@ export function getSupabaseBrowserClient(): SupabaseClient<Database> | null {
     return null;
   }
 
-  browserClient = createBrowserClient<Database>(url, anonKey) as SupabaseClientTyped;
+  browserClient = createBrowserClient<Database>(url, anonKey) as unknown as SupabaseClientTyped;
   return browserClient;
 }
 
