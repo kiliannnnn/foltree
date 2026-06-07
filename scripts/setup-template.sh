@@ -205,6 +205,16 @@ updateJson("apps/light/public/site.webmanifest", (data) => {
   data.short_name = displayName;
 });
 
+updateJson("assets/favicon-settings.json", (data) => {
+  if (data.icon?.touch) {
+    data.icon.touch.appTitle = displayName;
+  }
+  if (data.icon?.webAppManifest) {
+    data.icon.webAppManifest.name = displayName;
+    data.icon.webAppManifest.shortName = displayName;
+  }
+});
+
 updateJson("apps/terminal/package.json", (data) => {
   data.description = `Rust terminal CLI for ${displayName}`;
   if (data.scripts) {
