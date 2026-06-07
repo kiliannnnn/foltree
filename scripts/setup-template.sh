@@ -107,7 +107,7 @@ if [[ "$BACKED_UP_README" == true ]]; then
   cat > README.md <<README_EOF
 # $DISPLAY_NAME
 
-This project was initialized from an upstream template. The original template README has been preserved in \`README.template.md\`.
+This project was initialized from an upstream template. The original template README is preserved at [\`./README.template.md\`](./README.template.md).
 
 See the template backup for full upstream documentation and developer notes.
 
