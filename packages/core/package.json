@@ -15,9 +15,7 @@
   "license": "ISC",
   "type": "module",
   "devDependencies": {
-    "@vitest/ui": "^3.2.4"
-  },
-  "dependencies": {
-    "vitest": "^3.2.4"
+    "@vitest/ui": "^4.1.8",
+    "vitest": "^4.1.8"
   }
 }
