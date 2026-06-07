@@ -7,6 +7,7 @@ bin/
 # generated types
 .astro/
 .wxt/
+.generated/
 
 # dependencies
 node_modules/

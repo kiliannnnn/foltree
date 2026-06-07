@@ -214,7 +214,10 @@ Note on workspace flags: The root uses npm workspace flags (`-w <workspace>`). F
 - Generator shortcuts:
   - `npm run generate:env` — run `scripts/sync-env.js` (creates per-workspace `.env` files)
   - `npm run generate:classes` — runs `scripts/generate-tailwind-classes.js`
-  - `npm run generate:icons` — runs `scripts/generate-icons-manifest.js`
+  - `npm run icons` — regenerates icons for light, heavy, and extension from `assets/icon.svg`
+  - `npm run icons:light` / `icons:heavy` / `icons:extension` — regenerates one app's icons
+  - `npm run icons:components` — runs `scripts/generate-component-icons.js` for shared UI icons
+  - `npm run generate:icons` — compatibility alias for `npm run icons:components`
 
 - Release helpers: `release:major`, `release:minor`, `release:patch`
   - Uses `standard-version` to bump and tag releases.
@@ -292,13 +295,34 @@ Notes
 
 ---
 
-### 3) generate-icons-manifest.js (alias: `npm run generate:icons`)
+### 3) generate-app-icons.js (aliases: `npm run icons` and `npm run icons:<app>`)
+
+What it does
+- Uses `assets/icon.svg` as the canonical application icon.
+- Generates RealFaviconGenerator assets for `apps/light`.
+- Runs Tauri's icon generator for `apps/heavy`.
+- Generates WXT-discoverable PNGs in `apps/extension/public`; normal WXT builds copy them and add them to each browser manifest.
+
+Usage
+```bash
+npm run icons
+npm run icons:light
+npm run icons:heavy
+npm run icons:extension
+```
+
+Web-specific settings such as app name, background color, and icon treatment
+live in `assets/favicon-settings.json`.
+
+---
+
+### 4) generate-component-icons.js (alias: `npm run icons:components`)
 
 What it does
 - Walks `packages/components/src/icons` and generates an `index.ts` manifest and, optionally, TSX icon components extracted from SVGs.
 
 Usage & flags
-- Basic: `node scripts/generate-icons-manifest.js` or `npm run generate:icons`
+- Basic: `node scripts/generate-component-icons.js` or `npm run icons:components`
 - Flags:
   - `--direction=(tsx-from-svg|svg-from-tsx|both)` — control whether to generate TSX components from SVGs (default `tsx-from-svg`), extract SVG from existing TSX components (`svg-from-tsx`), or do both.
   - `--names=comma,separated,list` — process only named icons (useful for incremental or CI runs).
@@ -306,11 +330,11 @@ Usage & flags
 Examples
 ```bash
 # default: generate TSX components from SVGs and write icons manifest
-npm run generate:icons
+npm run icons:components
 # only generate svg files from existing tsx components
-node scripts/generate-icons-manifest.js --direction=svg-from-tsx
+node scripts/generate-component-icons.js --direction=svg-from-tsx
 # only process a subset of icons
-node scripts/generate-icons-manifest.js --names=galaxy-star,profile
+node scripts/generate-component-icons.js --names=galaxy-star,profile
 ```
 
 Notes
@@ -318,7 +342,7 @@ Notes
 
 ---
 
-### 4) scan-translations.js (detailed: used for i18n maintenance)
+### 5) scan-translations.js (detailed: used for i18n maintenance)
 
 What it does
 - Scans translation files and source code to report:
@@ -346,7 +370,7 @@ Notes
 
 ---
 
-### 5) update-template.js (alias: `npm run update-template`)
+### 6) update-template.js (alias: `npm run update-template`)
 
 What it does
 - Adds/pulls a Git subtree from a target repository into a subpath (useful for importing or updating template content).
@@ -406,7 +430,7 @@ npm run build:packages
 
 ```bash
 npm run generate:classes
-npm run generate:icons
+npm run icons:components
 ```
 
 - Scan translations and open HTML report:
@@ -423,7 +447,7 @@ node scripts/scan-translations.js --translations apps/heavy/src/i18n --src apps 
 
 - Keep commits small and focused; run `npm run build` locally for changes touching multiple packages.
 - When changing UI component classes, run `npm run generate:classes` to update `packages/core/classes.html` if needed for Tailwind extraction.
-- For icons, add SVGs under `packages/components/src/icons/svg` (or follow existing folder conventions) and run `npm run generate:icons`.
+- For UI icons, add SVGs under `packages/components/src/icons/svg` (or follow existing folder conventions) and run `npm run icons:components`.
 - If you update translations, run `node scripts/scan-translations.js` to inspect unused/missing keys.
 
 ---

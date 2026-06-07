@@ -7,7 +7,7 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
 
 - Use these anchors when reasoning or making changes:
   - `package.json` (repo root): composite build/dev scripts and workspace orchestration.
-  - `scripts/` folder: `sync-env.js`, `generate-tailwind-classes.js`, `generate-icons-manifest.js`, `scan-translations.js` — these are side-effectful helpers the repo relies on.
+  - `scripts/` folder: `sync-env.js`, `generate-tailwind-classes.js`, `generate-component-icons.js`, `generate-app-icons.js`, `scan-translations.js` — these are side-effectful helpers the repo relies on.
   - `apps/heavy`: Tauri + Solid + Vite. Look at `apps/heavy/src-tauri/tauri.conf.json` and `apps/heavy/src-tauri/` for native integration and Rust build steps.
   - `apps/light`: Astro + Solid and the Supabase auth flows (`apps/light/src/lib/supabase.ts`).
   - `apps/extension`: WXT + Solid browser extension. Look at `apps/extension/wxt.config.ts` and `apps/extension/entrypoints/*` for manifest and extension surfaces.
@@ -24,7 +24,8 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
   - Full repo build: `npm run build` (runs `scripts/sync-env.js`, builds `types`, generates tailwind/classes, builds `core/components/terminal/extension/server/heavy/light`).
   - Generate per-workspace env files: `npm run generate:env` (runs `scripts/sync-env.js`). Important before running apps that expect `.env`.
   - Regenerate Tailwind classes: `npm run generate:classes` (`scripts/generate-tailwind-classes.js`).
-  - Regenerate icon manifest & components: `npm run generate:icons` (`scripts/generate-icons-manifest.js`).
+  - Regenerate app icons: `npm run icons` (all faced apps), or target one app with `npm run icons:light`, `npm run icons:heavy`, or `npm run icons:extension`.
+  - Regenerate the shared SVG icon manifest & components: `npm run icons:components` (`scripts/generate-component-icons.js`). `npm run generate:icons` remains as a compatibility alias.
   - Scan translations / i18n reports: `npm run scan-translations -- --open --vscode`.
   - Test Rust terminal: `cargo test -p galaxy` before setup, or `cargo test -p <project-slug>` after setup.
   - Build browser extension: `npm run build:extension` or a target-specific command like `npm run build:chromium -w extension`.
@@ -33,7 +34,8 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
   - Workspace-aware commands: prefer `npm run <script> -w <workspace>` when invoking from repo root to ensure the correct working directory and package context.
   - Env handling: the canonical flow is a root `.env` + `npm run generate:env` to create minimal `.env` files per workspace. Do not assume a workspace has a complete `.env` unless generated.
   - Tailwind class extraction: the repo uses a generator that writes `packages/core/classes.html` to keep utilities visible to Tailwind’s JIT/purge. When adding dynamic classes, run the generator.
-  - Icons: SVG sources live under `packages/components/src/icons`. Add SVGs there and run `npm run generate:icons` so the manifest and TSX components stay in sync.
+  - App icons: `assets/icon.svg` is the canonical source. Web favicon settings live in `assets/favicon-settings.json`. Extension PNGs are generated into `apps/extension/public` for WXT auto-discovery. Run `npm run icons` or an app-specific `icons:*` command after changing either file.
+  - UI icons: SVG sources live under `packages/components/src/icons`. Add SVGs there and run `npm run icons:components` so the manifest and TSX components stay in sync.
   - i18n: translations live under `apps/*/src/i18n`. Use `scripts/scan-translations.js` to detect missing/unused keys and produce reports in `scripts/output`.
   - Template setup: `scripts/setup-template.sh --name <project-name> --origin <repo-url>` derives a package slug, Rust crate identifier, and release env prefix. It renames common `Galaxy`/`galaxy` occurrences across package metadata, Tauri config, Rust crates, the terminal binary/artifacts, release scripts, app labels, README, CHANGELOG, and AGENTS.
   - Terminal release lifecycle: the Rust CLI keeps only `update` and `uninstall` by default. `update` and `scripts/install-cli.sh` require `<PROJECT>_RELEASE_REPO=owner/repo`; artifact names are generated from the project slug.
@@ -62,7 +64,7 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
 - Example quick fixes (what to do and where):
   - Missing env variable used by `apps/light`: add to `packages/types` and update `.env.example` at repo root, then run `npm run generate:env`.
   - New shared React/Solid/TS type: add to `packages/types/src`, run `npm run build -w types`, and update consumers via import paths like `import { Foo } from 'types'`.
-  - New UI icon: add `my-icon.svg` into `packages/components/src/icons/svg/`, run `npm run generate:icons`, and import the generated icon from `packages/components`.
+  - New UI icon: add `my-icon.svg` into `packages/components/src/icons/svg/`, run `npm run icons:components`, and import the generated icon from `packages/components`.
   - New terminal command: add a Rust module under `apps/terminal/src/commands`, expose it in `commands/mod.rs`, wire it through `apps/terminal/src/cli.rs`, then run `cargo test -p galaxy` and `npm run build -w terminal`.
 
 If anything here is unclear or you'd like more examples (e.g., the exact Vite/Tauri dev sequence or how tests are organized across packages), tell me which area to expand and I'll iterate.

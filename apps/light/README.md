@@ -73,20 +73,20 @@ The Supabase client is created in `src/lib/supabase.ts` and will be `null` in de
 
 ## Favicons / Web app icons
 
-This template ships with a complete set of icons and a web manifest in `public/` (examples: `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `web-app-manifest-192x192.png`, `web-app-manifest-512x512.png`, and `site.webmanifest`). To replace them with your own branding, follow this simple workflow:
+This template generates its favicon set and web manifest from the monorepo's
+canonical `assets/icon.svg` using RealFaviconGenerator. Its checked-in settings
+live in `assets/favicon-settings.json`.
 
-1. Open https://realfavicongenerator.net/ and upload a high-resolution square source image of your logo (PNG recommended, 512×512 or larger).
-2. Follow the instructions
-3. Download the generated ZIP. It will contain icon files, and an updated web manifest.
-4. Replace the files in this project's `public/` directory with the generated files. Typical files to replace or add:
-	- `/public/favicon.ico`
-	- `/public/favicon-<size>.png` (e.g. `favicon-96x96.png`)
-	- `/public/favicon.svg`
-	- `/public/apple-touch-icon.png`
-	- `/public/web-app-manifest-192x192.png`
-	- `/public/web-app-manifest-512x512.png`
-	- `/public/site.webmanifest`
-5. Copy the <link> / <meta> snippets from the generator into `src/layouts/Base.astro`
+From the repository root, run:
+
+```bash
+npm run icons:light
+```
+
+The command updates the generated files in this app's `public/` directory.
+The generated markup is written to the ignored
+`apps/light/.generated/favicon-data.json`; keep `src/layouts/Base.astro` aligned
+if the generator's markup changes.
 
 ## Template helper notes (where comments were added)
 This template includes explicit `// TODO` and short comment blocks in the config, middleware, layouts, and lib files to guide you where to edit values (site URL, locales, Supabase keys, admin whitelist, analytics snippet). Search the repo for `TODO :` to find them.
@@ -97,4 +97,3 @@ See `TODOs.md` for a deduplicated checklist, priorities, and file locations.
 ## License
 
 See `LICENSE` at the repository root for licensing details. If you want a commercial license or have redistribution questions, contact the repository owner.
-
