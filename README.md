@@ -62,11 +62,15 @@ chmod +x scripts/setup-template.sh
   --origin <your-new-repo-url>
 ```
 
+`--name` must contain at least one lowercase ASCII letter (`a-z`). It may still
+contain uppercase letters, spaces, and separators; the script derives a
+lowercase package slug from it.
+
 What the script does:
 - Derives a package/binary slug, Rust crate identifier, and release env prefix from `--name`.
 - Adds a read-only `template` remote (renames the cloned `origin` when present) so you can fetch upstream template commits.
 - Adds your `origin` remote and sets the current branch to track `origin/<branch>`.
-- Backs up `README.md`, `CHANGELOG.md`, and `AGENTS.md` to `*.template.md`.
+- Backs up `README.md`, `CHANGELOG.md`, and `AGENTS.md` to the repository-root files `./README.template.md`, `./CHANGELOG.template.md`, and `./AGENTS.template.md`.
 - Replaces `README.md`, `CHANGELOG.md`, and `AGENTS.md` with minimal project-specific placeholders.
 - Updates root package metadata and lock metadata, then resets the root version to `0.1.0`.
 - Updates Tauri config, Tauri Rust package/lib names, the Rust terminal package/binary name, release artifact names, install/update env vars, and common app-facing labels.

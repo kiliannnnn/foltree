@@ -54,9 +54,14 @@ if [[ -z "$ORIGIN_URL" ]]; then
   exit 2
 fi
 
+if [[ ! "$NEW_NAME" =~ [a-z] ]]; then
+  echo "Error: --name must contain at least one lowercase ASCII letter (a-z)" >&2
+  exit 2
+fi
+
 PROJECT_SLUG=$(printf '%s' "$NEW_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//')
 if [[ -z "$PROJECT_SLUG" ]]; then
-  echo "Error: --name must contain at least one letter or number" >&2
+  echo "Error: --name must produce a valid package slug" >&2
   exit 2
 fi
 if [[ "$PROJECT_SLUG" =~ ^[0-9] ]]; then
