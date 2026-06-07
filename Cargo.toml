@@ -3,6 +3,9 @@
 members = [
     "apps/terminal",
 ]
+exclude = [
+    "apps/heavy/src-tauri",
+]
 
 resolver = "2"
 
