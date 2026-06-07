@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.5.0](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.4.0...v1.5.0) (2026-06-07)
+
+
+### Bug Fixes
+
+* setup script - in the new README, give the path and name of the preserved README ([1101402](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/110140211859d0e50aa25eb7afd51b04b08d604e))
+* setup script require lowercase chars ([3df4941](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/3df49412ac4fdae6c9569b45e5fd12a525e1a65b))
+* tauri process doesn't exists ([32ca04c](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/32ca04c2a914824eb6cbb8e1d4a65bd9552c1bc8))
+
 ## [1.4.0](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.3.0...v1.4.0) (2026-06-05)
 
 ## [1.3.0](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.2.2...v1.3.0) (2026-06-05)
