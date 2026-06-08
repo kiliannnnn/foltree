@@ -64,8 +64,12 @@ const tRoute = useTranslationsRoute(lang);
                 />
             </div>
 
-            <a href={getRelativeLocaleUrl(lang, "")} class="text-primary hover:underline">{t("auth.forgotPassword")}</a
+            <a
+                href={getRelativeLocaleUrl(lang, "")}
+                class="text-primary hover:underline block mb-2"
             >
+                {t("auth.forgotPassword")}
+            </a>
 
             <button type="submit" class="btn btn-primary w-full">{t("auth.signin")}</button>
         </form>

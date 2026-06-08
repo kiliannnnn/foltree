@@ -1,12 +1,16 @@
 ---
 import Layout from "@/layouts/Main.astro";
 import { Icon } from "astro-icon/components";
+import TipCard from "@/components/billing/TipCard.astro";
+import { billingProvider } from "@/lib/billing";
 import getSocialLinks from '@/lib/socials';
+
+const tipProduct = (await billingProvider.products({ placement: 'tip' }))[0];
 ---
 
 <Layout title="役">
 	<section class="container mx-auto px-6 py-20">
-		<div class="max-w-3xl mx-auto">
+		<div class="max-w-4xl mx-auto">
 			<h1 class="text-3xl sm:text-4xl font-bold mb-4">Kilianについて</h1>
 			<p class="text-lg text-muted-foreground mb-6">こんにちは。私はキリアンです。フランス人開発者として、特にJavaScriptとTypeScriptを使った素晴らしいウェブサイトなどの構築を楽しんでいます。お気に入りのツールと手法で新規プロジェクトを迅速に進めるため、Astronomiaを作成しました。</p>
 
@@ -15,6 +19,12 @@ import getSocialLinks from '@/lib/socials';
 					<a class="link link-hover" href={s.href} aria-label={s.label}><Icon name={s.icon} class:list={'w-5 h-5 inline mr-2'} />{s.label}</a>
 				))}
 			</div>
+
+			{tipProduct?.customPrice && (
+				<div class="mt-12">
+					<TipCard product={tipProduct} />
+				</div>
+			)}
 		</div>
 	</section>
 </Layout>

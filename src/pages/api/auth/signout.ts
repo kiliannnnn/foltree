@@ -1,7 +1,8 @@
 import type { APIRoute } from "astro";
-import { supabase } from "@/lib/supabase";
+import { createSupabaseServerClient } from "@/lib/supabase";
 
-export const GET: APIRoute = async ({ cookies, redirect }) => {
+export const GET: APIRoute = async ({ cookies, redirect, request, locals }) => {
+    const supabase = locals.supabase ?? createSupabaseServerClient(request, cookies);
     if (!supabase) {
         return new Response("Supabase client not initialized", { status: 500 });
     }

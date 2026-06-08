@@ -17,16 +17,18 @@ export const es = {
   'nav.accessibility': 'Declaración de accesibilidad',
 
   // error pages
-  'error.401.title': "401 No autorizado",
+  'error.401.title': "No autorizado",
   'error.401.message': "Acceso no autorizado. Debes iniciar sesión para ver esta página.",
-  'error.403.title': "403 Prohibido",
+  'error.403.title': "Prohibido",
   'error.403.message': "No tienes permiso para acceder a esta página.",
-  'error.404.title': "404 No encontrado",
+  'error.404.title': "No encontrado",
   'error.404.message': "La estrella que buscas no se encontró en esta galaxia.",
-  'error.418.title': "418 Soy una tetera",
+  'error.418.title': "Soy una tetera",
   'error.418.message': "Soy una tetera — el servidor se niega a preparar café con esta solicitud.",
-  'error.503.title': "503 Servicio no disponible",
+  'error.503.title': "Servicio no disponible",
   'error.503.message': "Servicio no disponible. Por favor, inténtalo de nuevo más tarde.",
+  'error.maintenance.title': 'Mantenimiento en curso',
+  'error.maintenance.message': 'Estamos actualizando el sitio. Vuelve a intentarlo en unos minutos.',
   'error.goBack': 'Volver',
   'error.home': 'Inicio',
 

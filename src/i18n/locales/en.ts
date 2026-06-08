@@ -17,16 +17,18 @@ export const en = {
   'nav.accessibility': 'Accessibility',
 
   // error pages
-  'error.401.title': "401 Unauthorized",
+  'error.401.title': "Unauthorized",
   'error.401.message': "Unauthorized access. You must be signed in to view this page.",
-  'error.403.title': "403 Forbidden",
+  'error.403.title': "Forbidden",
   'error.403.message': "You do not have permission to access this page.",
-  'error.404.title': "404 Not Found",
+  'error.404.title': "Not Found",
   'error.404.message': "The star you are looking for was not found in this galaxy.",
-  'error.418.title': "418 I'm a teapot",
+  'error.418.title': "I'm a teapot",
   'error.418.message': "I'm a teapot — the server refuses to brew coffee with this request.",
-  'error.503.title': "503 Service Unavailable",
+  'error.503.title': "Service Unavailable",
   'error.503.message': "Service unavailable. Please try again later.",
+  'error.maintenance.title': 'Maintenance in progress',
+  'error.maintenance.message': 'We are upgrading the site. Please check back shortly.',
   'error.goBack': 'Go Back',
   'error.home': 'Home',
 

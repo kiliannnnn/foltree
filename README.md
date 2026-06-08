@@ -6,6 +6,7 @@ A fast, multi-language Astro starter template with authentication (Supabase), th
 - Astro + Partial Solid.js integration
 - Tailwind CSS (with daisyUI utilities)
 - Supabase authentication (signup / signin flows)
+- Provider-neutral billing scaffolding with Polar as the first adapter
 - Localized routing (example locales: en / fr / es / ja)
 - Middleware for protected routes and admin gating
 - Sitemap, robots endpoint, and Partytown integration
@@ -46,7 +47,31 @@ if (!user) {
 ---
 ```
 
-You can add admin or other protected routes in `src/middleware.ts`.
+Core route protection stays version-controlled:
+
+- `dashboard` is protected.
+- `admin` is protected and requires an ID listed in `ADMIN_WHITELIST`.
+- `contact` is blocked during maintenance level 1.
+
+Deployment-specific sections can extend those defaults with server-only environment variables:
+
+```env
+ADDITIONAL_PROTECTED_ROUTES=about,/account
+ADDITIONAL_ADMIN_ROUTES=/api/private
+ADDITIONAL_MAINTENANCE_BLOCKED_ROUTES=about,/checkout
+MAINTENANCE_LEVEL=0
+```
+
+Entries are comma-separated canonical i18n route keys or literal paths beginning with `/`.
+Canonical keys expand across every locale. For example, `dashboard` covers `/dashboard`,
+`/fr/tableau-de-bord`, `/es/tablero`, and `/ja/dashiboudo`. Literal paths are used as written.
+
+Each entry matches the section itself and segment-safe descendants: `/account` matches
+`/account/settings`, but not `/accounting`. Invalid paths, empty entries, unknown canonical
+keys, and maintenance levels outside `0`, `1`, or `2` fail during server startup.
+
+`MAINTENANCE_LEVEL=1` blocks the default and configured maintenance sections.
+`MAINTENANCE_LEVEL=2` blocks every route except the maintenance page itself.
 
 
 ## First edits you should make (high impact / small effort)
@@ -57,15 +82,45 @@ You can add admin or other protected routes in `src/middleware.ts`.
 - Update `ADMIN_WHITELIST` in your environment (comma-separated user IDs) if you use admin routes.
 
 ## Environment variables
-- Server-side: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `ADMIN_WHITELIST` (comma-separated IDs)
+- Server-side: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `ADMIN_WHITELIST` (comma-separated IDs), `ADDITIONAL_PROTECTED_ROUTES`, `ADDITIONAL_ADMIN_ROUTES`, `ADDITIONAL_MAINTENANCE_BLOCKED_ROUTES`, `MAINTENANCE_LEVEL`
+- Billing: `BILLING_PROVIDER` (`polar` or `none`), `POLAR_ACCESS_TOKEN`, `POLAR_WEBHOOK_SECRET`, `SUCCESS_URL`, `RETURN_URL`, `PORTAL_URL`, `POLAR_SERVER`
 - Public (used in client or templates): `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `PUBLIC_RYBBIT_URL`, `PUBLIC_RYBBIT_SITE_ID`
+
+Billing redirect variables accept absolute URLs or root-relative paths. Root-relative paths are resolved against the current request origin before they are sent to the provider:
+
+```env
+SUCCESS_URL=/success
+RETURN_URL=/pricing
+PORTAL_URL=/dashboard
+```
+
+Use an absolute URL instead when the redirect must target another origin.
+
+The checkout adapter appends `checkout_id={CHECKOUT_ID}` to the success URL automatically. The success page uses that ID server-side to display product-specific confirmation content without trusting purchase details supplied by the browser.
+
+Pricing and catalog cards are populated from provider products. Use product metadata to adapt their presentation without changing the page components:
+
+- `surface`: `pricing`, `catalog`, `tip`, or `both`
+- `kind`: `subscription`, `digital`, `physical`, `usage`, or `service`
+- `featured`: `true` to highlight the product
+- `sort`: numeric display order
+- `cta`: checkout button label
+- `features`: benefit labels separated by `|`, for example `Unlimited projects|Priority support|Team access`
+
+The products page uses product media uploaded to the billing provider as its image gallery. Products without media receive a neutral placeholder.
+
+On the pricing page, any other metadata is shown automatically as a plan advantage. For example, `credits=100` is rendered as `Credits: 100`. Pricing plans are ordered by their active price, and trial labels are read directly from the provider product.
+
+For optional project support, create a pay-what-you-want product with `surface=tip`. Its provider-defined minimum, maximum, preset amount, and currency are used by the tip form on the About page.
 
 The Supabase client is created in `src/lib/supabase.ts` and will be `null` in dev if keys are missing or invalid — the code contains guards for this.
 
 ## Where to customize (important files)
 - `astro.config.mjs` — set `site` and `i18n.locales`.
 - `src/lib/supabase.ts` — this file reads your env vars and instantiates the Supabase client.
-- `src/middleware.ts` — configure protected and admin routes and read auth cookies.
+- `src/lib/billing/` — provider-neutral billing runtime, Polar adapter, and catalog helpers.
+- `src/middleware.ts` — enforce maintenance, authentication, admin, and status-page behavior.
+- `src/lib/middleware/routes.ts` — configure core route defaults and route-policy parsing.
 - `src/layouts/Base.astro` — default meta tags, scripts (analytics), and hreflang links.
 - `src/pages/robots.txt.ts` — robots rules and sitemap URL.
 - `src/database.types.ts` — replace the placeholder with your DB types so you get typed Supabase responses.
@@ -97,4 +152,3 @@ See `TODOs.md` for a deduplicated checklist, priorities, and file locations.
 ## License
 
 See `LICENSE` at the repository root for licensing details. If you want a commercial license or have redistribution questions, contact the repository owner.
-

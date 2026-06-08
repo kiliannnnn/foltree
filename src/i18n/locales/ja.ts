@@ -17,16 +17,18 @@ export const ja = {
   'nav.accessibility': 'アクセシビリティ声明',
 
   // error pages
-  'error.401.title': "401 認証が必要です",
+  'error.401.title': "認証が必要です",
   'error.401.message': "認証されていません。このページを表示するにはサインインが必要です。",
-  'error.403.title': "403 禁止されています",
+  'error.403.title': "禁止されています",
   'error.403.message': "このページにアクセスする権限がありません。",
-  'error.404.title': "404 見つかりません",
+  'error.404.title': "見つかりません",
   'error.404.message': "お探しの星はこの銀河には見つかりませんでした。",
-  'error.418.title': "418 私はティーポットです",
+  'error.418.title': "私はティーポットです",
   'error.418.message': "私はティーポットです — サーバーはこのリクエストでコーヒーを淹れることを拒否しました。",
-  'error.503.title': "503 サービス利用不可",
+  'error.503.title': "サービス利用不可",
   'error.503.message': "サービスは利用できません。後でもう一度お試しください。",
+  'error.maintenance.title': 'メンテナンス中です',
+  'error.maintenance.message': '現在サイトをアップデートしています。しばらくしてからもう一度お試しください。',
   'error.goBack': '戻る',
   'error.home': 'ホーム',
 

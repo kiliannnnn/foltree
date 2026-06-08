@@ -11,6 +11,12 @@ import getSocialLinks from '@/lib/socials';
 const lang = getLangFromUrl(Astro.url);
 const tRoute = useTranslationsRoute(lang);
 const t = useTranslations(lang);
+const tipLabel = {
+    en: 'Leave a tip',
+    fr: 'Laisser un pourboire',
+    es: 'Dejar una propina',
+    ja: 'チップを送る',
+}[lang];
 ---
 <footer class="bg-base-100 text-base-content py-8 px-6 sm:py-10 sm:px-10">
     <div class="max-w-7xl mx-auto w-full">
@@ -22,6 +28,7 @@ const t = useTranslations(lang);
                     <li><a class="link link-hover" href={getRelativeLocaleUrl(lang, tRoute("about"))}>{t('nav.about')}</a></li>
                     <li><a class="link link-hover" href={getRelativeLocaleUrl(lang, tRoute("contact"))}>{t('nav.contact')}</a></li>
                     <li><a class="link link-hover" href={getRelativeLocaleUrl(lang, tRoute("accessibility"))}>{t('nav.accessibility')}</a></li>
+                    <li><a class="link link-hover text-sm opacity-75" href={`${getRelativeLocaleUrl(lang, tRoute("about"))}#support`}>{tipLabel}</a></li>
                 </ul>
             </nav>
             

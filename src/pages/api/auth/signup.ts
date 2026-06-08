@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
-import { supabase } from "@/lib/supabase";
+import { createSupabaseServerClient } from "@/lib/supabase";
 
-export const POST: APIRoute = async ({ request, redirect }) => {
+export const POST: APIRoute = async ({ request, redirect, cookies, locals }) => {
     const formData = await request.formData();
     const email = formData.get("email")?.toString();
     const password = formData.get("password")?.toString();
@@ -10,6 +10,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
         return new Response("Email and password are required", { status: 400 });
     }
 
+    const supabase = locals.supabase ?? createSupabaseServerClient(request, cookies);
     if (!supabase) {
         return new Response("Supabase client not initialized", { status: 500 });
     }
