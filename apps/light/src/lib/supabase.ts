@@ -1,5 +1,5 @@
 /**
  * Moved to core
  *
- * supabase
+ * createSupabaseServerClient
  */

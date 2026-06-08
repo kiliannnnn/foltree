@@ -1,9 +1,71 @@
 ---
 import Layout from "@/layouts/Main.astro";
+import { billingProvider, hasBillingCatalogEntries, listBillingCatalogEntries } from "@/lib/billing";
 
 const user = Astro.locals.sb_user;
+const billingEntries = listBillingCatalogEntries();
 ---
 
 <Layout title="Dashboard">
-    <pre>{JSON.stringify(user, null, 2)}</pre>
+    <section class="container mx-auto px-6 py-10 space-y-6">
+        <div class="grid gap-6 lg:grid-cols-3">
+            <div class="card bg-base-100 shadow-xl lg:col-span-2">
+                <div class="card-body">
+                    <h1 class="card-title text-3xl">Dashboard</h1>
+                    <p class="text-muted-foreground">Signed in as {user?.email ?? 'anonymous'}. This template exposes auth, billing and content routes without committing you to a billing vendor.</p>
+                    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 mt-4">
+                        <div class="rounded-box border border-base-300 p-4">
+                            <div class="text-sm uppercase tracking-wide opacity-70">Provider</div>
+                            <div class="mt-1 text-lg font-semibold">{billingProvider.label}</div>
+                            <div class="text-sm opacity-70">{billingProvider.enabled ? 'Enabled' : 'Configure POLAR_ACCESS_TOKEN to activate Polar.'}</div>
+                        </div>
+                        <div class="rounded-box border border-base-300 p-4">
+                            <div class="text-sm uppercase tracking-wide opacity-70">Capabilities</div>
+                            <div class="mt-1 text-sm">Subscriptions, digital goods, physical goods, usage-based billing, customer portal and webhooks.</div>
+                        </div>
+                        <div class="rounded-box border border-base-300 p-4">
+                            <div class="text-sm uppercase tracking-wide opacity-70">Routes</div>
+                            <div class="mt-1 text-sm">/api/billing/checkout, /api/billing/portal, /api/billing/webhooks</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card bg-base-100 shadow-xl">
+                <div class="card-body">
+                    <h2 class="card-title">Billing setup</h2>
+                    <p class="text-sm text-muted-foreground">Populate src/lib/billing/catalog.ts with your product slugs and provider IDs, then point links at the generic checkout route.</p>
+                    <ul class="mt-3 space-y-2 text-sm">
+                        <li>Provider selected: <strong>{billingProvider.name}</strong></li>
+                        <li>Catalog entries: <strong>{billingEntries.length}</strong></li>
+                        <li>Catalog ready: <strong>{hasBillingCatalogEntries() ? 'yes' : 'no'}</strong></li>
+                    </ul>
+                    <div class="mt-4 flex flex-wrap gap-3">
+                        <a class="btn btn-primary btn-sm" href="/pricing">Open pricing test</a>
+                        <a class="btn btn-outline btn-sm" href="/catalog">Open catalog test</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-base-100 shadow-xl">
+            <div class="card-body">
+                <h2 class="card-title">Example product kinds</h2>
+                <div class="grid gap-4 md:grid-cols-3 mt-2">
+                    <div class="rounded-box border border-base-300 p-4">
+                        <div class="font-semibold">Subscriptions</div>
+                        <div class="text-sm text-muted-foreground">Recurring access, memberships and seat-based plans.</div>
+                    </div>
+                    <div class="rounded-box border border-base-300 p-4">
+                        <div class="font-semibold">Digital goods</div>
+                        <div class="text-sm text-muted-foreground">Downloads, licenses, templates and gated content.</div>
+                    </div>
+                    <div class="rounded-box border border-base-300 p-4">
+                        <div class="font-semibold">Physical goods</div>
+                        <div class="text-sm text-muted-foreground">Merchandise, shipping address collection and order confirmation.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 </Layout>
