@@ -1,11 +1,16 @@
 import { Component, onMount } from "solid-js";
-import { useNavigate } from "@solidjs/router";
+import { useNavigate, useSearchParams } from "@solidjs/router";
 import { SignInForm } from "components";
 import { supabase } from "core";
 import { t } from "../i18n";
 
 export const SignIn: Component = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const destination = () => {
+    const value = searchParams.returnTo;
+    return typeof value === "string" && value.startsWith("/") && !value.startsWith("//") ? value : "/profile";
+  };
 
   const handleSignIn = async (email: string, password: string) => {
     const res: any = await supabase?.auth.signInWithPassword({ email, password });
@@ -14,7 +19,7 @@ export const SignIn: Component = () => {
       throw new Error(res.error.message || String(res.error));
     }
     if (res?.data?.user) {
-      navigate("/profile", { replace: true });
+      navigate(destination(), { replace: true });
     }
   };
 
@@ -25,7 +30,7 @@ export const SignIn: Component = () => {
   onMount(async () => {
     const res: any = await supabase?.auth.getUser();
     if (res?.data?.user) {
-      navigate("/profile", { replace: true });
+      navigate(destination(), { replace: true });
     }
   });
 

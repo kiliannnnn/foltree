@@ -83,7 +83,7 @@ keys, and maintenance levels outside `0`, `1`, or `2` fail during server startup
 
 ## Environment variables
 - Server-side: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `ADMIN_WHITELIST` (comma-separated IDs), `ADDITIONAL_PROTECTED_ROUTES`, `ADDITIONAL_ADMIN_ROUTES`, `ADDITIONAL_MAINTENANCE_BLOCKED_ROUTES`, `MAINTENANCE_LEVEL`
-- Billing: `BILLING_PROVIDER` (`polar` or `none`), `POLAR_ACCESS_TOKEN`, `POLAR_WEBHOOK_SECRET`, `SUCCESS_URL`, `RETURN_URL`, `PORTAL_URL`, `POLAR_SERVER`
+- Billing: `API_BASE` or `PUBLIC_API_BASE`, plus `SUCCESS_URL`, `RETURN_URL`, and `PORTAL_URL`. Provider credentials belong only to `apps/server`.
 - Public (used in client or templates): `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `PUBLIC_RYBBIT_URL`, `PUBLIC_RYBBIT_SITE_ID`
 
 Billing redirect variables accept absolute URLs or root-relative paths. Root-relative paths are resolved against the current request origin before they are sent to the provider:

@@ -1,24 +1,7 @@
 import { isValidUrl } from 'core';
-import type { BillingProviderName } from './types';
 
 const DEFAULT_BILLING_SUCCESS_PATH = '/success';
 const DEFAULT_BILLING_RETURN_PATH = '/dashboard';
-
-export function getBillingProviderName(): BillingProviderName {
-	if (import.meta.env.BILLING_PROVIDER === 'polar') {
-		return 'polar';
-	}
-
-	if (typeof import.meta.env.POLAR_ACCESS_TOKEN === 'string' && import.meta.env.POLAR_ACCESS_TOKEN.length > 0) {
-		return 'polar';
-	}
-
-	return 'none';
-}
-
-export function getBillingServerName() {
-	return import.meta.env.POLAR_SERVER === 'sandbox' ? 'sandbox' : 'production';
-}
 
 export function resolveBillingUrl(configuredUrl: string | undefined, requestUrl: URL, fallbackPath = DEFAULT_BILLING_RETURN_PATH) {
 	if (configuredUrl?.startsWith('/') && !configuredUrl.startsWith('//')) {

@@ -10,15 +10,10 @@ declare global {
     readonly PUBLIC_SUPABASE_URL: string
     readonly PUBLIC_SUPABASE_ANON_KEY: string
 
-    // Billing provider selection and Polar integration
-    readonly BILLING_PROVIDER?: 'none' | 'polar'
+    // Billing is provided by apps/server
     readonly SUCCESS_URL?: string
     readonly RETURN_URL?: string
     readonly PORTAL_URL?: string
-
-    readonly POLAR_ACCESS_TOKEN?: string
-    readonly POLAR_WEBHOOK_SECRET?: string
-    readonly POLAR_SERVER?: 'production' | 'sandbox'
 
     // Server-only middleware route policy
     readonly ADDITIONAL_PROTECTED_ROUTES?: string
@@ -33,6 +28,7 @@ declare global {
 
     // Optional external API server
     readonly API_BASE?: string
+    readonly PUBLIC_API_BASE?: string
   }
 
   interface ImportMeta {

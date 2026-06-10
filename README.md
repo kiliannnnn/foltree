@@ -11,6 +11,7 @@ Galaxy is a modern monorepo template and app collection used as the foundation f
 - App & package scripts (how to run/build/test)
 - Root-level custom scripts (what they do and usage)
 - `scripts/` utilities (detailed flags & examples)
+- Billing architecture (`BILLING.md`)
 - Contributing & notes
 - License
 
@@ -23,6 +24,7 @@ This repository contains multiple apps and shared packages in a single workspace
 - Provide a cross-platform desktop GUI (Tauri + Solid) alongside a web frontend (Astro + Solid), browser extension starter, small server and CLI tooling.
 - Share types and utilities between packages.
 - Provide small helper scripts to automate common tasks (env syncing, icon manifest generation, i18n scanning, etc.).
+- Keep billing provider credentials in the server while desktop, web, extension, and CLI clients share one provider-neutral contract. See [`BILLING.md`](BILLING.md).
 
 This README documents the repository's structure and explains the custom scripts (usage + arguments) in detail so you can quickly get productive.
 
@@ -162,7 +164,7 @@ Examples and commonly used scripts:
   - `npm run dev:run` — run the Rust CLI through Cargo
   - `npm run build` — build the release CLI binary with Cargo
   - `npm run pkgmac|pkgwin|pkglinux` — run the cross-platform CLI artifact builder
-  - Runtime commands exposed by default: `update`, `uninstall`, `help`, `--version`
+  - Runtime commands exposed by default: `billing`, `update`, `uninstall`, `help`, `--version`
 
 - apps/extension (browser extension):
   - `npm run dev` — run WXT dev mode for Chrome

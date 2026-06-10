@@ -25,7 +25,9 @@
     "postinstall": "wxt prepare"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.57.4",
     "solid-js": "^1.9.10",
+    "types": "*",
     "webextension-polyfill": "^0.12.0"
   },
   "devDependencies": {

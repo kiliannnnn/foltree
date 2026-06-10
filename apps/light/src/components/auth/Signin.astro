@@ -12,6 +12,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const tRoute = useTranslationsRoute(lang);
+const returnTo = Astro.url.searchParams.get('returnTo');
 ---
 
 <div class="grid min-h-screen place-items-center bg-base-200">
@@ -36,6 +37,7 @@ const tRoute = useTranslationsRoute(lang);
         </p>
 
         <form action="/api/auth/signin" method="post" class="mt-6 space-y-4">
+            {returnTo && <input type="hidden" name="returnTo" value={returnTo} />}
             <div>
                 <label for="email" class="block text-sm font-medium"
                     >{t("auth.email")}</label

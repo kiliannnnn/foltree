@@ -11,7 +11,7 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
   - `apps/heavy`: Tauri + Solid + Vite. Look at `apps/heavy/src-tauri/tauri.conf.json` and `apps/heavy/src-tauri/` for native integration and Rust build steps.
   - `apps/light`: Astro + Solid and the Supabase auth flows (`apps/light/src/lib/supabase.ts`).
   - `apps/extension`: WXT + Solid browser extension. Look at `apps/extension/wxt.config.ts` and `apps/extension/entrypoints/*` for manifest and extension surfaces.
-  - `apps/terminal`: Rust CLI template. Look at `apps/terminal/src/cli.rs`, `apps/terminal/src/commands/update.rs`, `apps/terminal/Cargo.toml`, `scripts/build-cli.sh`, and `scripts/install-cli.sh`.
+  - `apps/terminal`: Rust CLI template. Look at `apps/terminal/src/cli.rs`, `apps/terminal/src/commands/billing.rs`, `apps/terminal/src/commands/update.rs`, `apps/terminal/Cargo.toml`, `scripts/build-cli.sh`, and `scripts/install-cli.sh`.
   - `packages/core`, `packages/components`, `packages/types`: compiled/shared artifacts used across apps. `packages/core` contains `vitest` tests in `packages/core/tests`.
 
 - Common developer flows (explicit commands):
@@ -38,7 +38,8 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
   - UI icons: SVG sources live under `packages/components/src/icons`. Add SVGs there and run `npm run icons:components` so the manifest and TSX components stay in sync.
   - i18n: translations live under `apps/*/src/i18n`. Use `scripts/scan-translations.js` to detect missing/unused keys and produce reports in `scripts/output`.
   - Template setup: `scripts/setup-template.sh --name <project-name> --origin <repo-url>` requires at least one lowercase ASCII letter in the project name, then derives a package slug, Rust crate identifier, and release env prefix. It renames common `Galaxy`/`galaxy` occurrences across package metadata, Tauri config, Rust crates, the terminal binary/artifacts, release scripts, app labels, README, CHANGELOG, and AGENTS.
-  - Terminal release lifecycle: the Rust CLI keeps only `update` and `uninstall` by default. `update` and `scripts/install-cli.sh` require `<PROJECT>_RELEASE_REPO=owner/repo`; artifact names are generated from the project slug.
+  - Billing: shared request/response types live in `packages/types/src/billing.ts`. Provider credentials, Polar SDK usage, checkout validation, portal sessions, and webhooks live in `apps/server/src/billing` and `apps/server/src/routes/billing.ts`. Heavy, terminal, extension, and future light implementations should consume the provider-neutral server API instead of importing a provider SDK.
+  - Terminal release lifecycle: the Rust CLI keeps `billing`, `update`, and `uninstall` by default. `update` and `scripts/install-cli.sh` require `<PROJECT>_RELEASE_REPO=owner/repo`; artifact names are generated from the project slug.
   - Extension manifests: WXT generates `manifest.json` per target under `apps/extension/dist/extension`. Keep requested permissions narrow, use `permissions: ["storage"]` by default, and add host permissions only for features that require them.
 
 - Code and architecture cues to reference in PRs or patches:

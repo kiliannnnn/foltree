@@ -5,6 +5,10 @@ export const POST: APIRoute = async ({ cookies, request, redirect, locals }) => 
     const formData = await request.formData();
     const email = formData.get("email")?.toString();
     const password = formData.get("password")?.toString();
+    const requestedReturn = formData.get("returnTo")?.toString();
+    const returnTo = requestedReturn?.startsWith("/") && !requestedReturn.startsWith("//")
+        ? requestedReturn
+        : "/";
 
     if (!email || !password) {
         return new Response("Email and password are required", { status: 400 });
@@ -28,5 +32,5 @@ export const POST: APIRoute = async ({ cookies, request, redirect, locals }) => 
         return new Response("Authentication failed", { status: 401 });
     }
 
-    return redirect("/");
+    return redirect(returnTo);
 };

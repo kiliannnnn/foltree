@@ -1,8 +1,27 @@
-import { Component } from "solid-js";
+import { Component, Show, createResource, createSignal } from "solid-js";
 import { Card, CardBody, CardTitle, Avatar, Button } from "components";
 import { t } from "../i18n";
+import { createTipCheckout, getBillingProducts } from "../lib/billing";
+import { openBillingUrl } from "../lib/openBilling";
 
 export const About: Component = () => {
+  const [tips] = createResource(() => getBillingProducts("tip"));
+  const [amount, setAmount] = createSignal(5);
+  const [tipError, setTipError] = createSignal("");
+  const tip = async () => {
+    const product = tips()?.products[0];
+    if (!product) return;
+    setTipError("");
+    try {
+      const session = await createTipCheckout({
+        productId: product.id,
+        amount: Math.round(amount() * 100),
+      });
+      await openBillingUrl(session.url);
+    } catch (error) {
+      setTipError(error instanceof Error ? error.message : "Unable to create tip checkout.");
+    }
+  };
   return (
     <div class="px-4 py-6">
       <h1 class="text-2xl font-bold mb-4">{t('about.title')}</h1>
@@ -52,6 +71,24 @@ export const About: Component = () => {
           </div>
         </div>
       </div>
+      <Show when={tips()?.products[0]}>{(product) =>
+        <Card class="mt-4 bg-base-100 shadow">
+          <CardBody>
+            <CardTitle>Support Galaxy</CardTitle>
+            <p class="text-base-content/70">Leave an optional anonymous tip through secure checkout.</p>
+            <div class="mt-3 flex flex-wrap items-end gap-3">
+              <label class="form-control"><span class="label-text">Amount ({product().priceCurrency ?? "EUR"})</span>
+                <input class="input input-bordered" type="number"
+                  min={(product().customPrice?.minimumAmount ?? 100) / 100}
+                  max={product().customPrice?.maximumAmount ? product().customPrice!.maximumAmount! / 100 : undefined}
+                  step="0.01" value={amount()} onInput={(event) => setAmount(event.currentTarget.valueAsNumber)} />
+              </label>
+              <button class="btn btn-primary" onClick={tip}>Leave a tip</button>
+            </div>
+            <Show when={tipError()}><div class="alert alert-error mt-3">{tipError()}</div></Show>
+          </CardBody>
+        </Card>}
+      </Show>
     </div>
   );
 };

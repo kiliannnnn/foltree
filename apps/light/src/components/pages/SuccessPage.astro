@@ -159,7 +159,7 @@ const trialEndLabel = purchase?.trialEndsAt
 							<div class="rounded-2xl border border-base-300 bg-base-200/60 p-4">
 								<p class="text-xs font-semibold uppercase tracking-wider text-base-content/50">{trialEndLabel ? copy.trial : copy.confirmation}</p>
 								<p class="mt-1 font-semibold">{trialEndLabel ? copy.freeUntil(trialEndLabel) : copy.inbox}</p>
-								<p class="mt-1 text-sm text-base-content/65">{purchase.customerEmail ?? copy.receipt}</p>
+								<p class="mt-1 text-sm text-base-content/65">{copy.receipt}</p>
 							</div>
 						</div>
 					) : (
