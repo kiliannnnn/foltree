@@ -1,6 +1,6 @@
 {
   "name": "galaxy",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "private": true,
   "workspaces": [
     "packages/*",
@@ -42,6 +42,7 @@
     "icons:extension": "node scripts/generate-app-icons.js extension",
     "icons:components": "node scripts/generate-component-icons.js",
     "generate:icons": "npm run icons:components",
+    "test:billing:sandbox": "node scripts/test-billing-sandbox.js",
     "release:major": "standard-version --release-as major",
     "release:minor": "standard-version --release-as minor",
     "release:patch": "standard-version --release-as patch"
