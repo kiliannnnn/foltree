@@ -2,7 +2,7 @@ import { defineConfig, type UserManifest } from "wxt";
 import solid from "vite-plugin-solid";
 
 function billingHostPermission() {
-  const value = process.env.WXT_PUBLIC_API_BASE ?? "http://localhost:3000";
+  const value = process.env.PUBLIC_API_BASE ?? "http://localhost:3000";
   try {
     return `${new URL(value).origin}/*`;
   } catch {
@@ -11,7 +11,7 @@ function billingHostPermission() {
 }
 
 function supabaseHostPermission() {
-  const value = process.env.WXT_PUBLIC_SUPABASE_URL;
+  const value = process.env.PUBLIC_SUPABASE_URL;
   if (!value) return null;
   try {
     return `${new URL(value).origin}/*`;
@@ -30,10 +30,6 @@ const createManifest = (browser: string): UserManifest => {
     action: {
       default_title: "Galaxy Extension",
       default_popup: "popup.html",
-    },
-    options_ui: {
-      page: "options.html",
-      open_in_tab: true,
     },
   };
 
@@ -55,6 +51,7 @@ export default defineConfig({
   outDir: ".output",
   vite: () => ({
     plugins: [solid()],
+    envPrefix: ["WXT_", "PUBLIC_"],
   }),
   manifest: ({ browser }) => createManifest(browser),
 });

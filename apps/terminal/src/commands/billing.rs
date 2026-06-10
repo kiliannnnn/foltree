@@ -110,7 +110,46 @@ pub async fn plans(api_base_arg: Option<String>) -> Result<()> {
     Ok(())
 }
 
-pub async fn tip(amount: u64, api_base_arg: Option<String>, open: bool) -> Result<()> {
+pub fn parse_major_amount(value: &str) -> Result<u64> {
+    let value = value.trim();
+    if value.is_empty() || value.starts_with('-') {
+        bail!("tip amount must be a positive number");
+    }
+    let mut parts = value.split('.');
+    let whole = parts.next().unwrap_or_default();
+    let fractional = parts.next();
+    if parts.next().is_some()
+        || whole.is_empty()
+        || !whole.chars().all(|character| character.is_ascii_digit())
+    {
+        bail!("tip amount must be a positive number with at most two decimal places");
+    }
+    let cents = match fractional {
+        None => 0,
+        Some(value)
+            if value.len() <= 2 && value.chars().all(|character| character.is_ascii_digit()) =>
+        {
+            match value.len() {
+                0 => 0,
+                1 => value.parse::<u64>()? * 10,
+                _ => value.parse::<u64>()?,
+            }
+        }
+        Some(_) => bail!("tip amount must have at most two decimal places"),
+    };
+    let amount = whole
+        .parse::<u64>()?
+        .checked_mul(100)
+        .and_then(|amount| amount.checked_add(cents))
+        .context("tip amount is too large")?;
+    if amount == 0 {
+        bail!("tip amount must be greater than zero");
+    }
+    Ok(amount)
+}
+
+pub async fn tip(amount: String, api_base_arg: Option<String>, open: bool) -> Result<()> {
+    let amount = parse_major_amount(&amount)?;
     let base = api_base(api_base_arg);
     let products = response_json::<BillingProductsResponse>(
         Client::new()
@@ -133,6 +172,26 @@ pub async fn tip(amount: u64, api_base_arg: Option<String>, open: bool) -> Resul
     )
     .await?;
     output_url(&session.url, open)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::parse_major_amount;
+
+    #[test]
+    fn converts_major_currency_amounts() {
+        assert_eq!(parse_major_amount("5").unwrap(), 500);
+        assert_eq!(parse_major_amount("5.5").unwrap(), 550);
+        assert_eq!(parse_major_amount("5.50").unwrap(), 550);
+        assert_eq!(parse_major_amount("0.01").unwrap(), 1);
+    }
+
+    #[test]
+    fn rejects_invalid_currency_amounts() {
+        for value in ["", "0", "-1", "1.234", "one", "1.2.3"] {
+            assert!(parse_major_amount(value).is_err(), "{value} should fail");
+        }
+    }
 }
 
 pub async fn status(token: Option<String>, api_base_arg: Option<String>) -> Result<()> {

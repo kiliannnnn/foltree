@@ -31,7 +31,7 @@ function provider(overrides: Partial<BillingProvider> = {}): BillingProvider {
     status: () => ({ provider: 'polar', label: 'Polar', enabled: true, capabilities: {
       subscriptions: true, digitalGoods: true, physicalGoods: true,
       usageBasedBilling: true, customerPortal: true, webhooks: true,
-    } }),
+    }, persistenceReady: false }),
     listProducts: vi.fn(async (placement) => placement === 'pricing' ? [plan] : placement === 'tip' ? [tip] : [product]),
     createProductCheckout: vi.fn(async () => ({ url: 'https://checkout.test/product' })),
     createTipCheckout: vi.fn(async () => ({ url: 'https://checkout.test/tip' })),
@@ -47,7 +47,11 @@ function provider(overrides: Partial<BillingProvider> = {}): BillingProvider {
   };
 }
 
-async function app(billingProvider = provider(), stored: any = null) {
+async function app(
+  billingProvider = provider(),
+  stored: any = null,
+  storeOverrides: Record<string, unknown> = {},
+) {
   const server = Fastify();
   await server.register(fastifyRawBody, {
     field: 'rawBody', global: false, encoding: 'utf8', runFirst: true,
@@ -58,9 +62,11 @@ async function app(billingProvider = provider(), stored: any = null) {
     } }, error: null })) } },
     provider: billingProvider,
     store: {
+      enabled: true,
       getSubscription: vi.fn(async () => stored),
       persistReconciliation: vi.fn(async () => undefined),
       processWebhook: vi.fn(async () => undefined),
+      ...storeOverrides,
     } as any,
   });
   return server;
@@ -72,6 +78,54 @@ describe('billing routes', () => {
     const response = await server.inject({ method: 'GET', url: '/billing/subscription' });
     expect(response.statusCode).toBe(401);
     expect(response.json()).toMatchObject({ code: 'authentication_required', retryable: false });
+  });
+
+  it('reports billing persistence readiness', async () => {
+    const ready = await app();
+    expect((await ready.inject({ method: 'GET', url: '/billing/status' })).json().persistenceReady).toBe(true);
+
+    const unavailable = await app(provider(), null, { enabled: false });
+    expect((await unavailable.inject({ method: 'GET', url: '/billing/status' })).json().persistenceReady).toBe(false);
+  });
+
+  it('returns 503 when authenticated billing persistence is unavailable', async () => {
+    const server = await app(provider(), null, { enabled: false });
+    const response = await server.inject({
+      method: 'GET', url: '/billing/subscription',
+      headers: { authorization: 'Bearer valid' },
+    });
+    expect(response.statusCode).toBe(503);
+    expect(response.json().code).toBe('billing_persistence_unavailable');
+  });
+
+  it('reconciles a missing Polar subscription and returns the persisted row', async () => {
+    const billingProvider = provider({ findSubscription: vi.fn(async () => subscription as any) });
+    const getSubscription = vi.fn()
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce(subscription);
+    const persistReconciliation = vi.fn(async () => undefined);
+    const server = await app(billingProvider, null, { getSubscription, persistReconciliation });
+    const response = await server.inject({
+      method: 'GET', url: '/billing/subscription',
+      headers: { authorization: 'Bearer valid' },
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().subscription.id).toBe(subscription.id);
+    expect(persistReconciliation).toHaveBeenCalled();
+  });
+
+  it('returns 503 when reconciliation cannot be persisted', async () => {
+    const billingProvider = provider({ findSubscription: vi.fn(async () => subscription as any) });
+    const server = await app(billingProvider, null, {
+      getSubscription: vi.fn(async () => null),
+      persistReconciliation: vi.fn(async () => { throw new Error('database unavailable'); }),
+    });
+    const response = await server.inject({
+      method: 'GET', url: '/billing/subscription',
+      headers: { authorization: 'Bearer valid' },
+    });
+    expect(response.statusCode).toBe(503);
+    expect(response.json().code).toBe('subscription_reconciliation_failed');
   });
 
   it('rejects catalog checkout with a subscription plan', async () => {

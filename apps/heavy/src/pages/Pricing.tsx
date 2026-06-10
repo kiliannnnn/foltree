@@ -2,11 +2,17 @@ import { For, Show, createResource, createSignal } from 'solid-js';
 import { useNavigate } from '@solidjs/router';
 import { Card, CardBody, CardTitle } from 'components';
 import { BillingRequestError, getBillingProducts, subscribe } from '../lib/billing';
+import { changePlan, getSubscription, hasSession } from '../lib/billing';
 import { openBillingUrl } from '../lib/openBilling';
 
 export default function Pricing() {
   const navigate = useNavigate();
   const [plans, { refetch }] = createResource(() => getBillingProducts('pricing'));
+  const [authenticated] = createResource(hasSession);
+  const [subscription, { refetch: refetchSubscription }] = createResource(
+    () => authenticated(),
+    (signedIn) => signedIn ? getSubscription() : undefined,
+  );
   const [pending, setPending] = createSignal<string>();
   const [error, setError] = createSignal('');
 
@@ -14,11 +20,25 @@ export default function Pricing() {
     setPending(planId);
     setError('');
     try {
+      const current = subscription()?.subscription;
+      if (current) {
+        if (current.productId === planId) {
+          navigate('/account/subscription');
+          return;
+        }
+        await changePlan({ planId });
+        await refetchSubscription();
+        navigate('/account/subscription');
+        return;
+      }
       const session = await subscribe({ planId });
       await openBillingUrl(session.url);
     } catch (reason) {
       if (reason instanceof BillingRequestError && reason.status === 401) {
         navigate(`/signin?returnTo=${encodeURIComponent('/pricing')}`);
+      } else if (reason instanceof BillingRequestError && reason.code === 'subscription_exists') {
+        await refetchSubscription();
+        navigate('/account/subscription');
       } else {
         setError(reason instanceof Error ? reason.message : 'Unable to subscribe.');
       }
@@ -42,7 +62,13 @@ export default function Pricing() {
                 <div class="mt-3 text-2xl font-bold">{plan.priceLabel}</div>
                 <Show when={plan.trialLabel}><p class="text-success">{plan.trialLabel}</p></Show>
                 <button class="btn btn-primary mt-4" disabled={Boolean(pending())} onClick={() => choose(plan.id)}>
-                  {pending() === plan.id ? 'Opening...' : plan.ctaLabel}
+                  {pending() === plan.id
+                    ? 'Updating...'
+                    : subscription()?.subscription?.productId === plan.id
+                      ? 'Manage current plan'
+                      : subscription()?.subscription
+                        ? `Change to ${plan.name}`
+                        : plan.ctaLabel}
                 </button>
               </CardBody>
             </Card>}

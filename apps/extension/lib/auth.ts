@@ -1,8 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 import browser from 'webextension-polyfill';
 
-const url = (import.meta as any).env?.WXT_PUBLIC_SUPABASE_URL ?? '';
-const anonKey = (import.meta as any).env?.WXT_PUBLIC_SUPABASE_ANON_KEY ?? '';
+const url = (import.meta as any).env?.PUBLIC_SUPABASE_URL ?? '';
+const anonKey = (import.meta as any).env?.PUBLIC_SUPABASE_ANON_KEY ?? '';
 function validUrl(value: string) {
   try {
     return ['http:', 'https:'].includes(new URL(value).protocol);

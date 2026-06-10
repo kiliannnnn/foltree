@@ -18,7 +18,14 @@ pub enum Command {
     Update(UpdateArgs),
     Uninstall,
     Auth(AuthArgs),
-    Billing(BillingArgs),
+    /// Leave an anonymous tip using a major currency amount, for example `tip 5.50`
+    Tip {
+        amount: String,
+        #[arg(long)]
+        api_base: Option<String>,
+        #[arg(long)]
+        open: bool,
+    },
     Subscription(SubscriptionArgs),
 }
 
@@ -41,23 +48,6 @@ pub enum AuthCommand {
     },
     Logout,
     Status,
-}
-
-#[derive(Args)]
-pub struct BillingArgs {
-    #[command(subcommand)]
-    pub command: BillingCommand,
-}
-#[derive(Subcommand)]
-pub enum BillingCommand {
-    Tip {
-        #[arg(long)]
-        amount: u64,
-        #[arg(long)]
-        api_base: Option<String>,
-        #[arg(long)]
-        open: bool,
-    },
 }
 
 #[derive(Args)]
@@ -122,6 +112,7 @@ pub enum SubscriptionCommand {
 }
 
 pub async fn run_cli() -> Result<()> {
+    dotenvy::dotenv().ok();
     let cli = Cli::parse();
     match cli.command {
         Command::Update(args) => update::run(args.tag).await,
@@ -131,13 +122,11 @@ pub async fn run_cli() -> Result<()> {
             AuthCommand::Logout => auth::logout().await,
             AuthCommand::Status => auth::status().await,
         },
-        Command::Billing(args) => match args.command {
-            BillingCommand::Tip {
-                amount,
-                api_base,
-                open,
-            } => billing::tip(amount, api_base, open).await,
-        },
+        Command::Tip {
+            amount,
+            api_base,
+            open,
+        } => billing::tip(amount, api_base, open).await,
         Command::Subscription(args) => match args.command {
             SubscriptionCommand::Plans { api_base } => billing::plans(api_base).await,
             SubscriptionCommand::Status { token, api_base } => {
@@ -169,5 +158,28 @@ pub async fn run_cli() -> Result<()> {
                 open,
             } => billing::portal(token, api_base, open).await,
         },
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Cli, Command};
+    use clap::Parser;
+
+    #[test]
+    fn parses_top_level_tip_amount() {
+        let cli = Cli::try_parse_from(["galaxy", "tip", "5.50", "--open"]).unwrap();
+        match cli.command {
+            Command::Tip { amount, open, .. } => {
+                assert_eq!(amount, "5.50");
+                assert!(open);
+            }
+            _ => panic!("expected tip command"),
+        }
+    }
+
+    #[test]
+    fn rejects_removed_billing_command_group() {
+        assert!(Cli::try_parse_from(["galaxy", "billing", "tip", "5"]).is_err());
     }
 }

@@ -21,6 +21,7 @@ async function loadState(): Promise<PopupState> {
 export default function App() {
   const [state, { refetch }] = createResource(loadState);
   const [saving, setSaving] = createSignal(false);
+  const [error, setError] = createSignal("");
 
   const toggleContentScript = async () => {
     const current = state()?.contentScriptEnabled ?? true;
@@ -30,8 +31,14 @@ export default function App() {
     setSaving(false);
   };
 
-  const openOptions = () => {
-    browser.runtime.openOptionsPage();
+  const openOptions = async () => {
+    setError("");
+    try {
+      await browser.tabs.create({ url: browser.runtime.getURL("options.html") });
+      window.close();
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Could not open extension options.");
+    }
   };
 
   return (
@@ -63,7 +70,8 @@ export default function App() {
       </Show>
 
       <footer>
-        <button type="button" class="secondary" onClick={openOptions}>
+        <Show when={error()}><p class="error">{error()}</p></Show>
+        <button type="button" class="secondary" onClick={() => void openOptions()}>
           Options
         </button>
       </footer>

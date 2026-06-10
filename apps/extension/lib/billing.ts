@@ -8,7 +8,7 @@ import type {
 } from 'types';
 import { extensionSupabase } from './auth';
 
-const API_BASE = ((import.meta as any).env?.WXT_PUBLIC_API_BASE ?? 'http://localhost:3000').replace(/\/$/, '');
+const API_BASE = ((import.meta as any).env?.PUBLIC_API_BASE ?? 'http://localhost:3000').replace(/\/$/, '');
 
 async function request<T>(path: string, init?: RequestInit, authenticated = false): Promise<T> {
   const token = (await extensionSupabase?.auth.getSession())?.data.session?.access_token;

@@ -41,6 +41,18 @@ function redirectSession(session: BillingSessionResponse) {
 	return Response.redirect(session.url, 303);
 }
 
+export function majorAmountToMinor(value: string) {
+	const match = /^(\d+)(?:\.(\d{1,2}))?$/.exec(value.trim());
+	if (!match) throw new Error('Use a positive amount with at most two decimal places.');
+	const whole = Number(match[1]);
+	const fraction = Number((match[2] ?? '').padEnd(2, '0'));
+	const amount = whole * 100 + fraction;
+	if (!Number.isSafeInteger(amount) || amount <= 0) {
+		throw new Error('The tip amount is invalid.');
+	}
+	return amount;
+}
+
 const checkout: APIRoute = async (context) => {
 	try {
 		const url = new URL(context.request.url);
@@ -61,7 +73,7 @@ const checkout: APIRoute = async (context) => {
 				method: 'POST',
 				body: JSON.stringify({
 					productId: productIds[0],
-					amount: Math.round(Number.parseFloat(amount) * 100),
+					amount: majorAmountToMinor(amount),
 					successUrl,
 					returnUrl,
 				}),

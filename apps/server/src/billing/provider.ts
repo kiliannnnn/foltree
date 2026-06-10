@@ -66,33 +66,39 @@ function mapSubscription(value: any): BillingSubscription & { customerId: string
   };
 }
 
-function allowedReturnUrl(value: string | undefined, fallbackEnv: string) {
-  const fallback = configuredEnv(fallbackEnv);
-  const configured = value ?? fallback;
-  if (!configured) return undefined;
+function allowedOrigins() {
+  return new Set(
+    (configuredEnv('CORS_ALLOWED_ORIGINS') ?? '')
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean),
+  );
+}
+
+function isDevelopmentOrigin(url: URL) {
+  return process.env.NODE_ENV !== 'production'
+    && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+}
+
+export function validateBillingReturnUrl(value?: string) {
+  if (!value) return undefined;
   let url: URL;
   try {
-    url = new URL(configured);
+    url = new URL(value);
   } catch {
     throw new BillingError(400, 'invalid_return_url', 'The return URL is invalid.');
   }
   if (!['https:', 'http:'].includes(url.protocol)) {
     throw new BillingError(400, 'invalid_return_url', 'Billing return URLs must use HTTP or HTTPS.');
   }
-  if (value) {
-    const allowed = new Set([
-      ...(fallback ? [new URL(fallback).origin] : []),
-      ...(configuredEnv('BILLING_ALLOWED_RETURN_ORIGINS') ?? '').split(',').map((item) => item.trim()).filter(Boolean),
-    ]);
-    if (!allowed.has(url.origin)) {
-      throw new BillingError(400, 'return_origin_not_allowed', 'The return URL origin is not allowed.');
-    }
+  if (!allowedOrigins().has(url.origin) && !isDevelopmentOrigin(url)) {
+    throw new BillingError(400, 'return_origin_not_allowed', 'The return URL origin is not allowed.');
   }
   return url.toString();
 }
 
 function successUrl(value?: string) {
-  const configured = allowedReturnUrl(value, 'BILLING_SUCCESS_URL');
+  const configured = validateBillingReturnUrl(value);
   if (!configured) return undefined;
   const url = new URL(configured);
   url.searchParams.set('checkout_id', '{CHECKOUT_ID}');
@@ -112,6 +118,7 @@ export class PolarBillingProvider implements BillingProvider {
   status(): BillingStatus {
     const enabled = Boolean(configuredEnv('POLAR_ACCESS_TOKEN'));
     return { provider: enabled ? 'polar' : 'none', label: enabled ? 'Polar' : 'Billing disabled',
+      persistenceReady: false,
       enabled, capabilities: enabled ? polarCapabilities : disabledCapabilities };
   }
 
@@ -137,7 +144,7 @@ export class PolarBillingProvider implements BillingProvider {
     const checkout = await this.client.checkouts.create({
       products: productIds,
       successUrl: successUrl(options.successUrl),
-      returnUrl: allowedReturnUrl(options.returnUrl, 'BILLING_RETURN_URL'),
+      returnUrl: validateBillingReturnUrl(options.returnUrl),
       ...extra,
     } as never);
     return { url: checkout.url };
@@ -222,7 +229,7 @@ export class PolarBillingProvider implements BillingProvider {
     this.assertEnabled();
     const session = await this.client.customerSessions.create({
       externalCustomerId: userId,
-      returnUrl: allowedReturnUrl(returnUrl, 'BILLING_PORTAL_RETURN_URL'),
+      returnUrl: validateBillingReturnUrl(returnUrl),
     });
     return { url: session.customerPortalUrl };
   }

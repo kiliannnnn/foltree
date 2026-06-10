@@ -72,3 +72,9 @@ h1 {
   background: transparent;
   color: #17202a;
 }
+
+.error {
+  color: #b42318;
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+}

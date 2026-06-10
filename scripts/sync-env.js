@@ -133,7 +133,9 @@ function main() {
   console.log(`Found ${workspaceDirs.length} workspace directories`);
   
   const keys = Array.from(rootEnv.keys());
+  const serverOnlyKeys = new Set(['SUPABASE_SECRET_KEY']);
   for (const wd of workspaceDirs) {
+    const relativeWorkspace = path.relative(repoRoot, wd);
     // scan only if package.json or src exists
     const marker = path.join(wd, 'package.json');
     if (!fs.existsSync(marker) && !fs.existsSync(path.join(wd, 'src'))) continue;
@@ -175,6 +177,9 @@ function main() {
     // Build entries: prefer value from root .env; if missing and the source was env.example, use KEY=KEY default
     const entries = new Map();
     for (const k of usedKeys) {
+      if (serverOnlyKeys.has(k) && relativeWorkspace !== path.join('apps', 'server')) {
+        continue;
+      }
       const val = rootEnv.has(k) ? rootEnv.get(k) : (usedFromExample ? k : undefined);
       if (typeof val !== 'undefined') entries.set(k, val);
     }
@@ -185,7 +190,7 @@ function main() {
     }
     
     const changed = writeDotEnv(wd, entries);
-    console.log(`${changed ? '[WRITE]' : '[OK]   '} ${path.relative(repoRoot, wd)} — keys: ${Array.from(entries.keys()).join(', ')}`);
+    console.log(`${changed ? '[WRITE]' : '[OK]   '} ${relativeWorkspace} — keys: ${Array.from(entries.keys()).join(', ')}`);
   }
 }
 

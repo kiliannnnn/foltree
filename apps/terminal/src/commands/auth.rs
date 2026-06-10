@@ -10,8 +10,6 @@ use serde::{Deserialize, Serialize};
 
 const SERVICE: &str = "galaxy";
 const ACCOUNT: &str = "supabase-session";
-const SUPABASE_URL_ENV: &str = "GALAXY_SUPABASE_URL";
-const SUPABASE_ANON_KEY_ENV: &str = "GALAXY_SUPABASE_ANON_KEY";
 const ACCESS_TOKEN_ENV: &str = "GALAXY_ACCESS_TOKEN";
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -28,12 +26,8 @@ pub struct SupabaseUser {
 }
 
 fn credentials() -> Result<(String, String)> {
-    let url = env::var(SUPABASE_URL_ENV)
-        .or_else(|_| env::var("SUPABASE_URL"))
-        .context("set GALAXY_SUPABASE_URL")?;
-    let key = env::var(SUPABASE_ANON_KEY_ENV)
-        .or_else(|_| env::var("SUPABASE_ANON_KEY"))
-        .context("set GALAXY_SUPABASE_ANON_KEY")?;
+    let url = env::var("SUPABASE_URL").context("set SUPABASE_URL")?;
+    let key = env::var("SUPABASE_ANON_KEY").context("set SUPABASE_ANON_KEY")?;
     Ok((url.trim_end_matches('/').to_string(), key))
 }
 

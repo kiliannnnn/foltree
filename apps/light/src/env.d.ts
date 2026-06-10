@@ -11,10 +11,6 @@ declare global {
     readonly PUBLIC_SUPABASE_ANON_KEY: string
 
     // Billing is provided by apps/server
-    readonly SUCCESS_URL?: string
-    readonly RETURN_URL?: string
-    readonly PORTAL_URL?: string
-
     // Server-only middleware route policy
     readonly ADDITIONAL_PROTECTED_ROUTES?: string
     readonly ADDITIONAL_ADMIN_ROUTES?: string

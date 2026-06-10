@@ -57,13 +57,40 @@ async function currentSubscription(
   provider: BillingProvider,
   store: BillingStore,
   user: BillingUser,
+  request: FastifyRequest,
 ) {
+  if (!store.enabled) {
+    throw new BillingError(
+      503,
+      'billing_persistence_unavailable',
+      'Subscription persistence is not configured on the server.',
+      true,
+    );
+  }
   const stored = await store.getSubscription(user.id);
   const stale = !stored || Date.now() - new Date(stored.updatedAt).getTime() > 5 * 60_000;
   if (!stale) return stored;
-  const reconciled = await provider.findSubscription(user.id);
-  if (reconciled) await store.persistReconciliation(user.id, user.email, reconciled);
-  return reconciled;
+  try {
+    const reconciled = await provider.findSubscription(user.id);
+    if (!reconciled) return null;
+    await store.persistReconciliation(user.id, user.email, reconciled);
+    const persisted = await store.getSubscription(user.id);
+    if (!persisted) {
+      throw new Error('Reconciled subscription was not persisted.');
+    }
+    return persisted;
+  } catch (error) {
+    request.log.error(
+      { err: error, requestId: request.id, userId: user.id },
+      'Billing subscription reconciliation failed',
+    );
+    throw new BillingError(
+      503,
+      'subscription_reconciliation_failed',
+      'The subscription could not be synchronized. Please retry shortly.',
+      true,
+    );
+  }
 }
 
 export async function registerBillingRoutes(
@@ -71,13 +98,14 @@ export async function registerBillingRoutes(
   dependencies: { supabase: any; provider: BillingProvider; store: BillingStore },
 ) {
   const { supabase, provider, store } = dependencies;
+  const billingStatus = () => ({ ...provider.status(), persistenceReady: store.enabled });
 
-  fastify.get('/billing/status', async () => provider.status());
+  fastify.get('/billing/status', async () => billingStatus());
 
   fastify.get('/billing/products', async (request, reply) => {
     try {
       const placement = validatePlacement((request.query as { placement?: string }).placement);
-      return { status: provider.status(), products: await provider.listProducts(placement) };
+      return { status: billingStatus(), products: await provider.listProducts(placement) };
     } catch (error) {
       return sendBillingError(request, reply, error);
     }
@@ -127,7 +155,7 @@ export async function registerBillingRoutes(
   fastify.get('/billing/subscription', async (request, reply) => {
     try {
       const user = await authenticatedUser(request, supabase);
-      return { subscription: await currentSubscription(provider, store, user) };
+      return { subscription: await currentSubscription(provider, store, user, request) };
     } catch (error) {
       return sendBillingError(request, reply, error);
     }
@@ -139,7 +167,7 @@ export async function registerBillingRoutes(
       const input = body<BillingSubscribeRequest>(request);
       const plan = await validatedProduct(provider, input.planId, 'pricing');
       if (!plan.recurring) throw new BillingError(400, 'invalid_plan', 'The selected product is not a subscription plan.');
-      const current = await currentSubscription(provider, store, user);
+      const current = await currentSubscription(provider, store, user, request);
       if (current && currentStatuses.has(current.status)) {
         throw new BillingError(409, 'subscription_exists', 'This account already has a current subscription.');
       }
@@ -155,7 +183,7 @@ export async function registerBillingRoutes(
       const input = body<BillingChangePlanRequest>(request);
       const plan = await validatedProduct(provider, input.planId, 'pricing');
       if (!plan.recurring) throw new BillingError(400, 'invalid_plan', 'The selected product is not a subscription plan.');
-      const current = await currentSubscription(provider, store, user);
+      const current = await currentSubscription(provider, store, user, request);
       if (!current || !currentStatuses.has(current.status)) {
         throw new BillingError(404, 'subscription_not_found', 'No current subscription was found.');
       }
@@ -177,7 +205,7 @@ export async function registerBillingRoutes(
       if (input.comment && input.comment.length > 1000) {
         throw new BillingError(400, 'invalid_comment', 'Cancellation comments are limited to 1000 characters.');
       }
-      const current = await currentSubscription(provider, store, user);
+      const current = await currentSubscription(provider, store, user, request);
       if (!current || !currentStatuses.has(current.status)) {
         throw new BillingError(404, 'subscription_not_found', 'No current subscription was found.');
       }
@@ -195,7 +223,7 @@ export async function registerBillingRoutes(
   fastify.post('/billing/subscription/resume', async (request, reply) => {
     try {
       const user = await authenticatedUser(request, supabase);
-      const current = await currentSubscription(provider, store, user);
+      const current = await currentSubscription(provider, store, user, request);
       if (!current || !current.cancelAtPeriodEnd) {
         throw new BillingError(409, 'subscription_not_canceling', 'The subscription is not scheduled for cancellation.');
       }
@@ -235,6 +263,10 @@ export async function registerBillingRoutes(
       if (event) await store.processWebhook(event);
       return reply.code(200).send({ received: true });
     } catch (error) {
+      request.log.error(
+        { err: error, requestId: request.id, eventId: event?.id },
+        'Billing webhook persistence failed',
+      );
       return sendBillingError(request, reply, error);
     }
   });

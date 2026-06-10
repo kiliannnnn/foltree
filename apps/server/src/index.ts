@@ -88,13 +88,13 @@ export async function buildServer() {
   // Register external route modules (keeps this file small)
   await registerAuthRoutes(fastify, { supabase });
   await registerUserRoutes(fastify, core as any);
-  const serviceUrl = configuredEnv('SUPABASE_URL') ?? configuredEnv('PUBLIC_SUPABASE_URL');
+  const serviceUrl = configuredEnv('SUPABASE_URL');
   const serviceKey = configuredEnv('SUPABASE_SECRET_KEY');
   const serviceClient = serviceUrl && serviceKey
     ? createClient(serviceUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } })
     : null;
   if (!serviceClient) {
-    fastify.log.warn('Supabase service-role client not initialized; billing persistence is disabled');
+    fastify.log.warn('Supabase admin billing client not initialized; billing persistence is disabled');
   }
   await registerBillingRoutes(fastify, {
     supabase,

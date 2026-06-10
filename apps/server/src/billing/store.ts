@@ -101,7 +101,7 @@ export class BillingStore {
   }
 
   async processWebhook(event: BillingWebhookEvent) {
-    if (!this.client) throw new Error('Supabase service-role persistence is not configured.');
+    if (!this.client) throw new Error('Supabase admin billing persistence is not configured.');
     const { error } = await this.client.rpc('process_billing_subscription_event', {
       p_provider: 'polar',
       p_event_id: event.id,

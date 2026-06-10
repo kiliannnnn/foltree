@@ -32,6 +32,7 @@ export interface BillingStatus {
   provider: BillingProviderName;
   label: string;
   enabled: boolean;
+  persistenceReady: boolean;
   capabilities: BillingProviderCapabilities;
 }
 

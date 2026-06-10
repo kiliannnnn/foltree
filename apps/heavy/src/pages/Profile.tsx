@@ -1,12 +1,14 @@
-import { Component, createSignal, onMount, Switch, Match } from "solid-js";
+import { Component, createResource, createSignal, onMount, Show, Switch, Match } from "solid-js";
 import { useNavigate } from "@solidjs/router";
 import { Card, CardBody, CardTitle, Avatar, Badge, SignOut } from "components";
 import { supabase } from "core";
 import { t } from "../i18n";
+import { getSubscription } from "../lib/billing";
 
 export const Profile: Component = () => {
   const navigate = useNavigate();
   const [user, setUser] = createSignal<any | null>(null);
+  const [billing] = createResource(() => user()?.id, () => getSubscription());
 
   const refreshUser = async () => {
     try {
@@ -57,6 +59,27 @@ export const Profile: Component = () => {
                 </div>
               </div>
             </header>
+
+            <Show when={billing()?.subscription}>{(subscription) =>
+              <Card class="mb-4 bg-base-100 shadow">
+                <CardBody>
+                  <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <CardTitle>{subscription().productName}</CardTitle>
+                      <p class="text-sm text-base-content/60">
+                        {subscription().status} · period ends {new Date(subscription().currentPeriodEnd).toLocaleDateString()}
+                      </p>
+                    </div>
+                    <Badge class={subscription().cancelAtPeriodEnd ? "badge-warning" : "badge-success"}>
+                      {subscription().cancelAtPeriodEnd ? "Cancellation pending" : "Active subscription"}
+                    </Badge>
+                  </div>
+                  <div class="card-actions mt-3">
+                    <a class="btn btn-primary btn-sm" href="/account/subscription">Manage subscription</a>
+                  </div>
+                </CardBody>
+              </Card>
+            }</Show>
 
             <section class="grid grid-cols-1 gap-4 md:grid-cols-3">
               <Card class="bg-base-100 shadow md:col-span-2">
