@@ -19,7 +19,7 @@ function loadRootEnv() {
 loadRootEnv();
 
 const mutate = process.argv.includes("--mutate");
-const apiBase = (process.env.BILLING_TEST_API_BASE ?? "http://localhost:3000").replace(/\/$/, "");
+const apiBase = (process.env.API_BASE ?? "http://localhost:3000").replace(/\/$/, "");
 const email = process.env.BILLING_TEST_EMAIL;
 const password = process.env.BILLING_TEST_PASSWORD;
 
