@@ -445,7 +445,7 @@ async function main() {
   }
 
   // sensible defaults when nothing passed
-  const defaultTransDirs = ['apps/heavy/src/i18n', 'apps/light/src/i18n'];
+  const defaultTransDirs = ['apps/heavy/src/i18n', 'apps/light/src/i18n', 'apps/light-solid/src/i18n'];
   const defaultSrcDirs = ['apps', 'packages'];
 
   const transPaths = args.translations.length ? args.translations : defaultTransDirs;
