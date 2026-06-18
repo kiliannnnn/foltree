@@ -1,4 +1,3 @@
-import { UsersPanel } from "components";
 import { useLocation } from "@solidjs/router";
 import { getLangFromPathname, getRelativeLocaleUrl, useTranslationsRoute } from "~/i18n/utils";
 import { getLocals } from "~/lib/locals";
@@ -64,13 +63,6 @@ export function HomePage() {
 					</div>
 				</div>
 			</section>
-			{lang === "en" && (
-				<div class="max-w-2xl mx-auto">
-					<div class="mt-8">
-						<UsersPanel />
-					</div>
-				</div>
-			)}
 		</MainLayout>
 	);
 }

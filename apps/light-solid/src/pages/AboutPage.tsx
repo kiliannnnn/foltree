@@ -4,10 +4,9 @@ import { getLangFromPathname } from "~/i18n/utils";
 import { Icon } from "~/components/Icon";
 import { MainLayout } from "~/components/MainLayout";
 import { TipCard } from "~/components/billing/TipCard";
-import { billingProvider } from "~/lib/billing";
+import { fetchBillingProducts } from "~/lib/billing/client";
 import { getSocialLinks } from "~/lib/socials";
 import { getLocals } from "~/lib/locals";
-import { serverOnlySource } from "~/lib/serverOnly";
 
 const copyByLang = {
 	en: {
@@ -41,7 +40,7 @@ export function AboutPage() {
 	const lang = getLangFromPathname(location.pathname);
 	const copy = copyByLang[lang];
 	const { user, isAdmin } = getLocals();
-	const [tipProduct] = createResource(serverOnlySource, async () => (await billingProvider.products({ placement: "tip" }))[0]);
+	const [tipProduct] = createResource(async () => (await fetchBillingProducts("tip"))[0]);
 
 	return (
 		<MainLayout title={copy.title} sidebar={false} user={user} isAdmin={isAdmin}>

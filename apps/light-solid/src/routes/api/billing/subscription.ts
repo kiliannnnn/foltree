@@ -1,6 +1,24 @@
 import type { APIEvent } from "@solidjs/start/server";
-import type { BillingSessionResponse } from "types";
+import type { BillingProductsResponse, BillingSessionResponse, BillingSubscriptionResponse } from "types";
 import { billingAccessToken, billingApi } from "~/lib/billing/server";
+
+export async function GET(event: APIEvent) {
+	const token = await billingAccessToken(event);
+	if (!token) return new Response("Authentication is required.", { status: 401 });
+	try {
+		const [subscriptionResponse, plansResponse] = await Promise.all([
+			billingApi<BillingSubscriptionResponse>("/billing/subscription", undefined, token),
+			billingApi<BillingProductsResponse>("/billing/products?placement=pricing"),
+		]);
+		return Response.json({ subscription: subscriptionResponse.subscription, plans: plansResponse.products, billingError: "" });
+	} catch (error) {
+		return Response.json({
+			subscription: null,
+			plans: [],
+			billingError: error instanceof Error ? error.message : "Billing is temporarily unavailable.",
+		});
+	}
+}
 
 export async function POST(event: APIEvent) {
 	const token = await billingAccessToken(event);

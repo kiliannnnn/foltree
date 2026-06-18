@@ -1,9 +1,8 @@
 import { createResource, createMemo, For, Show } from "solid-js";
 import { useLocation } from "@solidjs/router";
 import { getLangFromPathname, useTranslatedPath } from "~/i18n/utils";
-import { billingProvider } from "~/lib/billing";
+import { fetchBillingProducts } from "~/lib/billing/client";
 import type { BillingProductView } from "~/lib/billing/types";
-import { serverOnlySource } from "~/lib/serverOnly";
 import { CheckoutCard } from "~/components/billing/CheckoutCard";
 
 const copyByLang = {
@@ -142,7 +141,7 @@ export function PricingContent() {
 		return product.seatBased ? [copy.seatFeature, ...copy.fallbackFeatures.slice(1)] : copy.fallbackFeatures;
 	}
 
-	const [pricingProducts] = createResource(serverOnlySource, () => billingProvider.products({ placement: "pricing" }));
+	const [pricingProducts] = createResource(() => fetchBillingProducts("pricing"));
 
 	const orderedProducts = createMemo(() => {
 		const products = pricingProducts() ?? [];

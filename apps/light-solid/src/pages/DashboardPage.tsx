@@ -1,12 +1,10 @@
 import { createResource, Show, For } from "solid-js";
-import { getRequestEvent } from "solid-js/web";
+import { getRequestEvent, isServer } from "solid-js/web";
 import { useLocation } from "@solidjs/router";
-import type { BillingProductsResponse, BillingSubscriptionResponse } from "types";
+import type { BillingProduct, BillingSubscriptionResponse } from "types";
 import { getLangFromPathname } from "~/i18n/utils";
 import { MainLayout } from "~/components/MainLayout";
 import { getLocals } from "~/lib/locals";
-import { billingAccessToken, billingApi } from "~/lib/billing/server";
-import { serverOnlySource } from "~/lib/serverOnly";
 
 // The original Astro app only built the full subscription-management UI for the
 // English dashboard; the fr/es/ja pages were left as a simple `<pre>` dump of the
@@ -32,26 +30,17 @@ export function DashboardPage() {
 		);
 	}
 
-	const [data] = createResource(serverOnlySource, async () => {
-		const event = getRequestEvent();
-		const token = event ? await billingAccessToken(event as any) : undefined;
-		try {
-			const [subscriptionResponse, plansResponse] = await Promise.all([
-				billingApi<BillingSubscriptionResponse>("/billing/subscription", undefined, token),
-				billingApi<BillingProductsResponse>("/billing/products?placement=pricing"),
-			]);
-			return {
-				subscription: subscriptionResponse.subscription,
-				plans: plansResponse.products,
-				billingError: "",
-			};
-		} catch (error) {
-			return {
-				subscription: null,
-				plans: [],
-				billingError: error instanceof Error ? error.message : "Billing is temporarily unavailable.",
-			};
-		}
+	const [data] = createResource(async () => {
+		const event = isServer ? getRequestEvent() : undefined;
+		const url = event ? new URL("/api/billing/subscription", event.request.url) : "/api/billing/subscription";
+		const response = await fetch(url, event ? { headers: { cookie: event.request.headers.get("cookie") ?? "" } } : undefined);
+		const json = (await response.json()) as {
+			subscription: BillingSubscriptionResponse["subscription"] | null;
+			plans: BillingProduct[];
+			billingError: string;
+		};
+		if (!response.ok) return { subscription: null, plans: [], billingError: "Billing is temporarily unavailable." };
+		return json;
 	});
 
 	return (

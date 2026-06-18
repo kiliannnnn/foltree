@@ -1,9 +1,8 @@
 import { createResource, createSignal, createMemo, For, Show } from "solid-js";
 import { useLocation } from "@solidjs/router";
 import { getLangFromPathname } from "~/i18n/utils";
-import { billingProvider } from "~/lib/billing";
+import { fetchBillingProducts } from "~/lib/billing/client";
 import type { BillingProductKind } from "~/lib/billing/types";
-import { serverOnlySource } from "~/lib/serverOnly";
 import { ProductCard } from "~/components/billing/ProductCard";
 
 const copyByLang = {
@@ -68,7 +67,7 @@ export function CatalogContent() {
 	const [search, setSearch] = createSignal("");
 	const [activeKind, setActiveKind] = createSignal<string>("all");
 
-	const [catalogProducts] = createResource(serverOnlySource, () => billingProvider.products({ placement: "catalog" }));
+	const [catalogProducts] = createResource(() => fetchBillingProducts("catalog"));
 
 	const orderedProducts = createMemo(() => {
 		const products = catalogProducts() ?? [];
