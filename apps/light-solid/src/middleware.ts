@@ -1,5 +1,5 @@
 import { createMiddleware, type RequestMiddleware, type ResponseMiddleware } from "@solidjs/start/middleware";
-import { setCookie, deleteCookie } from "h3";
+import { setCookie, deleteCookie, HTTPResponse } from "h3";
 import { createSupabaseServerClient } from "core";
 import { getLangFromUrl } from "~/i18n/utils";
 import {
@@ -30,7 +30,15 @@ const errorPages = {
 
 // SolidStart's alpha middleware has no Astro-style "rewrite and re-run the whole
 // pipeline" primitive, so error pages are fetched internally (same-origin, same
-// cookies) and the real status is forced onto the returned Response.
+// cookies) and the real status is forced onto the returned response.
+//
+// Must build the result with h3's own `HTTPResponse` rather than the global
+// `Response` constructor: h3's `callMiddleware` treats any middleware-returned
+// `Response` whose `.status === 404` as a "not found, fall through to the next
+// handler" signal (see h3/dist/h3.mjs `is404`), silently discarding our 404 and
+// rendering the real matched page with a 200 instead. `HTTPResponse` isn't an
+// `instanceof Response`, so it skips that special-casing while h3 still reads
+// its `status` correctly when finalizing the response.
 async function renderErrorResponse(event: FetchEvent, path: string, status: number): Promise<Response> {
 	const target = new URL(path, event.request.url);
 	const upstream = await fetch(target, {
@@ -39,7 +47,7 @@ async function renderErrorResponse(event: FetchEvent, path: string, status: numb
 	const body = await upstream.text();
 	const headers = new Headers(upstream.headers);
 	headers.delete("content-length");
-	return new Response(body, { status, headers });
+	return new HTTPResponse(body, { status, statusText: upstream.statusText, headers }) as unknown as Response;
 }
 
 const maintenance: RequestMiddleware = async (event) => {
