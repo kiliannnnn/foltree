@@ -1,9 +1,13 @@
 import { ui, defaultLang, showDefaultLang, routes } from '~/i18n/ui';
 
-export function getLangFromUrl(url: URL) {
-    const [, lang] = url.pathname.split('/');
+export function getLangFromPathname(pathname: string) {
+    const [, lang] = pathname.split('/');
     if (lang in ui) return lang as keyof typeof ui;
     return defaultLang;
+}
+
+export function getLangFromUrl(url: URL) {
+    return getLangFromPathname(url.pathname);
 }
 
 export function useTranslations(lang: keyof typeof ui) {
@@ -31,13 +35,20 @@ export function useTranslatedPath(lang: keyof typeof routes) {
   }
 }
 
-export function getRouteFromUrl(url: URL): string | undefined {
-  const pathname = new URL(url).pathname.replace(/\/$/, '');
-  const parts = pathname.split('/').filter(Boolean);
+export function getRelativeLocaleUrl(lang: string, path: string = ''): string {
+  const prefix = lang === defaultLang && !showDefaultLang ? '' : `/${lang}`;
+  const cleanPath = path.replace(/^\/+/, '');
+  if (!cleanPath) return prefix || '/';
+  return `${prefix}/${cleanPath}`;
+}
+
+export function getRouteFromPathname(pathname: string): string | undefined {
+  const cleanPathname = pathname.replace(/\/$/, '');
+  const parts = cleanPathname.split('/').filter(Boolean);
   let path = parts.length > 1 ? parts[1] : parts[0];
   if (!path) return undefined;
 
-  const currentLang = getLangFromUrl(url);
+  const currentLang = getLangFromPathname(cleanPathname);
   const langRoutes = routes[currentLang];
 
   const getKeyByValue = (obj: Record<string, string>, value: string): string | undefined => {
@@ -57,4 +68,8 @@ export function getRouteFromUrl(url: URL): string | undefined {
   }
 
   return undefined;
+}
+
+export function getRouteFromUrl(url: URL): string | undefined {
+  return getRouteFromPathname(url.pathname);
 }
