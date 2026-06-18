@@ -21,7 +21,7 @@ Galaxy is a modern monorepo template and app collection used as the foundation f
 
 This repository contains multiple apps and shared packages in a single workspace. The main goals are:
 
-- Provide a cross-platform desktop GUI (Tauri + Solid) alongside a web frontend (Astro + Solid), browser extension starter, small server and CLI tooling.
+- Provide a cross-platform desktop GUI (Tauri + Solid) alongside a web frontend (SolidStart), browser extension starter, small server and CLI tooling.
 - Share types and utilities between packages.
 - Provide small helper scripts to automate common tasks (env syncing, icon manifest generation, i18n scanning, etc.).
 - Keep billing provider credentials in the server while desktop, web, extension, and CLI clients share one provider-neutral contract. See [`BILLING.md`](BILLING.md).
@@ -125,7 +125,7 @@ Top-level layout (relevant parts):
 
 - apps/
   - heavy/    — Tauri desktop app (Solid + Tailwind + DaisyUI)
-  - light/    — Web site (Astro + Solid)
+  - light/    — Web site (SolidStart)
   - extension/ — Browser extension template (WXT + Solid)
   - server/   — Fastify API (TypeScript)
   - terminal/ — Rust CLI template with update/uninstall lifecycle commands
@@ -151,9 +151,9 @@ Examples and commonly used scripts:
   - `npm run tauri:dev` — start Tauri dev (desktop dev flow)
   - `npm run tauri:dev:android` / `tauri:dev:ios` — dev builds for mobile platforms (requires extra setup)
 
-- apps/light (Astro frontend):
-  - `npm run dev` — start Astro dev
-  - `npm run build` — build Astro site
+- apps/light (SolidStart frontend):
+  - `npm run dev` — start the Vite dev server
+  - `npm run build` — build the SolidStart site
   - `npm run preview` — preview the built site
 
 - apps/server (API):
@@ -209,10 +209,6 @@ Note on workspace flags: The root uses npm workspace flags (`-w <workspace>`). F
 
 - Shortcuts: `dev:server`, `dev:heavy`, `dev:light`, `dev:terminal`, `dev:extension`
   - Each runs the corresponding workspace's dev script.
-
-- `npm run update-template` — wrapper for `scripts/update-template.js`.
-  - Usage: `npm run update-template -- <repo-url> <target-path> [branch] [--init|--fetch] [--remote <name>]`
-  - Purpose: Pull or initialize a subtree from a template repository into a subpath (useful for synchronizing example templates).
 
 - `npm run scan-translations` — wrapper for `scripts/scan-translations.js`.
   - See the `scripts/` section below for detailed flags.
@@ -373,30 +369,6 @@ Flags (most important)
 
 Notes
 - The script attempts to parse JS/TS translation modules, falls back to heuristics when necessary, and can work without additional dependencies (Babel parser used if available for better AST matching).
-
----
-
-### 6) update-template.js (alias: `npm run update-template`)
-
-What it does
-- Adds/pulls a Git subtree from a target repository into a subpath (useful for importing or updating template content).
-
-Usage
-
-```bash
-npm run update-template -- <repo-url> <target-path> [branch] [--init|--fetch] [--remote <name>]
-```
-
-Options
-- `<repo-url>`: Git URL of the template repo
-- `<target-path>`: path under this repo where the template subtree will live (e.g., `apps/light`)
-- `[branch]`: branch name on remote (default `main`)
-- `--init`: first-time import (use `git subtree add`)
-- `--fetch`: fetch-only mode (no subtree merge)
-- `--remote <name>`: remote name to add (default: `template-remote`)
-
-Notes
-- Requires a clean working tree to run the normal update mode.
 
 ---
 

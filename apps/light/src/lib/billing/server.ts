@@ -1,4 +1,4 @@
-import type { APIContext, APIRoute } from 'astro';
+import type { APIEvent, APIHandler } from '@solidjs/start/server';
 import type {
 	BillingProduct,
 	BillingProductsResponse,
@@ -12,8 +12,8 @@ export function billingApiBase() {
 	return (import.meta.env.API_BASE ?? import.meta.env.PUBLIC_API_BASE ?? 'http://localhost:3000').replace(/\/$/, '');
 }
 
-export async function billingAccessToken(context: APIContext) {
-	const { data } = await context.locals.supabase?.auth.getSession() ?? { data: { session: null } };
+export async function billingAccessToken(event: APIEvent) {
+	const { data } = (await event.locals.supabase?.auth.getSession()) ?? { data: { session: null } };
 	return data.session?.access_token;
 }
 
@@ -53,9 +53,9 @@ export function majorAmountToMinor(value: string) {
 	return amount;
 }
 
-const checkout: APIRoute = async (context) => {
+const checkout: APIHandler = async (event: APIEvent) => {
 	try {
-		const url = new URL(context.request.url);
+		const url = new URL(event.request.url);
 		const productIds = url.searchParams.getAll('products');
 		if (productIds.length === 0) return new Response('A product is required.', { status: 400 });
 		const successUrl = new URL(url.searchParams.get('successUrl') ?? getBillingSuccessUrl(url), url.origin).toString();
@@ -84,7 +84,7 @@ const checkout: APIRoute = async (context) => {
 			const plans = await billingApi<BillingProductsResponse>('/billing/products?placement=pricing');
 			const plan = plans.products.find((product) => productIds.includes(product.id));
 			if (!plan) return new Response('The product is unavailable.', { status: 400 });
-			const token = await billingAccessToken(context);
+			const token = await billingAccessToken(event);
 			if (!token) {
 				const signIn = new URL('/signin', url.origin);
 				signIn.searchParams.set('returnTo', url.pathname + url.search);
@@ -106,13 +106,13 @@ const checkout: APIRoute = async (context) => {
 	}
 };
 
-const portal: APIRoute = async (context) => {
-	const token = await billingAccessToken(context);
+const portal: APIHandler = async (event: APIEvent) => {
+	const token = await billingAccessToken(event);
 	if (!token) return new Response('Authentication is required.', { status: 401 });
 	try {
 		return redirectSession(await billingApi('/billing/subscription/portal', {
 			method: 'POST',
-			body: JSON.stringify({ returnUrl: getBillingReturnUrl(new URL(context.request.url)) }),
+			body: JSON.stringify({ returnUrl: getBillingReturnUrl(new URL(event.request.url)) }),
 		}, token));
 	} catch (error) {
 		return new Response(error instanceof Error ? error.message : 'Unable to open billing portal.', { status: 502 });

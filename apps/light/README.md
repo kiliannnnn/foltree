@@ -1,15 +1,15 @@
 # Astronomia
 
-A fast, multi-language Astro starter template with authentication (Supabase), theming, and i18n-ready routing so you can bootstrap content sites and dashboards quickly.
+A fast, multi-language SolidStart starter template with authentication (Supabase), theming, and i18n-ready routing so you can bootstrap content sites and dashboards quickly.
 
 ## What this template provides
-- Astro + Partial Solid.js integration
+- SolidStart (Solid.js) with server-side rendering
 - Tailwind CSS (with daisyUI utilities)
 - Supabase authentication (signup / signin flows)
 - Provider-neutral billing scaffolding with Polar as the first adapter
 - Localized routing (example locales: en / fr / es / ja)
 - Middleware for protected routes and admin gating
-- Sitemap, robots endpoint, and Partytown integration
+- Sitemap and robots endpoints
 
 ## Quick start
 Requirements: Node.js (>=22) and npm or pnpm.
@@ -34,17 +34,15 @@ npm run preview
 ```
 
 ## Middleware & protected routes
-The middleware exposes the signed-in Supabase user (if any) as `Astro.locals.sb_user`. Use it in pages/layouts to protect routes or to read the current user.
+The middleware exposes the signed-in Supabase user (if any) as `event.locals.sb_user`. Use `getLocals()` (`src/lib/locals.ts`) in page components to read the current user.
 
-Example (Astro page):
+Example (page component):
 
-```astro
----
-const user = Astro.locals.sb_user;
+```tsx
+const { user, isAdmin } = getLocals();
 if (!user) {
 	// redirect or render a login CTA
 }
----
 ```
 
 Core route protection stays version-controlled:
@@ -75,10 +73,8 @@ keys, and maintenance levels outside `0`, `1`, or `2` fail during server startup
 
 
 ## First edits you should make (high impact / small effort)
-- Set your production URL in `astro.config.mjs` -> `site` (used by sitemap & absolute URLs).
-- Update `i18n.locales` in `astro.config.mjs` to only include the locales you will ship.
+- Update `src/i18n/routes.ts` to only include the locales you will ship.
 - Create a `.env` from `.env.example` and fill your Supabase keys (`SUPABASE_URL`, `SUPABASE_ANON_KEY`) and any `PUBLIC_*` values.
-- Fill `src/database.types.ts` with your database schema types (used by the Supabase client generic).
 - Update `ADMIN_WHITELIST` in your environment (comma-separated user IDs) if you use admin routes.
 
 ## Environment variables
@@ -103,18 +99,16 @@ On the pricing page, any other metadata is shown automatically as a plan advanta
 
 For optional project support, create a pay-what-you-want product with `surface=tip`. Its provider-defined minimum, maximum, preset amount, and currency are used by the tip form on the About page.
 
-The Supabase client is created in `src/lib/supabase.ts` and will be `null` in dev if keys are missing or invalid — the code contains guards for this.
+The Supabase client is created in `packages/core/src/supabase.ts` and consumed by `src/middleware.ts`.
 
 ## Where to customize (important files)
-- `astro.config.mjs` — set `site` and `i18n.locales`.
-- `src/lib/supabase.ts` — this file reads your env vars and instantiates the Supabase client.
+- `src/i18n/routes.ts` and `src/i18n/ui.ts` — locales and per-locale route slugs.
 - `src/lib/billing/` — provider-neutral billing runtime, Polar adapter, and catalog helpers.
 - `src/middleware.ts` — enforce maintenance, authentication, admin, and status-page behavior.
 - `src/lib/middleware/routes.ts` — configure core route defaults and route-policy parsing.
-- `src/layouts/Base.astro` — default meta tags, scripts (analytics), and hreflang links.
-- `src/pages/robots.txt.ts` — robots rules and sitemap URL.
-- `src/database.types.ts` — replace the placeholder with your DB types so you get typed Supabase responses.
-- `src/env.d.ts` — tidy up and document the env vars you actually use.
+- `src/entry-server.tsx` — default meta tags, favicon links, and the document shell.
+- `src/routes/robots.txt.ts` — robots rules and sitemap URL.
+- `src/lib/sitemap.ts` — sitemap path generation.
 
 ## Favicons / Web app icons
 
@@ -130,15 +124,9 @@ npm run icons:light
 
 The command updates the generated files in this app's `public/` directory.
 The generated markup is written to the ignored
-`apps/light/.generated/favicon-data.json`; keep `src/layouts/Base.astro` aligned
+`apps/light/.generated/favicon-data.json`; keep `src/entry-server.tsx` aligned
 if the generator's markup changes.
-
-## Template helper notes (where comments were added)
-This template includes explicit `// TODO` and short comment blocks in the config, middleware, layouts, and lib files to guide you where to edit values (site URL, locales, Supabase keys, admin whitelist, analytics snippet). Search the repo for `TODO :` to find them.
-
-## TODOs and checklist
-See `TODOs.md` for a deduplicated checklist, priorities, and file locations.
 
 ## License
 
-See `LICENSE` at the repository root for licensing details. If you want a commercial license or have redistribution questions, contact the repository owner.
+See `LICENSE` in this directory for licensing details. If you want a commercial license or have redistribution questions, contact the repository owner.

@@ -1,4 +1,4 @@
-import { routes, defaultLang, showDefaultLang } from '@/i18n/ui';
+import { routes, defaultLang, showDefaultLang } from '~/i18n/ui';
 
 type HrefEntry = { hreflang: string; href: string };
 

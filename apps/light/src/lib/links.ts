@@ -1,4 +1,4 @@
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getRelativeLocaleUrl } from '~/i18n/utils';
 
 export type NavLink = {
   key: string;

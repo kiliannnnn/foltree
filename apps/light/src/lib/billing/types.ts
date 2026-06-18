@@ -1,4 +1,4 @@
-import type { APIRoute } from 'astro';
+import type { APIHandler } from '@solidjs/start/server';
 import type {
 	BillingMetadata,
 	BillingProduct,
@@ -44,7 +44,7 @@ export interface BillingProvider {
 	capabilities: BillingProviderCapabilities;
 	products: (query?: BillingProductQuery) => Promise<BillingProductView[]>;
 	purchaseSummary: (checkoutId: string) => Promise<BillingPurchaseSummary | null>;
-	checkout: APIRoute;
-	portal: APIRoute;
-	webhooks: APIRoute;
+	checkout: APIHandler;
+	portal: APIHandler;
+	webhooks: APIHandler;
 }

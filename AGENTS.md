@@ -3,13 +3,13 @@
 
 Purpose: give an AI coding assistant the exact, actionable knowledge it needs to be productive in this repository.
 
-- Big picture: this is a Node.js monorepo (npm workspaces) with Rust workspaces for native apps/tooling. It builds a Tauri desktop app (`apps/heavy`), an Astro web site (`apps/light`), a WXT browser extension (`apps/extension`), a small API/server (`apps/server`) and a Rust CLI template (`apps/terminal`). Shared TS code lives in `packages/*` (`core`, `components`, `types`). The root `package.json` orchestrates multi-workspace builds and helper scripts.
+- Big picture: this is a Node.js monorepo (npm workspaces) with Rust workspaces for native apps/tooling. It builds a Tauri desktop app (`apps/heavy`), a SolidStart web site (`apps/light`), a WXT browser extension (`apps/extension`), a small API/server (`apps/server`) and a Rust CLI template (`apps/terminal`). Shared TS code lives in `packages/*` (`core`, `components`, `types`). The root `package.json` orchestrates multi-workspace builds and helper scripts.
 
 - Use these anchors when reasoning or making changes:
   - `package.json` (repo root): composite build/dev scripts and workspace orchestration.
   - `scripts/` folder: `sync-env.js`, `generate-tailwind-classes.js`, `generate-component-icons.js`, `generate-app-icons.js`, `scan-translations.js` — these are side-effectful helpers the repo relies on.
   - `apps/heavy`: Tauri + Solid + Vite. Look at `apps/heavy/src-tauri/tauri.conf.json` and `apps/heavy/src-tauri/` for native integration and Rust build steps.
-  - `apps/light`: Astro + Solid and the Supabase auth flows (`apps/light/src/lib/supabase.ts`).
+  - `apps/light`: SolidStart and the Supabase auth flows (`apps/light/src/middleware.ts`, `packages/core/src/supabase.ts`).
   - `apps/extension`: WXT + Solid browser extension. Look at `apps/extension/wxt.config.ts` and `apps/extension/entrypoints/*` for manifest and extension surfaces.
   - `apps/terminal`: Rust CLI template. Look at `apps/terminal/src/cli.rs`, `apps/terminal/src/commands/billing.rs`, `apps/terminal/src/commands/update.rs`, `apps/terminal/Cargo.toml`, `scripts/build-cli.sh`, and `scripts/install-cli.sh`.
   - `packages/core`, `packages/components`, `packages/types`: compiled/shared artifacts used across apps. `packages/core` contains `vitest` tests in `packages/core/tests`.
@@ -43,7 +43,7 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
   - Extension manifests: WXT generates `manifest.json` per target under `apps/extension/dist/extension`. Keep requested permissions narrow, use `permissions: ["storage"]` by default, and add host permissions only for features that require them.
 
 - Code and architecture cues to reference in PRs or patches:
-  - For auth flows and env-sensitive code: `apps/light/src/lib/supabase.ts` and `apps/heavy/src-tauri/*` (native hooks).
+  - For auth flows and env-sensitive code: `packages/core/src/supabase.ts`, `apps/light/src/middleware.ts`, and `apps/heavy/src-tauri/*` (native hooks).
   - Shared types: `packages/types/src` — prefer adding or updating types here when changing data models used across workspaces.
   - UI components: `packages/components/src/ui` and icons under `packages/components/src/icons`.
   - Server entry: `apps/server/src/index.ts` (start here for API changes).

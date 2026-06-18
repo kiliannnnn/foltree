@@ -1,6 +1,6 @@
 import { createSignal, onMount, onCleanup } from "solid-js";
 
-export default function Theme() {
+export function Theme() {
   const themeToggleId = `themeToggle-${Math.random().toString(36).slice(2, 10)}`;
   const [checked, setChecked] = createSignal(false);
 
@@ -64,3 +64,5 @@ export default function Theme() {
     </label>
   );
 }
+
+export default Theme;
