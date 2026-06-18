@@ -1,9 +1,12 @@
 import { createBrowserClient, createServerClient, parseCookieHeader, type CookieOptions } from '@supabase/ssr';
 import { createClient } from '@supabase/supabase-js';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { AstroCookies } from 'astro';
 import type { Database } from 'types';
 import { isValidUrl } from './utils.js';
+
+export interface ServerCookieSetter {
+  set(name: string, value: string, options?: CookieOptions): void;
+}
 
 type SupabaseEnv = { url?: string; anonKey?: string };
 type SupabaseClientTyped = ReturnType<typeof createClient<Database>>;
@@ -37,7 +40,7 @@ function resolveSupabaseEnv(): SupabaseEnv {
  * Creates a per-request Supabase client for server-side use (Astro middleware, endpoints, SSR).
  * Returns null when env vars are missing/invalid so callers can gracefully skip Supabase logic.
  */
-export function createSupabaseServerClient(request: Request, cookies: AstroCookies) {
+export function createSupabaseServerClient(request: Request, cookies: ServerCookieSetter) {
   const { url, anonKey } = resolveSupabaseEnv();
 
   if (typeof url !== 'string' || typeof anonKey !== 'string' || !isValidUrl(url) || anonKey.length === 0) {
