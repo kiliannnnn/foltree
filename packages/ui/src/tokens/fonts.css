@@ -1,0 +1,19 @@
+/* ============================================================
+   Galaxy Design System — Fonts
+   ------------------------------------------------------------
+   Galaxy ships THREE swappable identities, each with its own type
+   pairing. All three families are loaded here; typography.css maps
+   --font-sans / --font-mono / --font-display per theme so a theme
+   swap re-points type with zero component changes.
+
+     Observatory (default) — Space Grotesk + JetBrains Mono
+     Deep Field            — Sora           + DM Mono
+     Almanac               — Archivo        + Newsreader (display)
+
+   NOTE TO MAINTAINER: for production, self-host the woff2 files in
+   assets/fonts/ and replace the @import below with local @font-face
+   rules. CDN import is used here because font binaries were not
+   provided with the brief.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Archivo:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap');

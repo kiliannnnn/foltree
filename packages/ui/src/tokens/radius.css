@@ -1,0 +1,47 @@
+/* ============================================================
+   Galaxy Design System — Radius Tokens
+   ------------------------------------------------------------
+   Rounding is part of each identity and re-points PER THEME:
+
+     Observatory (default) — crisp, near-square (instrument panel)
+     Deep Field            — soft, generous (luminous capsules)
+     Almanac               — hard ink edges (letterpress)
+
+   Components read --radius-* exclusively, so the shape language
+   swaps with the theme. --radius-full stays round everywhere
+   (avatars, pills, toggles).
+   ============================================================ */
+
+/* Observatory — crisp */
+:root {
+  --radius-none: 0;
+  --radius-xs:   1px;
+  --radius-sm:   2px;   /* badges, small controls */
+  --radius-md:   3px;   /* buttons, inputs — default */
+  --radius-lg:   4px;   /* cards, panels */
+  --radius-xl:   6px;   /* modals */
+  --radius-2xl:  8px;   /* large surfaces */
+  --radius-full: 9999px;
+}
+
+/* Deep Field — soft */
+[data-theme="deep-field"],
+[data-theme="dark"],
+.dark {
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   18px;
+  --radius-2xl:  28px;
+}
+
+/* Almanac — hard */
+[data-theme="almanac"] {
+  --radius-xs:   0;
+  --radius-sm:   1px;
+  --radius-md:   2px;
+  --radius-lg:   2px;
+  --radius-xl:   3px;
+  --radius-2xl:  4px;
+}

@@ -1,0 +1,117 @@
+/* ============================================================
+   Galaxy Design System — Typography Tokens
+   ------------------------------------------------------------
+   Families resolve through --font-* variables and are RE-POINTED
+   PER THEME (see the theme blocks below), so swapping identity
+   swaps type with no component changes. The scale, weights and
+   tracking are shared across all three themes — a modular ~1.2
+   ratio tuned for UI density.
+   ============================================================ */
+
+:root {
+  /* ---- Families — OBSERVATORY (default) --------------------- */
+  /* Space Grotesk: instrument-panel grotesque; JetBrains Mono for data. */
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system,
+               "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code",
+               "Roboto Mono", Menlo, Consolas, monospace;
+  /* Display reuses sans in Observatory; Almanac re-points it to a serif. */
+  --font-display: var(--font-sans);
+
+  /* ---- Weights ---------------------------------------------- */
+  --font-weight-light:    300;
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  /* ---- Font sizes (rem; 1rem = 16px) ------------------------ */
+  --text-2xs:  0.6875rem;  /* 11px — micro labels, table meta */
+  --text-xs:   0.75rem;    /* 12px — captions, badges */
+  --text-sm:   0.8125rem;  /* 13px — secondary UI text */
+  --text-base: 0.875rem;   /* 14px — default body / UI */
+  --text-md:   1rem;       /* 16px — comfortable body, inputs */
+  --text-lg:   1.125rem;   /* 18px — lead / card titles */
+  --text-xl:   1.375rem;   /* 22px — section headings */
+  --text-2xl:  1.75rem;    /* 28px — page titles */
+  --text-3xl:  2.25rem;    /* 36px — display */
+  --text-4xl:  3rem;       /* 48px — hero */
+  --text-5xl:  3.75rem;    /* 60px — marketing hero */
+
+  /* ---- Line heights ----------------------------------------- */
+  --leading-none:    1;
+  --leading-tight:   1.2;
+  --leading-snug:    1.35;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.65;
+
+  /* ---- Letter spacing --------------------------------------- */
+  --tracking-tighter: -0.03em;  /* large display */
+  --tracking-tight:   -0.015em; /* headings */
+  --tracking-normal:  0em;
+  --tracking-wide:    0.02em;
+  --tracking-caps:    0.06em;   /* uppercase eyebrows / overlines */
+
+  /* ---- Semantic text roles (font shorthand-friendly groups) - */
+  --text-display-size:    var(--text-4xl);
+  --text-display-leading: var(--leading-tight);
+  --text-display-weight:  var(--font-weight-semibold);
+  --text-display-tracking:var(--tracking-tighter);
+
+  --text-title-size:      var(--text-2xl);
+  --text-title-leading:   var(--leading-tight);
+  --text-title-weight:    var(--font-weight-semibold);
+  --text-title-tracking:  var(--tracking-tight);
+
+  --text-heading-size:    var(--text-xl);
+  --text-heading-leading: var(--leading-snug);
+  --text-heading-weight:  var(--font-weight-semibold);
+  --text-heading-tracking:var(--tracking-tight);
+
+  --text-body-size:       var(--text-base);
+  --text-body-leading:    var(--leading-normal);
+  --text-body-weight:     var(--font-weight-regular);
+
+  --text-label-size:      var(--text-sm);
+  --text-label-leading:   var(--leading-snug);
+  --text-label-weight:    var(--font-weight-medium);
+
+  --text-caption-size:    var(--text-xs);
+  --text-caption-leading: var(--leading-snug);
+  --text-caption-weight:  var(--font-weight-regular);
+
+  --text-eyebrow-size:    var(--text-xs);
+  --text-eyebrow-weight:  var(--font-weight-semibold);
+  --text-eyebrow-tracking:var(--tracking-caps);
+}
+
+/* ============================================================
+   THEME TYPE PAIRINGS
+   Each theme re-points only the family variables. Headings pick up
+   --font-display automatically (see base.css h1–h6), so Almanac's
+   serif display switches in with no component edits.
+   ============================================================ */
+
+/* Deep Field — Sora (quiet geometric) + DM Mono */
+[data-theme="deep-field"],
+[data-theme="dark"],
+.dark {
+  --font-sans: "Sora", ui-sans-serif, system-ui, -apple-system,
+               "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SF Mono", "Cascadia Code",
+               "Roboto Mono", Menlo, Consolas, monospace;
+  --font-display: var(--font-sans);
+}
+
+/* Almanac — Archivo (UI/labels) + Newsreader (serif display) */
+[data-theme="almanac"] {
+  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system,
+               "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SF Mono", "Cascadia Code",
+               "Roboto Mono", Menlo, Consolas, monospace;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  /* Serif display reads better a touch lighter and tighter. */
+  --text-display-weight: var(--font-weight-medium);
+  --text-title-weight:   var(--font-weight-medium);
+  --text-display-tracking: var(--tracking-tight);
+}

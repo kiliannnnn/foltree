@@ -1,0 +1,293 @@
+/* ============================================================
+   Galaxy Design System — Color Tokens
+   ------------------------------------------------------------
+   Galaxy ships THREE swappable identities. Each is a complete
+   re-point of the SEMANTIC layer (+ a theme-correct gray ramp for
+   the few primitives that read raw --gray-* indices). App code
+   should consume SEMANTIC tokens (--surface, --text, --accent…)
+   almost exclusively — then `data-theme` on <html> swaps the whole
+   system, components included.
+
+     :root                       → OBSERVATORY  (default · light · charted)
+     [data-theme="deep-field"]   → DEEP FIELD   (dark · luminous · cosmic)
+       (aliased to [data-theme="dark"] / .dark for back-compat)
+     [data-theme="almanac"]      → ALMANAC      (warm · editorial · ink)
+
+   Per-theme signatures also live in radius.css, shadows.css and the
+   --canvas-* texture tokens applied in base.css.
+   ============================================================ */
+
+/* ============================================================
+   OBSERVATORY — default identity
+   Warm chart paper, ink-navy, a sodium-amber signal + teal.
+   ============================================================ */
+:root {
+  /* ---- Neutral ramp (warm paper → ink navy) ----------------- */
+  --gray-0:   #faf9f5;   /* surfaces / on-inverted text */
+  --gray-50:  #f4f2ec;   /* canvas */
+  --gray-100: #ebe8df;
+  --gray-200: #ddd8ca;
+  --gray-300: #c7c0b0;
+  --gray-400: #9aa1ab;
+  --gray-500: #6b7787;
+  --gray-600: #4a5868;
+  --gray-700: #2c3645;
+  --gray-800: #1d2735;
+  --gray-850: #131c28;
+  --gray-900: #16202e;   /* ink — inverted surface (tooltips) */
+  --gray-950: #0c121c;
+
+  /* ---- Brand: sodium amber --------------------------------- */
+  --amber-brand-300: #e3a564;
+  --amber-brand-400: #d4842f;
+  --amber-brand-500: #c9742a;  /* primary brand accent */
+  --amber-brand-600: #b5651f;
+  --amber-brand-700: #9c5417;
+
+  /* ---- Signal: observatory teal ---------------------------- */
+  --teal-300: #79b3b0;
+  --teal-500: #2f7d7a;
+  --teal-600: #266866;
+
+  /* ---- Semantic hues (success / warning / danger / info) --- */
+  --green-50:  #e7f3ec;  --green-100: #c6e3d2;
+  --green-500: #1f7d52;  --green-600: #166543;  --green-700: #114d34;
+  --gold-50:   #f7eed8;  --gold-100:  #ecdbab;
+  --gold-500:  #b8860b;  --gold-600:  #9c7109;  --gold-700:  #7a5908;
+  --red-50:    #f9e7e2;  --red-100:   #f0cabe;
+  --red-500:   #c0432e;  --red-600:   #a83726;  --red-700:   #87291b;
+  --blue-50:   #e4eef3;  --blue-100:  #c3dbe6;
+  --blue-500:  #2f7d9c;  --blue-600:  #266883;  --blue-700:  #1d5066;
+
+  /* ===== SEMANTIC ============================================ */
+  --bg:              var(--gray-50);
+  --bg-subtle:       var(--gray-100);
+  --surface:         var(--gray-0);
+  --surface-hover:   #f1efe7;
+  --surface-raised:  var(--gray-0);
+  --surface-sunken:  var(--gray-100);
+  --overlay:         rgba(12, 18, 28, 0.5);
+
+  --text:            var(--gray-900);
+  --text-muted:      var(--gray-600);
+  --text-subtle:     var(--gray-500);
+  --text-disabled:   var(--gray-400);
+  --text-inverted:   var(--gray-0);
+  --text-link:       var(--amber-brand-700);
+
+  --border:          var(--gray-300);
+  --border-subtle:   var(--gray-200);
+  --border-strong:   var(--gray-700);
+
+  --accent:          #a85e1d;  /* darkened from amber-500 so --accent-fg white passes WCAG AA (4.65:1) */
+  --accent-hover:    #944f17;
+  --accent-active:   #7f4413;
+  --accent-fg:       var(--gray-0);
+  --accent-subtle:   #f3e6d3;
+  --accent-subtle-fg:#8a4e16;
+  --accent-border:   #e3cba6;
+
+  --success:         var(--green-500);
+  --success-fg:      var(--gray-0);
+  --success-subtle:  var(--green-50);
+  --success-subtle-fg:var(--green-700);
+  --success-border:  var(--green-100);
+
+  --warning:         #8a6608;  /* darkened from gold-500 so white --warning-fg passes WCAG AA (5.0:1) */
+  --warning-fg:      var(--gray-0);
+  --warning-subtle:  var(--gold-50);
+  --warning-subtle-fg:var(--gold-700);
+  --warning-border:  var(--gold-100);
+
+  --danger:          #a82424;  /* cooler crimson — separates from --accent amber (ΔE 32, and ~31 under red-green CVD) */
+  --danger-hover:    #8f1d1d;
+  --danger-fg:       var(--gray-0);
+  --danger-subtle:   var(--red-50);
+  --danger-subtle-fg:var(--red-700);
+  --danger-border:   var(--red-100);
+
+  --info:            var(--blue-500);
+  --info-fg:         var(--gray-0);
+  --info-subtle:     var(--blue-50);
+  --info-subtle-fg:  var(--blue-700);
+  --info-border:     var(--blue-100);
+
+  --focus-ring:      var(--amber-brand-400);
+  --focus-ring-alpha: rgba(201, 116, 42, 0.38);
+
+  /* Canvas texture — hairline coordinate grid */
+  --canvas-image:
+    linear-gradient(rgba(22, 32, 46, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 32, 46, 0.045) 1px, transparent 1px); /* @kind other */
+  --canvas-size:   26px 26px; /* @kind other */
+  --canvas-repeat: repeat; /* @kind other */
+  --canvas-attach: fixed; /* @kind other */
+}
+
+/* ============================================================
+   DEEP FIELD — dark, luminous, cosmic
+   Color behaves like light: glow on focus / live / active only.
+   Aliased to the legacy dark-mode selectors.
+   ============================================================ */
+[data-theme="deep-field"],
+[data-theme="dark"],
+.dark {
+  /* Neutral ramp inverted (violet-tinted). gray-900/0 power the
+     INVERTED tooltip, so they flip: gray-900 = light, gray-0 = ink. */
+  --gray-0:   #0b0a18;
+  --gray-50:  #0e0c1d;
+  --gray-100: #15122e;
+  --gray-200: #1b1838;
+  --gray-300: #38335e;
+  --gray-400: #7d77a8;
+  --gray-500: #918bbd;
+  --gray-600: #a39fc4;
+  --gray-700: #c3bcff;
+  --gray-800: #d6d2ee;
+  --gray-850: #e0ddf2;
+  --gray-900: #e9e7f5;
+  --gray-950: #f3f1fb;
+
+  --bg:              #07060f;
+  --bg-subtle:       #0e0c1d;
+  --surface:         #13112a;
+  --surface-hover:   #1b1838;
+  --surface-raised:  #1b1838;
+  --surface-sunken:  #0b0a18;
+  --overlay:         rgba(4, 3, 10, 0.66);
+
+  --text:            #e9e7f5;
+  --text-muted:      #a39fc4;
+  --text-subtle:     #7d77a8;
+  --text-disabled:   #555075;
+  --text-inverted:   #0b0a18;
+  --text-link:       #b9b4ff;
+
+  --border:          #272247;
+  --border-subtle:   #1c1836;
+  --border-strong:   #38335e;
+
+  --accent:          #6f5fe6;  /* darkened from #8b7bff so white --accent-fg passes WCAG AA (4.71:1) */
+  --accent-hover:    #8273f2;
+  --accent-active:   #9a8dff;
+  --accent-fg:       #ffffff;
+  --accent-subtle:   #211d44;
+  --accent-subtle-fg:#c3bcff;
+  --accent-border:   #3a3270;
+
+  --success:         #34d399;
+  --success-fg:      #04130d;
+  --success-subtle:  rgba(52, 211, 153, 0.14);
+  --success-subtle-fg:#7ff0c4;
+  --success-border:  rgba(52, 211, 153, 0.3);
+
+  --warning:         #f0b54d;
+  --warning-fg:      #1a1206;
+  --warning-subtle:  rgba(240, 181, 77, 0.14);
+  --warning-subtle-fg:#f7d49a;
+  --warning-border:  rgba(240, 181, 77, 0.3);
+
+  --danger:          #ff6b6b;
+  --danger-hover:    #ff8585;
+  --danger-fg:       #1a0606;
+  --danger-subtle:   rgba(255, 107, 107, 0.14);
+  --danger-subtle-fg:#ffb0b0;
+  --danger-border:   rgba(255, 107, 107, 0.3);
+
+  --info:            #57e0ff;
+  --info-fg:         #04141a;
+  --info-subtle:     rgba(87, 224, 255, 0.14);
+  --info-subtle-fg:  #a6eeff;
+  --info-border:     rgba(87, 224, 255, 0.3);
+
+  --focus-ring:      #8b7bff;
+  --focus-ring-alpha: rgba(139, 123, 255, 0.45);
+
+  /* Canvas texture — single cosmic glow, no tiling */
+  --canvas-image:
+    radial-gradient(120% 90% at 80% -10%, #1a1740 0%, #0b0a18 55%, #07060f 100%); /* @kind other */
+  --canvas-size:   cover; /* @kind other */
+  --canvas-repeat: no-repeat; /* @kind other */
+  --canvas-attach: fixed; /* @kind other */
+}
+
+/* ============================================================
+   ALMANAC — warm paper, ink, vermillion
+   Hard edges, 2px ink borders, a printed-not-rendered red.
+   ============================================================ */
+[data-theme="almanac"] {
+  --gray-0:   #f7f1e4;
+  --gray-50:  #f0e9da;
+  --gray-100: #e8dfcb;
+  --gray-200: #ddd0b6;
+  --gray-300: #d8cbb0;
+  --gray-400: #a89a82;
+  --gray-500: #6a5e4e;
+  --gray-600: #4a4034;
+  --gray-700: #322a1f;
+  --gray-800: #29221a;
+  --gray-850: #241d15;
+  --gray-900: #211a12;   /* ink — inverted surface (tooltips) */
+  --gray-950: #150f0a;
+
+  --bg:              var(--gray-50);
+  --bg-subtle:       var(--gray-100);
+  --surface:         var(--gray-0);
+  --surface-hover:   #efe7d6;
+  --surface-raised:  var(--gray-0);
+  --surface-sunken:  var(--gray-100);
+  --overlay:         rgba(33, 26, 18, 0.5);
+
+  --text:            var(--gray-900);
+  --text-muted:      var(--gray-600);
+  --text-subtle:     var(--gray-500);
+  --text-disabled:   var(--gray-400);
+  --text-inverted:   var(--gray-0);
+  --text-link:       #8a2d16;
+
+  --border:          var(--gray-300);
+  --border-subtle:   var(--gray-200);
+  --border-strong:   var(--gray-900);   /* signature: ink edges */
+
+  --accent:          #b03a1f;
+  --accent-hover:    #9a3219;
+  --accent-active:   #842a14;
+  --accent-fg:       var(--gray-0);
+  --accent-subtle:   #f0dccb;
+  --accent-subtle-fg:#8a2d16;
+  --accent-border:   #e0b89c;
+
+  --success:         #3c5a3a;
+  --success-fg:      var(--gray-0);
+  --success-subtle:  #e4e9da;
+  --success-subtle-fg:#2c4429;
+  --success-border:  #c6d2b8;
+
+  --warning:         #8a6608;  /* darkened from #b8860b so white --warning-fg passes WCAG AA (4.68:1) */
+  --warning-fg:      var(--gray-0);
+  --warning-subtle:  #f3e8cc;
+  --warning-subtle-fg:#7a5908;
+  --warning-border:  #e2cd9a;
+
+  --danger:          #7d1d1d;  /* deepened cooler crimson — separates from --accent vermillion (ΔE 22.5 across all CVD types, was 4.8) */
+  --danger-hover:    #6a1818;
+  --danger-fg:       var(--gray-0);
+  --danger-subtle:   #f0dccb;
+  --danger-subtle-fg:#7d1d1d;
+  --danger-border:   #e0b89c;
+
+  --info:            #3c5a6a;
+  --info-fg:         var(--gray-0);
+  --info-subtle:     #dde6ea;
+  --info-subtle-fg:  #2c4452;
+  --info-border:     #b8ccd4;
+
+  --focus-ring:      #b03a1f;
+  --focus-ring-alpha: rgba(176, 58, 31, 0.34);
+
+  /* Canvas texture — flat paper, no overlay */
+  --canvas-image:  none; /* @kind other */
+  --canvas-size:   auto; /* @kind other */
+  --canvas-repeat: repeat; /* @kind other */
+  --canvas-attach: scroll; /* @kind other */
+}

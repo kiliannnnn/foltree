@@ -1,0 +1,15 @@
+/* ============================================================
+   Galaxy Design System
+   ------------------------------------------------------------
+   Single entry point. Consumers link THIS file only.
+   It is an import manifest — no rules live here directly.
+   ============================================================ */
+
+@import "tokens/fonts.css";
+@import "tokens/colors.css";
+@import "tokens/typography.css";
+@import "tokens/spacing.css";
+@import "tokens/radius.css";
+@import "tokens/shadows.css";
+@import "tokens/motion.css";
+@import "tokens/base.css";

@@ -1,0 +1,90 @@
+/* ============================================================
+   Galaxy Design System — Base / Reset
+   ------------------------------------------------------------
+   Minimal, opinionated reset + global defaults. Sets the body in
+   the brand sans, default text color and antialiasing. Keeps the
+   canvas neutral so components own their own surfaces.
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  tab-size: 4;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-leading);
+  font-weight: var(--font-weight-regular);
+  color: var(--text);
+  background-color: var(--bg);
+  /* Per-theme canvas texture: Observatory grid · Deep Field glow · Almanac flat */
+  background-image: var(--canvas-image, none);
+  background-size: var(--canvas-size, auto);
+  background-repeat: var(--canvas-repeat, repeat);
+  background-attachment: var(--canvas-attach, scroll);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  color: var(--text);
+}
+
+a {
+  color: var(--text-link);
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img, svg, video, canvas {
+  display: block;
+  max-width: 100%;
+}
+
+code, kbd, pre, samp {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+:focus-visible {
+  outline: none;
+}
+
+::selection {
+  background: var(--accent-subtle);
+  color: var(--accent-subtle-fg);
+}
+
+/* Refined, unobtrusive scrollbars (WebKit) — theme-correct via tokens */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--text-subtle); background-clip: content-box; }
