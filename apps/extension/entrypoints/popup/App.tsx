@@ -46,7 +46,7 @@ export default function App() {
     <main class="popup">
       <header class="popup-head">
         <span class="popup-mark" aria-hidden="true">
-          <Icon name="galaxy" class="w-5 h-5" />
+          <Icon name="galaxy" class="w-7 h-7" />
         </span>
         <div class="popup-title">
           <h1>Galaxy Extension</h1>

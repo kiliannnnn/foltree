@@ -22,7 +22,7 @@ export default function App() {
   );
   const [email, setEmail] = createSignal("");
   const [password, setPassword] = createSignal("");
-  const [tipAmount, setTipAmount] = createSignal(5);
+  const [tipAmount, setTipAmount] = createSignal(1);
   const [pending, setPending] = createSignal("");
   const [error, setError] = createSignal("");
 
@@ -50,7 +50,7 @@ export default function App() {
 
   return <main class="options">
     <header class="options-head">
-      <span class="options-mark" aria-hidden="true"><Icon name="galaxy" class="w-6 h-6" /></span>
+      <span class="options-mark" aria-hidden="true"><Icon name="galaxy" class="w-9 h-9" /></span>
       <div class="options-title">
         <h1>Galaxy Extension</h1>
         <p>Account and billing are shared with Galaxy applications.</p>
@@ -97,7 +97,7 @@ export default function App() {
     <Show when={session()}>
       <Card class="options-section" padding="lg">
         <h2>Current subscription</h2>
-        <Show when={subscription()?.subscription} fallback={<p class="options-muted">No current subscription.</p>}>{(current) =>
+        <Show when={subscription()?.subscription} fallback={<p class="options-muted">No current subscription.</p>}>{(current) => <>
           <div class="options-row">
             <div class="options-stack">
               <strong>{current().productName}</strong>
@@ -111,13 +111,20 @@ export default function App() {
                 <Button onClick={() => run("resume", resumeSubscription, true)} loading={pending() === "resume"}>Resume</Button>
               </Show>
             </div>
-          </div>}
+          </div>
+          {/* Switching plans only makes sense with an active subscription. */}
+          <Show when={(plans()?.products ?? []).filter((plan) => plan.id !== current().productId).length > 0}>
+            <div class="options-foot">
+              <small class="options-muted">Switch plan</small>
+              <div class="options-actions options-switch">
+                <For each={(plans()?.products ?? []).filter((plan) => plan.id !== current().productId)}>{(plan) =>
+                  <Button variant="ghost" size="sm" onClick={() => run(plan.id, () => changePlan({ planId: plan.id }), true)} loading={pending() === plan.id}>Change to {plan.name}</Button>}
+                </For>
+              </div>
+            </div>
+          </Show>
+        </>}
         </Show>
-        <div class="options-actions options-foot">
-          <For each={(plans()?.products ?? []).filter((plan) => plan.id !== subscription()?.subscription?.productId)}>{(plan) =>
-            <Button variant="ghost" size="sm" onClick={() => run(plan.id, () => changePlan({ planId: plan.id }), true)} loading={pending() === plan.id}>Change to {plan.name}</Button>}
-          </For>
-        </div>
       </Card>
     </Show>
 

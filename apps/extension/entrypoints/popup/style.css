@@ -36,13 +36,11 @@ body {
 
 .popup-mark {
   align-items: center;
-  background: var(--accent-subtle);
-  border-radius: var(--radius-md);
-  color: var(--accent-subtle-fg);
+  color: var(--accent);
   display: inline-flex;
-  height: 2rem;
+  height: 1.75rem;
   justify-content: center;
-  width: 2rem;
+  width: 1.75rem;
 }
 
 .popup-row {
