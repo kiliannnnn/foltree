@@ -7,8 +7,18 @@ use tokio::fs;
 
 use anyhow::{Context, Result};
 
+use crate::context::OutputCtx;
+use crate::ui::{output, prompts};
+
 pub async fn run() -> Result<()> {
     let current = env::current_exe().context("failed to locate galaxy executable")?;
+
+    if OutputCtx::interactive()
+        && !prompts::confirm(&format!("Remove {}?", current.display()), false)?
+    {
+        output::note("Cancelled.");
+        return Ok(());
+    }
 
     #[cfg(target_os = "windows")]
     {
@@ -20,7 +30,10 @@ pub async fn run() -> Result<()> {
             .args(["/C", &cmd])
             .spawn()
             .context("failed to schedule windows uninstall")?;
-        println!("Scheduled removal of {}", current.display());
+        if OutputCtx::json() {
+            return output::json_value(&serde_json::json!({ "scheduled": current.display().to_string() }));
+        }
+        output::success(&format!("Scheduled removal of {}", current.display()));
         return Ok(());
     }
 
@@ -29,9 +42,10 @@ pub async fn run() -> Result<()> {
         fs::remove_file(&current)
             .await
             .context("failed to delete galaxy binary")?;
-        println!("Removed {}", current.display());
+        if OutputCtx::json() {
+            return output::json_value(&serde_json::json!({ "removed": current.display().to_string() }));
+        }
+        output::success(&format!("Removed {}", current.display()));
+        Ok(())
     }
-
-    #[cfg(not(target_os = "windows"))]
-    Ok(())
 }

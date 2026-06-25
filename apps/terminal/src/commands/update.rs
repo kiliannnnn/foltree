@@ -4,11 +4,15 @@ use std::{env, path::PathBuf, process};
 use std::os::unix::fs::PermissionsExt;
 
 use anyhow::{Context, Result, bail};
+use indicatif::{ProgressBar, ProgressStyle};
 use reqwest::Client;
 use semver::Version;
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use tokio::{fs, io::AsyncWriteExt};
+
+use crate::context::OutputCtx;
+use crate::ui::output;
 
 const RELEASE_REPO_ENV: &str = "GALAXY_RELEASE_REPO";
 const RELEASE_TAG_ENV: &str = "GALAXY_RELEASE_TAG";
@@ -25,7 +29,15 @@ pub async fn run(tag_arg: Option<String>) -> Result<()> {
         None => {
             let tag = latest_release_tag(&client, &release_repo).await?;
             if is_current_or_older(&tag)? {
-                println!("galaxy {} is already up to date", env!("CARGO_PKG_VERSION"));
+                if OutputCtx::json() {
+                    return output::json_value(&serde_json::json!({
+                        "updated": false, "version": env!("CARGO_PKG_VERSION")
+                    }));
+                }
+                output::success(&format!(
+                    "galaxy {} is already up to date",
+                    env!("CARGO_PKG_VERSION")
+                ));
                 return Ok(());
             }
             tag
@@ -58,10 +70,30 @@ pub async fn run(tag_arg: Option<String>) -> Result<()> {
         .await
         .context("failed to create update file")?;
 
+    // Progress bar when we have a content length on a color-capable TTY.
+    let progress = match (OutputCtx::color(), resp.content_length()) {
+        (true, Some(total)) => {
+            let pb = ProgressBar::new(total);
+            pb.set_style(
+                ProgressStyle::with_template("  {bar:30.yellow/dim} {bytes}/{total_bytes}")
+                    .unwrap()
+                    .progress_chars("█▉ "),
+            );
+            Some(pb)
+        }
+        _ => None,
+    };
+
     while let Some(chunk) = resp.chunk().await? {
         file.write_all(&chunk)
             .await
             .context("failed to write update chunk")?;
+        if let Some(pb) = &progress {
+            pb.inc(chunk.len() as u64);
+        }
+    }
+    if let Some(pb) = &progress {
+        pb.finish_and_clear();
     }
 
     file.flush().await?;
@@ -71,7 +103,10 @@ pub async fn run(tag_arg: Option<String>) -> Result<()> {
     make_executable(&staging).await?;
     replace_binary(&staging, &current).await?;
 
-    println!("Updated galaxy via release {}", release_tag);
+    if OutputCtx::json() {
+        return output::json_value(&serde_json::json!({ "updated": true, "tag": release_tag }));
+    }
+    output::success(&format!("Updated galaxy to {release_tag}"));
     Ok(())
 }
 

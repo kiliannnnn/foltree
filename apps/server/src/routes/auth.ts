@@ -20,7 +20,7 @@ export async function registerAuthRoutes(fastify: FastifyInstance, core: any) {
           },
         },
         response: {
-          201: { type: 'object', properties: { data: { type: 'object' } } },
+          201: { type: 'object', properties: { data: { type: 'object', additionalProperties: true } } },
           400: { type: 'object', properties: { error: { type: 'string' } } },
           500: { type: 'object', properties: { error: { type: 'string' } } },
         },
@@ -67,7 +67,7 @@ export async function registerAuthRoutes(fastify: FastifyInstance, core: any) {
           },
         },
         response: {
-          200: { type: 'object', properties: { session: { type: 'object' }, user: { type: 'object' } } },
+          200: { type: 'object', properties: { session: { type: 'object', additionalProperties: true }, user: { type: 'object', additionalProperties: true } } },
           400: { type: 'object', properties: { error: { type: 'string' } } },
           401: { type: 'object', properties: { error: { type: 'string' } } },
           500: { type: 'object', properties: { error: { type: 'string' } } },
@@ -89,6 +89,49 @@ export async function registerAuthRoutes(fastify: FastifyInstance, core: any) {
       } catch (err: any) {
         request.log.error(err);
         return reply.code(500).send({ error: 'Sign in failed' });
+      }
+    }
+  );
+
+  // Auth: Refresh an expired access token using the stored refresh token.
+  // Lets non-browser clients (CLI, scripts) keep a session alive without
+  // talking to the auth provider directly.
+  fastify.post(
+    '/auth/refresh',
+    {
+      schema: {
+        summary: 'Refresh a session from a refresh token',
+        body: {
+          type: 'object',
+          required: ['refresh_token'],
+          properties: {
+            refresh_token: { type: 'string' },
+          },
+        },
+        response: {
+          200: { type: 'object', properties: { session: { type: 'object', additionalProperties: true }, user: { type: 'object', additionalProperties: true } } },
+          400: { type: 'object', properties: { error: { type: 'string' } } },
+          401: { type: 'object', properties: { error: { type: 'string' } } },
+          500: { type: 'object', properties: { error: { type: 'string' } } },
+        },
+      },
+    },
+    async (request, reply) => {
+      const body = (request.body as any) || {};
+      const refresh_token = body.refresh_token;
+
+      if (!refresh_token) return reply.code(400).send({ error: 'Missing refresh_token' });
+      if (!supabase) return reply.code(500).send({ error: 'Supabase client not initialized' });
+
+      try {
+        const { data, error } = await supabase.auth.refreshSession({ refresh_token });
+        if (error || !data?.session) {
+          return reply.code(401).send({ error: error?.message || 'Could not refresh session' });
+        }
+        return reply.send({ session: data.session, user: data.user });
+      } catch (err: any) {
+        request.log.error(err);
+        return reply.code(500).send({ error: 'Refresh failed' });
       }
     }
   );
