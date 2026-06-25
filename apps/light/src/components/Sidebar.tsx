@@ -25,8 +25,8 @@ export function Sidebar(props: SidebarProps) {
 			{/* Top */}
 			<div class="border-b border-[var(--border)] px-2 py-3 lg:px-4">
 				<div class="flex lg:flex-row flex-col items-center lg:items-center gap-3">
-					<Button href={getRelativeLocaleUrl(lang, "")} variant="ghost" class="px-2" iconLeft={<Icon name="astronomia" class="w-8 h-8 lg:w-9 lg:h-9" />}>
-						<span class="hidden lg:inline text-lg font-semibold">Astronomia</span>
+					<Button href={getRelativeLocaleUrl(lang, "")} variant="ghost" class="px-2" iconLeft={<Icon name="galaxy" class="w-8 h-8 lg:w-9 lg:h-9" />}>
+						<span class="hidden lg:inline text-lg font-semibold">Galaxy</span>
 					</Button>
 					<div class="flex flex-col items-center gap-2 lg:ml-auto">
 						<Avatar user={props.user} isAdmin={props.isAdmin} dropdown="dropdown-right" />

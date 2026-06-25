@@ -10,7 +10,7 @@ export interface TipCardProps {
 const copyByLang = {
 	en: {
 		eyebrow: "Support the project",
-		title: "Enjoying Astronomia?",
+		title: "Enjoying Galaxy?",
 		message: "If this template saved you time or helped with a project, you can leave a small tip to support its continued development.",
 		optional: "Optional, appreciated, and starting from",
 		amount: "Choose an amount",
@@ -20,7 +20,7 @@ const copyByLang = {
 	},
 	fr: {
 		eyebrow: "Soutenir le projet",
-		title: "Astronomia vous est utile ?",
+		title: "Galaxy vous est utile ?",
 		message: "Si ce modèle vous a fait gagner du temps ou vous a aidé dans un projet, vous pouvez laisser un pourboire pour soutenir son développement.",
 		optional: "Facultatif, apprécié, et à partir de",
 		amount: "Choisissez un montant",
@@ -30,7 +30,7 @@ const copyByLang = {
 	},
 	es: {
 		eyebrow: "Apoya el proyecto",
-		title: "¿Te resulta útil Astronomia?",
+		title: "¿Te resulta útil Galaxy?",
 		message: "Si esta plantilla te ha ahorrado tiempo o te ha ayudado en un proyecto, puedes dejar una propina para apoyar su desarrollo.",
 		optional: "Opcional, agradecida y desde",
 		amount: "Elige un importe",
@@ -40,7 +40,7 @@ const copyByLang = {
 	},
 	ja: {
 		eyebrow: "プロジェクトを支援",
-		title: "Astronomiaは役に立ちましたか？",
+		title: "Galaxyは役に立ちましたか？",
 		message: "このテンプレートが時間の節約やプロジェクトの助けになった場合は、継続的な開発を支援するためにチップを送ることができます。",
 		optional: "任意で、次の金額から支援できます：",
 		amount: "金額を選択",

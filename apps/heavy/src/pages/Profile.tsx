@@ -59,20 +59,15 @@ export const Profile: Component = () => {
                   <div>
                     <h2 class="text-lg font-semibold">{subscription().productName}</h2>
                     <p class="text-sm text-[var(--text-muted)]">
-                      {subscription().status} - period ends {new Date(subscription().currentPeriodEnd).toLocaleDateString()}
+                      {subscription().status} — {t("profile.periodEnds")} {new Date(subscription().currentPeriodEnd).toLocaleDateString()}
                     </p>
                   </div>
                   <Badge variant={subscription().cancelAtPeriodEnd ? "warning" : "success"}>
-                    {subscription().cancelAtPeriodEnd ? "Cancellation pending" : "Active subscription"}
+                    {subscription().cancelAtPeriodEnd ? t("profile.cancellationPending") : t("profile.activeSubscription")}
                   </Badge>
                 </div>
                 <div class="mt-4">
-                  <a
-                    href="/account/subscription"
-                    class="inline-flex h-[var(--control-height-sm)] items-center justify-center rounded-sm border border-transparent bg-[var(--accent)] px-2.5 text-sm font-medium leading-none text-[var(--accent-fg)] shadow-[var(--shadow-xs)] transition-colors hover:bg-[var(--accent-hover)] focus-visible:shadow-[var(--ring-focus)]"
-                  >
-                    Manage subscription
-                  </a>
+                  <Button href="/account/subscription" size="sm">{t("profile.manageSubscription")}</Button>
                 </div>
               </Card>
             )}
@@ -88,17 +83,15 @@ export const Profile: Component = () => {
                 <ul class="space-y-2">
                   <li class="flex items-center justify-between rounded-md bg-[var(--surface-sunken)] p-3">
                     <div>
-                      <div class="font-medium">{t("activity.eveningRide")}</div>
-                      <div class="text-sm text-[var(--text-muted)]">{t("activity.eveningRideDetail")}</div>
+                      <div class="font-medium">{t("activity.deployed")}</div>
+                      <div class="text-sm text-[var(--text-muted)]">{t("activity.deployedDetail")}</div>
                     </div>
-                    <div class="text-sm font-semibold">{t("activity.eveningRideCalories")}</div>
                   </li>
                   <li class="flex items-center justify-between rounded-md bg-[var(--surface-sunken)] p-3">
                     <div>
-                      <div class="font-medium">{t("activity.strengthTraining")}</div>
-                      <div class="text-sm text-[var(--text-muted)]">{t("activity.strengthTrainingDetail")}</div>
+                      <div class="font-medium">{t("activity.updatedTokens")}</div>
+                      <div class="text-sm text-[var(--text-muted)]">{t("activity.updatedTokensDetail")}</div>
                     </div>
-                    <div class="text-sm font-semibold">{t("activity.strengthTrainingCalories")}</div>
                   </li>
                 </ul>
               </div>
@@ -108,19 +101,19 @@ export const Profile: Component = () => {
               <h2 class="text-lg font-semibold">{t("profile.statsTitle")}</h2>
               <div class="mt-3 grid grid-cols-1 gap-2">
                 <div class={statClass}>
-                  <div class="text-sm text-[var(--text-muted)]">{t("label.steps")}</div>
-                  <div class="text-xl font-semibold">8,320</div>
-                  <div class="text-xs text-[var(--text-subtle)]">{t("label.today")}</div>
+                  <div class="text-sm text-[var(--text-muted)]">{t("label.projects")}</div>
+                  <div class="text-xl font-semibold">3</div>
+                  <div class="text-xs text-[var(--text-subtle)]">{t("label.thisMonth")}</div>
                 </div>
                 <div class={statClass}>
-                  <div class="text-sm text-[var(--text-muted)]">{t("label.calories")}</div>
-                  <div class="text-xl font-semibold">1,420 kcal</div>
-                  <div class="text-xs text-[var(--text-subtle)]">{t("label.burned")}</div>
+                  <div class="text-sm text-[var(--text-muted)]">{t("label.components")}</div>
+                  <div class="text-xl font-semibold">48</div>
+                  <div class="text-xs text-[var(--text-subtle)]">{t("label.inUse")}</div>
                 </div>
                 <div class={statClass}>
-                  <div class="text-sm text-[var(--text-muted)]">{t("label.sleep")}</div>
-                  <div class="text-xl font-semibold">7h 12m</div>
-                  <div class="text-xs text-[var(--text-subtle)]">{t("label.lastNight")}</div>
+                  <div class="text-sm text-[var(--text-muted)]">{t("label.languages")}</div>
+                  <div class="text-xl font-semibold">4</div>
+                  <div class="text-xs text-[var(--text-subtle)]">{t("label.shipped")}</div>
                 </div>
               </div>
             </Card>

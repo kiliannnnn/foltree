@@ -54,10 +54,10 @@ export const en = {
   'footer.social': 'Social',
 
   // meta descriptions
-  'meta.home': 'Astronomia — starter templates, components and guides to build fast, accessible multilingual websites with Astro.',
-  'meta.about': 'About Kilian — developer portfolio and the tools used to build Astronomia (JavaScript, TypeScript).',
+  'meta.home': 'Galaxy — starter templates, components and guides to build fast, accessible multilingual websites with Astro.',
+  'meta.about': 'About Kilian — developer portfolio and the tools used to build Galaxy (JavaScript, TypeScript).',
   'meta.contact': 'Contact Kilian for project inquiries, collaboration or support.',
-  'meta.privacy': 'Privacy Policy — how Astronomia handles personal data, user rights and contact for data requests.',
+  'meta.privacy': 'Privacy Policy — how Galaxy handles personal data, user rights and contact for data requests.',
   'meta.cookies': 'Cookie Policy — details on cookies used (theme, Supabase session) and cookieless analytics (Rybbit).',
   'meta.legal-notice': 'Legal Notice — publisher and hosting identification and legal contact information.',
   'meta.legal-info': 'Legal & Useful Information — quick links and summaries of the site\'s legal pages and templates.',
@@ -65,8 +65,8 @@ export const en = {
   'meta.terms-of-use': 'Terms of Use — rules and conditions for using the site and its services.',
   'meta.terms-of-sale': 'Terms of Sale — commercial terms and conditions (if applicable).',
   'meta.copyright': 'Copyright Notice — ownership and rights for site content.',
-  'meta.signin': 'Sign in to your Astronomia account to access your dashboard and manage settings.',
-  'meta.signup': 'Create an Astronomia account — quick sign up to access dashboards, save settings, and more.',
+  'meta.signin': 'Sign in to your Galaxy account to access your dashboard and manage settings.',
+  'meta.signup': 'Create an Galaxy account — quick sign up to access dashboards, save settings, and more.',
 } as const;
 
 export default en;

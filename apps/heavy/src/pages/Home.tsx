@@ -1,6 +1,6 @@
 import { Component } from "solid-js";
 import { t } from "../i18n";
-import { Button, Card, Progress, RadialProgress, Tooltip } from "@galaxy/ui";
+import { Badge, Button, Card, Progress, RadialProgress, Tooltip } from "@galaxy/ui";
 
 export const Home: Component = () => {
   const metricClass = "rounded-lg bg-[var(--surface-sunken)] p-3";
@@ -17,57 +17,57 @@ export const Home: Component = () => {
           <div class="flex flex-col gap-6">
             <div class="flex items-center justify-between gap-6">
               <div>
-                <h2 class="text-2xl font-semibold">{t('home.weeklySummaryTitle')}</h2>
-                <p class="text-[var(--text-muted)]">{t('home.weeklySummarySubtitle')}</p>
+                <h2 class="text-2xl font-semibold">{t('home.setupTitle')}</h2>
+                <p class="text-[var(--text-muted)]">{t('home.setupSubtitle')}</p>
               </div>
-              <RadialProgress value={72} size="5.5rem" thickness="12px">72%</RadialProgress>
+              <RadialProgress value={70} size="5.5rem" thickness="12px">70%</RadialProgress>
             </div>
 
             <div>
               <div class="flex items-center justify-between mb-2">
-                <div class="text-sm text-[var(--text-muted)]">{t('home.weeklyGoalLabel')}</div>
-                <div class="text-sm font-semibold">{t('home.weeklyGoalValue')}</div>
+                <div class="text-sm text-[var(--text-muted)]">{t('home.setupProgressLabel')}</div>
+                <div class="text-sm font-semibold">{t('home.setupProgressValue')}</div>
               </div>
-              <Progress value={60} max={100} size="lg" />
+              <Progress value={70} max={100} size="lg" />
             </div>
 
             <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
               <div class={metricClass}>
-                <div class="text-sm text-[var(--text-muted)]">{t('label.calories')}</div>
-                <div class="text-xl font-bold">1,420 kcal</div>
+                <div class="text-sm text-[var(--text-muted)]">{t('label.components')}</div>
+                <div class="text-xl font-bold">48</div>
               </div>
               <div class={metricClass}>
-                <div class="text-sm text-[var(--text-muted)]">{t('label.steps')}</div>
-                <div class="text-xl font-bold">8,320</div>
+                <div class="text-sm text-[var(--text-muted)]">{t('label.integrations')}</div>
+                <div class="text-xl font-bold">12</div>
               </div>
               <div class={metricClass}>
-                <div class="text-sm text-[var(--text-muted)]">{t('label.sleep')}</div>
-                <div class="text-xl font-bold">7h 12m</div>
+                <div class="text-sm text-[var(--text-muted)]">{t('label.themes')}</div>
+                <div class="text-xl font-bold">3</div>
               </div>
               <div class={metricClass}>
-                <div class="text-sm text-[var(--text-muted)]">{t('label.activeMin')}</div>
-                <div class="text-xl font-bold">42</div>
+                <div class="text-sm text-[var(--text-muted)]">{t('label.languages')}</div>
+                <div class="text-xl font-bold">4</div>
               </div>
             </div>
           </div>
         </Card>
 
         <Card padding="md">
-          <h2 class="text-lg font-semibold">{t('home.nextWorkoutTitle')}</h2>
-          <div class="text-sm text-[var(--text-muted)] mb-3">{t('home.nextWorkoutSubtitle')}</div>
+          <h2 class="text-lg font-semibold">{t('home.quickStartTitle')}</h2>
+          <div class="text-sm text-[var(--text-muted)] mb-3">{t('home.quickStartSubtitle')}</div>
           <div class="flex items-center gap-3">
-            <Tooltip content={t('button.start') as string}>
-              <Button size="sm">{t('button.start')}</Button>
+            <Tooltip content={t('button.newProject') as string}>
+              <Button size="sm">{t('button.newProject')}</Button>
             </Tooltip>
-            <Tooltip content={t('button.schedule') as string}>
-              <Button variant="ghost" size="sm">{t('button.schedule')}</Button>
+            <Tooltip content={t('button.docs') as string}>
+              <Button variant="ghost" size="sm">{t('button.docs')}</Button>
             </Tooltip>
           </div>
         </Card>
 
         <Card padding="md">
-          <h2 class="text-lg font-semibold">{t('home.weeklyTargetTitle')}</h2>
-          <div class="text-sm text-[var(--text-muted)] mb-3">{t('home.weeklyTargetSubtitle')}</div>
+          <h2 class="text-lg font-semibold">{t('home.releaseTitle')}</h2>
+          <div class="text-sm text-[var(--text-muted)] mb-3">{t('home.releaseSubtitle')}</div>
           <Progress value={40} max={100} size="sm" />
         </Card>
 
@@ -76,24 +76,22 @@ export const Home: Component = () => {
           <ul class="mt-4 space-y-3">
             <li class="flex items-center justify-between rounded-md bg-[var(--surface-sunken)] p-3">
               <div>
-                <div class="font-medium">{t('activity.morningRun')}</div>
-                <div class="text-sm text-[var(--text-muted)]">{t('activity.morningRunDetail')}</div>
+                <div class="font-medium">{t('activity.scaffold')}</div>
+                <div class="text-sm text-[var(--text-muted)]">{t('activity.scaffoldDetail')}</div>
               </div>
-              <div class="text-sm font-semibold">{t('activity.morningRunCalories')}</div>
+              <Badge variant="success">{t('activity.scaffoldStatus')}</Badge>
             </li>
             <li class="flex items-center justify-between rounded-md bg-[var(--surface-sunken)] p-3">
               <div>
-                <div class="font-medium">{t('activity.hiit')}</div>
-                <div class="text-sm text-[var(--text-muted)]">{t('activity.hiitDetail')}</div>
+                <div class="font-medium">{t('activity.themeSwitch')}</div>
+                <div class="text-sm text-[var(--text-muted)]">{t('activity.themeSwitchDetail')}</div>
               </div>
-              <div class="text-sm font-semibold">{t('activity.hiitCalories')}</div>
             </li>
             <li class="flex items-center justify-between rounded-md bg-[var(--surface-sunken)] p-3">
               <div>
-                <div class="font-medium">{t('activity.yoga')}</div>
-                <div class="text-sm text-[var(--text-muted)]">{t('activity.yogaDetail')}</div>
+                <div class="font-medium">{t('activity.localeAdded')}</div>
+                <div class="text-sm text-[var(--text-muted)]">{t('activity.localeAddedDetail')}</div>
               </div>
-              <div class="text-sm font-semibold">{t('activity.recovery')}</div>
             </li>
           </ul>
         </Card>

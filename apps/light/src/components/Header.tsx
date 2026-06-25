@@ -29,7 +29,7 @@ export function Header(props: HeaderProps) {
 					</div>
 				</div>
 				<Button href={getRelativeLocaleUrl(lang, "")} variant="ghost" class="text-xl font-semibold">
-					Astronomia
+					Galaxy
 				</Button>
 			</div>
 			<nav class="hidden lg:flex">

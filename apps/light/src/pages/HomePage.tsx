@@ -8,7 +8,7 @@ import { MainLayout } from "~/components/MainLayout";
 const copyByLang = {
 	en: {
 		title: "Home",
-		heading: "Welcome to Astronomia",
+		heading: "Welcome to Galaxy",
 		description:
 			"A fast, multi-language Astro starter template with theming, authentication, billing abstractions and useful integrations to bootstrap sites and dashboards.",
 		about: "About the author",
@@ -16,7 +16,7 @@ const copyByLang = {
 	},
 	fr: {
 		title: "Accueil",
-		heading: "Bienvenue sur Astronomia",
+		heading: "Bienvenue sur Galaxy",
 		description:
 			"Un template Astro rapide et multilingue avec theming, authentification et intégrations utiles pour démarrer des sites et dashboards.",
 		about: "À propos",
@@ -24,7 +24,7 @@ const copyByLang = {
 	},
 	es: {
 		title: "Inicio",
-		heading: "Bienvenido a Astronomia",
+		heading: "Bienvenido a Galaxy",
 		description:
 			"Una plantilla Astro rápida y multilingüe con theming, autenticación e integraciones útiles para iniciar sitios y dashboards.",
 		about: "Acerca",
@@ -32,7 +32,7 @@ const copyByLang = {
 	},
 	ja: {
 		title: "ホーム",
-		heading: "Astronomiaへようこそ",
+		heading: "Galaxyへようこそ",
 		description: "テーマ、認証、および便利な統合を備えた、高速で多言語対応のAstroテンプレートです。サイトやダッシュボードの立ち上げに最適です。",
 		about: "著者について",
 		getStarted: "始める",
@@ -50,7 +50,7 @@ export function HomePage() {
 		<MainLayout title={copy.title} user={user} isAdmin={isAdmin}>
 			<section class="flex-1 flex items-center justify-center">
 				<div class="max-w-3xl text-center px-6 py-20">
-					<Icon name="astronomia" class="w-16 h-16 mx-auto mb-6" />
+					<Icon name="galaxy" class="w-16 h-16 mx-auto mb-6" />
 					<h1 class="text-4xl sm:text-5xl font-extrabold leading-tight mb-4">{copy.heading}</h1>
 					<p class="text-lg text-muted-foreground mb-8 mx-auto max-w-2xl">{copy.description}</p>
 

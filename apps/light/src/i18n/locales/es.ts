@@ -54,10 +54,10 @@ export const es = {
   'footer.social': 'Social',
 
   // meta descriptions
-  'meta.home': 'Astronomia — plantillas, componentes y guías para crear rápidamente sitios multilingües accesibles con Astro.',
-  'meta.about': 'Acerca de Kilian — portfolio y herramientas (JavaScript, TypeScript) usadas para crear Astronomia.',
+  'meta.home': 'Galaxy — plantillas, componentes y guías para crear rápidamente sitios multilingües accesibles con Astro.',
+  'meta.about': 'Acerca de Kilian — portfolio y herramientas (JavaScript, TypeScript) usadas para crear Galaxy.',
   'meta.contact': 'Contacta a Kilian para consultas de proyectos, colaboración o soporte.',
-  'meta.privacy': 'Política de privacidad — cómo Astronomia gestiona datos personales, derechos y contacto para solicitudes.',
+  'meta.privacy': 'Política de privacidad — cómo Galaxy gestiona datos personales, derechos y contacto para solicitudes.',
   'meta.cookies': 'Política de cookies — detalles sobre cookies usadas (tema, sesión Supabase) y analítica sin cookies (Rybbit).',
   'meta.legal-notice': 'Aviso legal — identificación del editor, hosting y contactos legales.',
   'meta.legal-info': 'Información legal y útil — enlaces rápidos y resúmenes de las páginas legales del sitio.',
@@ -65,8 +65,8 @@ export const es = {
   'meta.terms-of-use': 'Condiciones de uso — normas y condiciones para usar el sitio y sus servicios.',
   'meta.terms-of-sale': 'Condiciones de venta — términos comerciales (si procede).',
   'meta.copyright': 'Aviso de derechos de autor — titularidad y derechos sobre el contenido del sitio.',
-  'meta.signin': 'Inicia sesión en tu cuenta de Astronomia para acceder al panel y gestionar tus ajustes.',
-  'meta.signup': 'Crea una cuenta en Astronomia — registro rápido para acceder al panel, guardar ajustes y más.',
+  'meta.signin': 'Inicia sesión en tu cuenta de Galaxy para acceder al panel y gestionar tus ajustes.',
+  'meta.signup': 'Crea una cuenta en Galaxy — registro rápido para acceder al panel, guardar ajustes y más.',
 } as const;
 
 export default es;

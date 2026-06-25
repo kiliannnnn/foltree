@@ -1,5 +1,5 @@
 import { Component, createSignal, onCleanup, onMount } from "solid-js";
-import { Card, Input, Progress, Select, Slider, Switch } from "@galaxy/ui";
+import { Card, Input, Select, Switch } from "@galaxy/ui";
 import { currentLocale, setLocale, t } from "../i18n";
 
 type ThemeSelection = "light" | "deep-field";
@@ -10,10 +10,9 @@ function readThemeSelection(): ThemeSelection {
 }
 
 export const Settings: Component = () => {
-  const [autoSync, setAutoSync] = createSignal(true);
-  const [displayName, setDisplayName] = createSignal("Athlete");
-  const [units, setUnits] = createSignal("metric");
-  const [dailyGoal, setDailyGoal] = createSignal(8000);
+  const [displayName, setDisplayName] = createSignal("");
+  const [compact, setCompact] = createSignal(false);
+  const [analytics, setAnalytics] = createSignal(true);
   const [themeSelection, setThemeSelection] = createSignal<ThemeSelection>("light");
   const [langSelection, setLangSelection] = createSignal<string>("en");
 
@@ -64,17 +63,7 @@ export const Settings: Component = () => {
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Card>
           <h2 class="mb-3 text-lg font-semibold">{t("settings.account.title")}</h2>
-          <div class="grid gap-3">
-            <Input placeholder={t("settings.account.displayNamePlaceholder")} value={displayName()} onInput={(event) => setDisplayName(event.currentTarget.value)} />
-            <Select
-              value={units()}
-              onInput={(event) => setUnits(event.currentTarget.value)}
-              options={[
-                { value: "metric", label: t("settings.account.units.metric") },
-                { value: "imperial", label: t("settings.account.units.imperial") },
-              ]}
-            />
-          </div>
+          <Input placeholder={t("settings.account.displayNamePlaceholder")} value={displayName()} onInput={(event) => setDisplayName(event.currentTarget.value)} />
         </Card>
 
         <Card>
@@ -127,29 +116,22 @@ export const Settings: Component = () => {
           </div>
         </Card>
 
-        <Card class="md:col-span-2">
-          <h2 class="mb-3 text-lg font-semibold">{t("settings.tracking.title")}</h2>
+        <Card>
+          <h2 class="mb-3 text-lg font-semibold">{t("settings.preferences.title")}</h2>
           <div class="grid gap-4">
-            <div>
-              <div class="mb-3 flex items-center justify-between gap-3">
-                <div>
-                  <div class="font-medium">{t("settings.tracking.dailyStepGoalLabel")}</div>
-                  <div class="text-sm text-[var(--text-muted)]">{t("settings.tracking.dailyStepGoalDescription")}</div>
-                </div>
-                <div class="font-semibold">{t("settings.tracking.dailyStepGoalValue", { n: dailyGoal() })}</div>
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="font-medium">{t("settings.appearance.compactUILabel")}</div>
+                <div class="text-sm text-[var(--text-muted)]">{t("settings.appearance.compactUIDescription")}</div>
               </div>
-              <Slider min={1000} max={20000} value={dailyGoal()} onChange={setDailyGoal} />
+              <Switch checked={compact()} onChange={(event) => setCompact(event.currentTarget.checked)} />
             </div>
-
-            <div>
-              <div class="mb-3 flex items-center justify-between gap-3">
-                <div class="font-medium">{t("settings.tracking.syncProgressLabel")}</div>
-                <div class="text-sm text-[var(--text-muted)]">{autoSync() ? t("settings.tracking.auto") : t("settings.tracking.manual")}</div>
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="font-medium">{t("settings.preferences.analyticsLabel")}</div>
+                <div class="text-sm text-[var(--text-muted)]">{t("settings.preferences.analyticsDescription")}</div>
               </div>
-              <Progress value={autoSync() ? 100 : 20} size="sm" />
-              <div class="mt-3">
-                <Switch checked={autoSync()} onChange={(event) => setAutoSync(event.currentTarget.checked)} />
-              </div>
+              <Switch checked={analytics()} onChange={(event) => setAnalytics(event.currentTarget.checked)} />
             </div>
           </div>
         </Card>

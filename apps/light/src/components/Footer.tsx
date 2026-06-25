@@ -101,9 +101,9 @@ export function Footer() {
 					<div class="flex flex-col gap-4 order-4 lg:order-1 sm:col-span-3 lg:col-span-1 items-center text-center lg:items-start lg:text-left">
 						<div class="w-full flex items-center justify-between gap-4">
 							<div class="flex items-center gap-3">
-								<Icon name="astronomia" class="w-16 h-16 lg:w-12 lg:h-12" />
+								<Icon name="galaxy" class="w-16 h-16 lg:w-12 lg:h-12" />
 								<div>
-									<p class="font-bold">Astronomia</p>
+									<p class="font-bold">Galaxy</p>
 									<p class="text-sm opacity-90">Exploring the sky, one page at a time</p>
 								</div>
 							</div>

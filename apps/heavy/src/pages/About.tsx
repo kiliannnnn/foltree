@@ -70,19 +70,19 @@ export const About: Component = () => {
       <Show when={tips()?.products[0]}>
         {(product) => (
           <Card class="mt-4">
-            <h2 class="text-lg font-semibold">Support Galaxy</h2>
-            <p class="mt-2 text-[var(--text-muted)]">Leave an optional anonymous tip through secure checkout.</p>
+            <h2 class="text-lg font-semibold">{t("about.support.title")}</h2>
+            <p class="mt-2 text-[var(--text-muted)]">{t("about.support.description")}</p>
             <div class="mt-4 flex flex-wrap items-end gap-3">
               <Input
                 type="number"
-                label={`Amount (${product().priceCurrency ?? "EUR"})`}
+                label={`${t("about.support.amountLabel")} (${product().priceCurrency ?? "EUR"})`}
                 min={(product().customPrice?.minimumAmount ?? 100) / 100}
                 max={product().customPrice?.maximumAmount ? product().customPrice!.maximumAmount! / 100 : undefined}
                 step="0.01"
                 value={amount()}
                 onInput={(event) => setAmount(event.currentTarget.valueAsNumber)}
               />
-              <Button onClick={tip}>Leave a tip</Button>
+              <Button onClick={tip}>{t("about.support.button")}</Button>
             </div>
             <Show when={tipError()}>
               <div class="mt-3">

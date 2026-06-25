@@ -24,7 +24,7 @@ const translations = {
 		manage: "Manage your purchase",
 		manageText: "Visit your dashboard to continue or access billing options.",
 		types: {
-			tip: ["Thank you for your support", () => "Your tip means a lot.", "Your contribution helps support the continued development and maintenance of Astronomia.", "home", "Return home", "about", "About the project"],
+			tip: ["Thank you for your support", () => "Your tip means a lot.", "Your contribution helps support the continued development and maintenance of Galaxy.", "home", "Return home", "about", "About the project"],
 			subscription: ["Subscription confirmed", (name: string) => `Welcome to ${name}.`, "Your plan is ready. You can manage your subscription and billing details from your account.", "dashboard", "Open dashboard", "pricing", "View plans"],
 			digital: ["Purchase complete", (name: string) => `${name} is yours.`, "Check your email for your receipt and any instructions needed to access your purchase.", "dashboard", "Open dashboard", "catalog", "Continue browsing"],
 			physical: ["Order confirmed", (name: string) => `We received your order for ${name}.`, "You will receive an email with your receipt and order updates as they become available.", "dashboard", "View your account", "catalog", "Continue browsing"],
@@ -48,7 +48,7 @@ const translations = {
 		manage: "Gérer votre achat",
 		manageText: "Accédez à votre tableau de bord pour continuer ou gérer la facturation.",
 		types: {
-			tip: ["Merci pour votre soutien", () => "Votre pourboire compte beaucoup.", "Votre contribution soutient le développement et la maintenance continus d’Astronomia.", "home", "Retour à l’accueil", "about", "À propos du projet"],
+			tip: ["Merci pour votre soutien", () => "Votre pourboire compte beaucoup.", "Votre contribution soutient le développement et la maintenance continus de Galaxy.", "home", "Retour à l’accueil", "about", "À propos du projet"],
 			subscription: ["Abonnement confirmé", (name: string) => `Bienvenue dans ${name}.`, "Votre offre est prête. Vous pouvez gérer votre abonnement et votre facturation depuis votre compte.", "dashboard", "Ouvrir le tableau de bord", "pricing", "Voir les offres"],
 			digital: ["Achat terminé", (name: string) => `${name} vous appartient.`, "Consultez votre e-mail pour obtenir votre reçu et les instructions d’accès à votre achat.", "dashboard", "Ouvrir le tableau de bord", "catalog", "Continuer vos achats"],
 			physical: ["Commande confirmée", (name: string) => `Nous avons reçu votre commande pour ${name}.`, "Vous recevrez un e-mail avec votre reçu et les mises à jour de votre commande.", "dashboard", "Voir votre compte", "catalog", "Continuer vos achats"],
@@ -72,7 +72,7 @@ const translations = {
 		manage: "Gestiona tu compra",
 		manageText: "Visita tu panel para continuar o acceder a las opciones de facturación.",
 		types: {
-			tip: ["Gracias por tu apoyo", () => "Tu propina significa mucho.", "Tu contribución ayuda a mantener el desarrollo y mantenimiento de Astronomia.", "home", "Volver al inicio", "about", "Acerca del proyecto"],
+			tip: ["Gracias por tu apoyo", () => "Tu propina significa mucho.", "Tu contribución ayuda a mantener el desarrollo y mantenimiento de Galaxy.", "home", "Volver al inicio", "about", "Acerca del proyecto"],
 			subscription: ["Suscripción confirmada", (name: string) => `Te damos la bienvenida a ${name}.`, "Tu plan está listo. Puedes gestionar la suscripción y la facturación desde tu cuenta.", "dashboard", "Abrir el panel", "pricing", "Ver planes"],
 			digital: ["Compra completada", (name: string) => `${name} ya es tuyo.`, "Revisa tu correo para ver el recibo y las instrucciones de acceso a tu compra.", "dashboard", "Abrir el panel", "catalog", "Seguir comprando"],
 			physical: ["Pedido confirmado", (name: string) => `Hemos recibido tu pedido de ${name}.`, "Recibirás un correo con el recibo y las novedades del pedido.", "dashboard", "Ver tu cuenta", "catalog", "Seguir comprando"],
@@ -96,7 +96,7 @@ const translations = {
 		manage: "購入を管理",
 		manageText: "ダッシュボードから購入内容や請求設定を確認できます。",
 		types: {
-			tip: ["ご支援ありがとうございます", () => "チップをありがとうございます。", "ご支援はAstronomiaの継続的な開発とメンテナンスに役立てられます。", "home", "ホームへ戻る", "about", "プロジェクトについて"],
+			tip: ["ご支援ありがとうございます", () => "チップをありがとうございます。", "ご支援はGalaxyの継続的な開発とメンテナンスに役立てられます。", "home", "ホームへ戻る", "about", "プロジェクトについて"],
 			subscription: ["サブスクリプションを確認しました", (name: string) => `${name}へようこそ。`, "プランの準備ができました。アカウントからサブスクリプションと請求情報を管理できます。", "dashboard", "ダッシュボードを開く", "pricing", "プランを見る"],
 			digital: ["購入が完了しました", (name: string) => `${name}をご利用いただけます。`, "領収書と購入内容へのアクセス方法をメールでご確認ください。", "dashboard", "ダッシュボードを開く", "catalog", "商品を見続ける"],
 			physical: ["注文を確認しました", (name: string) => `${name}のご注文を受け付けました。`, "領収書と注文状況をメールでお知らせします。", "dashboard", "アカウントを見る", "catalog", "商品を見続ける"],
@@ -146,7 +146,7 @@ export function SuccessPage() {
 							<div class="relative z-10 w-full max-w-3xl rounded-3xl border border-[var(--border)] bg-[var(--surface)]/80 p-6 shadow-2xl backdrop-blur sm:p-8">
 								<div class="flex min-h-112 flex-col gap-4 sm:gap-6">
 									<div class="flex items-start justify-between text-[11px] font-semibold uppercase tracking-[0.3em] text-[var(--success)] sm:text-xs sm:tracking-[0.35em]">
-										<span>Astronomia</span>
+										<span>Galaxy</span>
 										<Theme />
 									</div>
 

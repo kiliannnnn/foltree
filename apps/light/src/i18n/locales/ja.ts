@@ -54,8 +54,8 @@ export const ja = {
   'footer.social': 'ソーシャル',
 
   // meta descriptions
-  'meta.home': 'Astronomia — Astroで高速に多言語対応のアクセシブルなサイトを構築するためのテンプレートとコンポーネント。',
-  'meta.about': 'Kilianについて — ポートフォリオとAstronomiaを作るために使ったツール（JavaScript、TypeScript）。',
+  'meta.home': 'Galaxy — Astroで高速に多言語対応のアクセシブルなサイトを構築するためのテンプレートとコンポーネント。',
+  'meta.about': 'Kilianについて — ポートフォリオとGalaxyを作るために使ったツール（JavaScript、TypeScript）。',
   'meta.contact': 'プロジェクトの依頼、協業、サポートについてはKilianにご連絡ください。',
   'meta.privacy': 'プライバシーポリシー — 個人情報の取り扱い、利用者の権利、お問い合わせ方法。',
   'meta.cookies': 'クッキーポリシー — 使用されるクッキー（テーマ、セッション）およびクッキーレス解析（Rybbit）。',
@@ -65,8 +65,8 @@ export const ja = {
   'meta.terms-of-use': '利用規約 — サイトおよびサービスの利用規則。',
   'meta.terms-of-sale': '販売条件 — 商取引に関する条件（該当する場合）。',
   'meta.copyright': '著作権に関する通知 — サイトの著作権と関連する権利。',
-  'meta.signin': 'Astronomiaアカウントにサインインして、ダッシュボードにアクセスし設定を管理します。',
-  'meta.signup': 'Astronomiaのアカウントを作成 — ダッシュボードにアクセスし設定を保存できる簡単なサインアップ。',
+  'meta.signin': 'Galaxyアカウントにサインインして、ダッシュボードにアクセスし設定を管理します。',
+  'meta.signup': 'Galaxyのアカウントを作成 — ダッシュボードにアクセスし設定を保存できる簡単なサインアップ。',
 } as const;
 
 export default ja;

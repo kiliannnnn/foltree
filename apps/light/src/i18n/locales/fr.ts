@@ -54,10 +54,10 @@ export const fr = {
   'footer.social': 'Social',
 
   // meta descriptions
-  'meta.home': 'Astronomia — modèles, composants et guides pour créer rapidement des sites multilingues accessibles avec Astro.',
-  'meta.about': 'À propos de Kilian — portfolio et outils (JavaScript, TypeScript) utilisés pour créer Astronomia.',
+  'meta.home': 'Galaxy — modèles, composants et guides pour créer rapidement des sites multilingues accessibles avec Astro.',
+  'meta.about': 'À propos de Kilian — portfolio et outils (JavaScript, TypeScript) utilisés pour créer Galaxy.',
   'meta.contact': 'Contactez Kilian pour des demandes de projet, collaborations ou assistance.',
-  'meta.privacy': 'Politique de confidentialité — comment Astronomia traite les données personnelles, droits et contact pour les demandes.',
+  'meta.privacy': 'Politique de confidentialité — comment Galaxy traite les données personnelles, droits et contact pour les demandes.',
   'meta.cookies': 'Politique de cookies — description des cookies utilisés (thème, session Supabase) et analytique sans cookies (Rybbit).',
   'meta.legal-notice': 'Mentions légales — identification de l\'éditeur, hébergement et contacts légaux.',
   'meta.legal-info': 'Informations légales et utiles — liens rapides vers les pages légales et conseils pour les adapter.',
@@ -65,8 +65,8 @@ export const fr = {
   'meta.terms-of-use': 'Conditions d\'utilisation — règles et conditions d\'utilisation du site et des services.',
   'meta.terms-of-sale': 'Conditions de vente — conditions commerciales (le cas échéant).',
   'meta.copyright': 'Avis de droits d\'auteur — propriété et droits relatifs au contenu du site.',
-  'meta.signin': 'Connectez-vous à votre compte Astronomia pour accéder à votre tableau de bord et gérer vos paramètres.',
-  'meta.signup': 'Créez un compte Astronomia — inscription rapide pour accéder au tableau de bord, enregistrer des paramètres et plus.',
+  'meta.signin': 'Connectez-vous à votre compte Galaxy pour accéder à votre tableau de bord et gérer vos paramètres.',
+  'meta.signup': 'Créez un compte Galaxy — inscription rapide pour accéder au tableau de bord, enregistrer des paramètres et plus.',
 } as const;
 
 export default fr;
