@@ -1,5 +1,5 @@
 import { useLocation } from "@solidjs/router";
-import { Button } from "@galaxy/ui";
+import { Button, Input } from "@galaxy/ui";
 import { getLangFromPathname, useTranslatedPath } from "~/i18n/utils";
 import type { BillingProductView } from "~/lib/billing/types";
 

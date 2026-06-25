@@ -1,4 +1,4 @@
-import { mergeProps, splitProps, createUniqueId, Show, type JSX } from "solid-js";
+import { mergeProps, splitProps, createUniqueId, children, Show, type JSX } from "solid-js";
 
 export interface InputProps extends Omit<JSX.InputHTMLAttributes<HTMLInputElement>, "size"> {
   label?: JSX.Element;
@@ -31,6 +31,10 @@ export function Input(props: InputProps) {
   const inputId = () => local.id || createUniqueId();
   const s = () => IN_SIZES[local.size] ?? IN_SIZES.md;
   const invalid = () => Boolean(local.error);
+  // Resolve adornment slots once. Accessing a JSX-element prop more than once
+  // re-creates it, which corrupts SSR hydration ("template is not a function").
+  const leading = children(() => local.leading);
+  const trailing = children(() => local.trailing);
 
   return (
     <div style={{ display: "flex", "flex-direction": "column", gap: "6px", ...(local.style as JSX.CSSProperties) }}>
@@ -53,8 +57,11 @@ export function Input(props: InputProps) {
           opacity: local.disabled ? "0.6" : "1",
         }}
       >
-        <Show when={local.leading}>
-          <span style={{ display: "inline-flex", color: "var(--text-subtle)", width: "16px", height: "16px" }}>{local.leading}</span>
+        {/* Adornment spans render unconditionally (toggled via display) so the
+            field's DOM structure is stable for SSR hydration — a conditional
+            <Show> here misaligns Solid's hydration walk past the spread input. */}
+        <Show when={leading()}>
+          <span style={{ display: "inline-flex", "align-items": "center", color: "var(--text-subtle)", flex: "none", height: "16px" }}>{leading()}</span>
         </Show>
         <input
           id={inputId()}
@@ -67,8 +74,8 @@ export function Input(props: InputProps) {
           }}
           {...rest}
         />
-        <Show when={local.trailing}>
-          <span style={{ display: "inline-flex", color: "var(--text-subtle)", width: "16px", height: "16px" }}>{local.trailing}</span>
+        <Show when={trailing()}>
+          <span style={{ display: "inline-flex", "align-items": "center", color: "var(--text-subtle)", flex: "none", height: "16px" }}>{trailing()}</span>
         </Show>
       </div>
       <Show when={local.hint || local.error}>

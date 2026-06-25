@@ -1,4 +1,4 @@
-import { createResource, Show } from "solid-js";
+import { createResource, Show, Suspense, ErrorBoundary } from "solid-js";
 import { useLocation } from "@solidjs/router";
 import { getLangFromPathname } from "~/i18n/utils";
 import { LINK_MUTED } from "~/lib/styles";
@@ -59,11 +59,18 @@ export function AboutPage() {
 						))}
 					</div>
 
-					<Show when={tipProduct()?.customPrice}>
-						<div class="mt-12">
-							<TipCard product={tipProduct()!} />
-						</div>
-					</Show>
+					{/* Billing is non-critical here: isolate it in its own Suspense so the
+					    page renders immediately, and an ErrorBoundary so a billing failure
+					    degrades gracefully instead of blanking the whole page. */}
+					<ErrorBoundary fallback={null}>
+						<Suspense>
+							<Show when={tipProduct()?.customPrice}>
+								<div class="mt-12">
+									<TipCard product={tipProduct()!} />
+								</div>
+							</Show>
+						</Suspense>
+					</ErrorBoundary>
 				</div>
 			</section>
 		</MainLayout>
