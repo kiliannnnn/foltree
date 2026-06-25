@@ -14,9 +14,9 @@ export interface IconButtonProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButto
 }
 
 const IB_SIZES = {
-  sm: { box: "28px", radius: "var(--radius-sm)", icon: "15px" },
-  md: { box: "36px", radius: "var(--radius-md)", icon: "17px" },
-  lg: { box: "44px", radius: "var(--radius-md)", icon: "19px" },
+  sm: { box: "28px", radius: "var(--radius-sm)", icon: "16px" },
+  md: { box: "36px", radius: "var(--radius-md)", icon: "20px" },
+  lg: { box: "44px", radius: "var(--radius-md)", icon: "24px" },
 } as const;
 
 const IB_VARIANTS = {

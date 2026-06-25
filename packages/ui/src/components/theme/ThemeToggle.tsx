@@ -1,5 +1,4 @@
-import { createSignal, onCleanup, onMount } from "solid-js";
-import { Icon } from "../visual/Icon";
+import { createSignal, onCleanup, onMount, Show, type JSX } from "solid-js";
 import { IconButton, type IconButtonProps } from "../forms/IconButton";
 
 const STORAGE_KEY = "theme";
@@ -10,6 +9,34 @@ const LIGHT_THEME = "light";
 function isDarkValue(value: string | null): boolean {
   return value === DARK_THEME || value === "dark";
 }
+
+// Inline, self-contained icons (currentColor, no external classes) so the
+// component fully controls sizing and can swap reactively via <Show>. They fill
+// the IconButton slot via 100%/100%.
+const svgProps: JSX.SvgSVGAttributes<SVGSVGElement> = {
+  viewBox: "0 0 24 24",
+  width: "100%",
+  height: "100%",
+  fill: "none",
+  stroke: "currentColor",
+  "stroke-width": "2",
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "aria-hidden": "true",
+};
+
+const SunIcon = () => (
+  <svg {...svgProps}>
+    <circle cx="12" cy="12" r="4.2" />
+    <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+  </svg>
+);
+
+const MoonIcon = () => (
+  <svg {...svgProps}>
+    <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z" />
+  </svg>
+);
 
 export interface ThemeToggleProps {
   /** Size of the underlying IconButton. @default "md" */
@@ -65,14 +92,16 @@ export function ThemeToggle(props: ThemeToggleProps) {
 
   return (
     <IconButton
-      label="Toggle theme"
+      label={dark() ? "Switch to light theme" : "Switch to dark theme"}
       size={props.size}
       variant={props.variant}
       class={props.class}
       aria-pressed={dark()}
       onClick={toggle}
     >
-      <Icon name={dark() ? "moon" : "sun"} size="h-full w-full" ariaHidden />
+      <Show when={dark()} fallback={<SunIcon />}>
+        <MoonIcon />
+      </Show>
     </IconButton>
   );
 }
