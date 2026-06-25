@@ -1,123 +1,117 @@
-:root {
-  color: #17202a;
-  background: #f7f8fb;
-  font-family:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
-}
+/* Layout only — all colours, type and spacing come from the @galaxy/ui design
+   tokens (imported in main.tsx). No hardcoded values. */
 
 body {
   margin: 0;
 }
 
 .options {
+  display: grid;
+  gap: var(--space-5);
   margin: 0 auto;
-  max-width: 720px;
-  padding: 2rem;
+  max-width: 760px;
+  padding: var(--space-8) var(--space-6);
 }
 
-header {
-  border-bottom: 1px solid #d9dee8;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-}
-
-h1,
-p {
-  margin: 0;
-}
-
-h1 {
-  font-size: 1.4rem;
-}
-
-p,
-small {
-  color: #667085;
-}
-
-.setting {
+.options-head {
   align-items: center;
-  background: #fff;
-  border: 1px solid #d9dee8;
-  border-radius: 8px;
+  border-bottom: 1px solid var(--border);
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
 }
 
-.setting span {
-  display: grid;
-  gap: 0.25rem;
-}
-
-input {
-  border: 1px solid #d9dee8;
-  border-radius: 6px;
-  box-sizing: border-box;
-  min-height: 2.4rem;
-  padding: 0.5rem 0.65rem;
-  width: 100%;
-}
-
-.billing {
-  margin-top: 1.5rem;
-}
-
-.billing h2 {
-  margin-bottom: 0.25rem;
-}
-
-.products {
-  display: grid;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-
-.product {
+.options-mark {
   align-items: center;
-  background: #fff;
-  border: 1px solid #d9dee8;
-  border-radius: 8px;
+  background: var(--accent-subtle);
+  border-radius: var(--radius-lg);
+  color: var(--accent-subtle-fg);
+  display: inline-flex;
+  height: 2.75rem;
+  justify-content: center;
+  width: 2.75rem;
+}
+
+.options-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.options-title h1 {
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.options-title p {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  margin-top: var(--space-1);
+}
+
+.options-section {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.options-section h2 {
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.options-muted {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.options-price {
+  font-size: var(--text-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.options-row {
+  align-items: center;
   display: flex;
-  gap: 1rem;
+  gap: var(--space-4);
   justify-content: space-between;
-  padding: 1rem;
 }
 
-.product div {
+.options-stack {
   display: grid;
-  gap: 0.25rem;
+  gap: var(--space-1);
+  min-width: 0;
 }
 
-button {
-  background: #17202a;
-  border: 0;
-  border-radius: 6px;
-  color: #fff;
-  cursor: pointer;
-  padding: 0.5rem 0.75rem;
-}
-
-button:disabled {
-  cursor: wait;
-  opacity: 0.65;
-}
-
-.error {
-  color: #b42318;
-  margin-top: 0.75rem;
-}
-
-.form-grid {
+.options-grid {
   display: grid;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
+  gap: var(--space-3);
 }
 
-.actions {
+.options-product {
+  align-items: center;
+  display: flex;
+  gap: var(--space-4);
+  justify-content: space-between;
+}
+
+.options-form {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 22rem;
+}
+
+.options-form-inline {
+  align-items: end;
+  grid-auto-flow: column;
+  justify-content: start;
+}
+
+.options-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-2);
+}
+
+.options-foot {
+  margin-top: var(--space-2);
 }

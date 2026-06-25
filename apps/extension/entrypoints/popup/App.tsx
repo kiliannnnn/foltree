@@ -1,5 +1,6 @@
 import { createResource, createSignal, Show } from "solid-js";
 import browser from "webextension-polyfill";
+import { Alert, Button, Card, Icon, Switch, ThemeToggle } from "@galaxy/ui";
 
 type PopupState = {
   contentScriptEnabled: boolean;
@@ -43,38 +44,49 @@ export default function App() {
 
   return (
     <main class="popup">
-      <header>
-        <span class="mark" aria-hidden="true" />
-        <div>
+      <header class="popup-head">
+        <span class="popup-mark" aria-hidden="true">
+          <Icon name="galaxy" class="w-5 h-5" />
+        </span>
+        <div class="popup-title">
           <h1>Galaxy Extension</h1>
           <p>Cross-browser starter</p>
         </div>
+        <ThemeToggle size="sm" />
       </header>
 
-      <Show when={state()} fallback={<p class="muted">Loading...</p>}>
+      <Show when={state()} fallback={<p class="popup-muted">Loading…</p>}>
         {(current) => (
-          <section>
-            <div class="row">
-              <span>Content script</span>
-              <button type="button" onClick={toggleContentScript} disabled={saving()}>
-                {current().contentScriptEnabled ? "Enabled" : "Disabled"}
-              </button>
+          <Card padding="md" elevation="sm">
+            <div class="popup-row">
+              <div>
+                <div class="popup-row-label">Content script</div>
+                <div class="popup-muted">
+                  {current().contentScriptEnabled ? "Running on pages" : "Paused"}
+                </div>
+              </div>
+              <Switch
+                checked={current().contentScriptEnabled}
+                disabled={saving()}
+                onChange={toggleContentScript}
+              />
             </div>
-            <p class="muted">
+            <p class="popup-muted popup-foot">
               {current().installedAt
                 ? `Installed ${new Date(current().installedAt!).toLocaleDateString()}`
                 : "Ready to customize"}
             </p>
-          </section>
+          </Card>
         )}
       </Show>
 
-      <footer>
-        <Show when={error()}><p class="error">{error()}</p></Show>
-        <button type="button" class="secondary" onClick={() => void openOptions()}>
-          Options
-        </button>
-      </footer>
+      <Show when={error()}>
+        <Alert variant="danger">{error()}</Alert>
+      </Show>
+
+      <Button variant="secondary" fullWidth onClick={() => void openOptions()}>
+        Options
+      </Button>
     </main>
   );
 }

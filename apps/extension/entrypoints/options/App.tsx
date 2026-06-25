@@ -1,5 +1,6 @@
 import { createResource, createSignal, For, Show } from "solid-js";
 import browser from "webextension-polyfill";
+import { Alert, Badge, Button, Card, Icon, Input, ThemeToggle } from "@galaxy/ui";
 import { extensionSupabase } from "../../lib/auth";
 import {
   cancelSubscription, changePlan, createPortal, createTipCheckout,
@@ -48,50 +49,89 @@ export default function App() {
   });
 
   return <main class="options">
-    <header><h1>Galaxy Extension Options</h1><p>Account and billing are shared with Galaxy applications.</p></header>
-    <Show when={error()}><p class="error">{error()}</p></Show>
+    <header class="options-head">
+      <span class="options-mark" aria-hidden="true"><Icon name="galaxy" class="w-6 h-6" /></span>
+      <div class="options-title">
+        <h1>Galaxy Extension</h1>
+        <p>Account and billing are shared with Galaxy applications.</p>
+      </div>
+      <ThemeToggle />
+    </header>
 
-    <section class="billing"><h2>Account</h2>
-      <Show when={session()} fallback={<div class="form-grid">
-        <input type="email" placeholder="Email" value={email()} onInput={(event) => setEmail(event.currentTarget.value)} />
-        <input type="password" placeholder="Password" value={password()} onInput={(event) => setPassword(event.currentTarget.value)} />
-        <button onClick={login} disabled={Boolean(pending())}>Sign in</button>
-      </div>}>{(value) => <div class="setting"><span><strong>{value().user.email}</strong><small>Signed in</small></span>
-        <button onClick={logout}>Sign out</button></div>}
+    <Show when={error()}><Alert variant="danger">{error()}</Alert></Show>
+
+    <Card class="options-section" padding="lg">
+      <h2>Account</h2>
+      <Show when={session()} fallback={<div class="options-form">
+        <Input type="email" label="Email" placeholder="you@example.com" value={email()} onInput={(event) => setEmail(event.currentTarget.value)} />
+        <Input type="password" label="Password" placeholder="••••••••" value={password()} onInput={(event) => setPassword(event.currentTarget.value)} />
+        <Button onClick={login} loading={pending() === "login"} disabled={Boolean(pending())}>Sign in</Button>
+      </div>}>{(value) => <div class="options-row">
+        <div class="options-stack">
+          <strong>{value().user.email}</strong>
+          <Badge variant="success">Signed in</Badge>
+        </div>
+        <Button variant="secondary" onClick={logout} loading={pending() === "logout"}>Sign out</Button>
+      </div>}
       </Show>
-    </section>
+    </Card>
 
-    <section class="billing"><h2>Pricing</h2><p>Subscriptions require your Galaxy account.</p>
-      <div class="products"><For each={plans()?.products ?? []}>{(plan) =>
-        <article class="product"><div><strong>{plan.name}</strong><small>{plan.description}</small><span>{plan.priceLabel}</span></div>
-          <button disabled={Boolean(pending()) || !session()} onClick={() => run(plan.id, async () =>
-            open((await subscribe({ planId: plan.id })).url))}>{plan.ctaLabel}</button></article>}
-      </For></div>
-    </section>
+    <Card class="options-section" padding="lg">
+      <h2>Pricing</h2>
+      <p class="options-muted">Subscriptions require your Galaxy account.</p>
+      <div class="options-grid">
+        <For each={plans()?.products ?? []}>{(plan) =>
+          <Card class="options-product" padding="md" elevation="sm">
+            <div class="options-stack">
+              <strong>{plan.name}</strong>
+              <small class="options-muted">{plan.description}</small>
+              <span class="options-price">{plan.priceLabel}</span>
+            </div>
+            <Button disabled={Boolean(pending()) || !session()} loading={pending() === plan.id}
+              onClick={() => run(plan.id, async () => open((await subscribe({ planId: plan.id })).url))}>{plan.ctaLabel}</Button>
+          </Card>}
+        </For>
+      </div>
+    </Card>
 
-    <Show when={session()}><section class="billing"><h2>Current subscription</h2>
-      <Show when={subscription()?.subscription} fallback={<p>No current subscription.</p>}>{(current) =>
-        <article class="product"><div><strong>{current().productName}</strong><small>{current().status}</small>
-          <span>Period ends {new Date(current().currentPeriodEnd).toLocaleDateString()}</span></div>
-          <div class="actions">
-            <button onClick={() => run("portal", async () => open((await createPortal()).url))}>Portal</button>
-            <Show when={current().cancelAtPeriodEnd}
-              fallback={<button onClick={() => run("cancel", cancelSubscription, true)}>Cancel</button>}>
-              <button onClick={() => run("resume", resumeSubscription, true)}>Resume</button>
-            </Show>
-          </div></article>}
-      </Show>
-      <div class="products"><For each={(plans()?.products ?? []).filter((plan) => plan.id !== subscription()?.subscription?.productId)}>{(plan) =>
-        <button onClick={() => run(plan.id, () => changePlan({ planId: plan.id }), true)}>Change to {plan.name}</button>}
-      </For></div>
-    </section></Show>
+    <Show when={session()}>
+      <Card class="options-section" padding="lg">
+        <h2>Current subscription</h2>
+        <Show when={subscription()?.subscription} fallback={<p class="options-muted">No current subscription.</p>}>{(current) =>
+          <div class="options-row">
+            <div class="options-stack">
+              <strong>{current().productName}</strong>
+              <Badge variant={current().cancelAtPeriodEnd ? "warning" : "success"}>{current().status}</Badge>
+              <small class="options-muted">Period ends {new Date(current().currentPeriodEnd).toLocaleDateString()}</small>
+            </div>
+            <div class="options-actions">
+              <Button variant="secondary" onClick={() => run("portal", async () => open((await createPortal()).url))} loading={pending() === "portal"}>Portal</Button>
+              <Show when={current().cancelAtPeriodEnd}
+                fallback={<Button variant="danger" onClick={() => run("cancel", cancelSubscription, true)} loading={pending() === "cancel"}>Cancel</Button>}>
+                <Button onClick={() => run("resume", resumeSubscription, true)} loading={pending() === "resume"}>Resume</Button>
+              </Show>
+            </div>
+          </div>}
+        </Show>
+        <div class="options-actions options-foot">
+          <For each={(plans()?.products ?? []).filter((plan) => plan.id !== subscription()?.subscription?.productId)}>{(plan) =>
+            <Button variant="ghost" size="sm" onClick={() => run(plan.id, () => changePlan({ planId: plan.id }), true)} loading={pending() === plan.id}>Change to {plan.name}</Button>}
+          </For>
+        </div>
+      </Card>
+    </Show>
 
-    <Show when={tips()?.products[0]}>{(tipProduct) => <section class="billing"><h2>Leave a tip</h2>
-      <div class="form-grid"><input type="number" min={(tipProduct().customPrice?.minimumAmount ?? 100) / 100}
-        step="0.01" value={tipAmount()} onInput={(event) => setTipAmount(event.currentTarget.valueAsNumber)} />
-        <button onClick={() => run("tip", async () => open((await createTipCheckout({
-          productId: tipProduct().id, amount: Math.round(tipAmount() * 100),
-        })).url))}>Tip anonymously</button></div>
-    </section>}</Show>
+    <Show when={tips()?.products[0]}>{(tipProduct) =>
+      <Card class="options-section" padding="lg">
+        <h2>Leave a tip</h2>
+        <div class="options-form options-form-inline">
+          <Input type="number" label="Amount" min={(tipProduct().customPrice?.minimumAmount ?? 100) / 100}
+            step="0.01" value={tipAmount()} onInput={(event) => setTipAmount(event.currentTarget.valueAsNumber)} />
+          <Button onClick={() => run("tip", async () => open((await createTipCheckout({
+            productId: tipProduct().id, amount: Math.round(tipAmount() * 100),
+          })).url))} loading={pending() === "tip"}>Tip anonymously</Button>
+        </div>
+      </Card>}
+    </Show>
   </main>;
 }
