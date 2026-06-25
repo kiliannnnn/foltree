@@ -154,13 +154,23 @@ export function PricingContent() {
 		});
 	});
 
+	// Pick a column layout that divides the card count evenly at every breakpoint,
+	// so a row is never left with empty slots whatever the screen width. Cards stay
+	// narrow & centred while stacked, then fan out to the full grid. Literal class
+	// strings (not interpolated) so Tailwind's JIT can see them.
 	const gridClass = createMemo(() => {
-		const count = orderedProducts().length;
-		const base = "mx-auto mt-12 grid max-w-6xl gap-6";
-		if (count === 1) return `${base} max-w-xl`;
-		if (count === 2) return `${base} md:grid-cols-2`;
-		return `${base} md:grid-cols-2 xl:grid-cols-3`;
+		const base = "mx-auto mt-12 grid gap-6";
+		switch (orderedProducts().length) {
+			case 1: return `${base} max-w-xl`;
+			case 2: return `${base} max-w-md sm:max-w-3xl sm:grid-cols-2`;
+			case 3: return `${base} max-w-md lg:max-w-6xl lg:grid-cols-3`;
+			case 4: return `${base} max-w-md sm:max-w-3xl sm:grid-cols-2 xl:max-w-6xl xl:grid-cols-4`;
+			default: return `${base} max-w-md sm:max-w-3xl sm:grid-cols-2 lg:max-w-6xl lg:grid-cols-3`;
+		}
 	});
+
+	// Distinct gradient per card (cycled), independent of the featured highlight.
+	const TONES = ["primary", "info", "success", "warning", "accent", "secondary"] as const;
 
 	return (
 		<section class="relative overflow-hidden">
@@ -204,7 +214,7 @@ export function PricingContent() {
 									showSeats={product.seatBased}
 									featured={product.featured}
 									trialLabel={product.trialLabel}
-									tone={product.featured ? "primary" : index() % 2 === 0 ? "secondary" : "accent"}
+									tone={TONES[index() % TONES.length]}
 								/>
 							)}
 						</For>

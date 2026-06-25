@@ -38,8 +38,9 @@
   --topbar-height:        56px;
   --content-gutter:       var(--space-6);
 
-  /* Standard control heights — keeps form elements aligned */
-  --control-height-sm: 28px;
-  --control-height-md: 36px;
-  --control-height-lg: 44px;  /* min touch target */
+  /* Standard control heights — keeps form elements aligned. In rem so controls
+     ride the fluid root font-size (see base.css) and scale with everything else. */
+  --control-height-sm: 1.75rem;  /* 28px @16 */
+  --control-height-md: 2.25rem;  /* 36px @16 */
+  --control-height-lg: 2.75rem;  /* 44px @16 — min touch target */
 }

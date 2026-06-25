@@ -26,6 +26,11 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   tab-size: 4;
+  /* Fluid root: every rem-based size — DS tokens AND Tailwind utilities
+     (text-*, p-*, gap-*, h-*) — scales smoothly with the viewport, so the whole
+     app resizes its type, spacing and controls rather than only re-flowing its
+     layout at breakpoints. ~15px on phones → 16px on laptops → 18px on large. */
+  font-size: clamp(15px, 14px + 0.25vw, 18px);
 }
 
 body {

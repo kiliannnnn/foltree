@@ -54,13 +54,14 @@ const copyByLang = {
 	},
 };
 
+// Six visually distinct gradients so adjacent / cycled cards never share a ribbon.
 const toneMap: Record<string, string> = {
-	primary: "from-[var(--accent)] via-[var(--success)] to-[var(--warning)]",
-	secondary: "from-[var(--success)] via-[var(--accent)] to-[var(--info)]",
-	accent: "from-[var(--warning)] via-[var(--accent)] to-[var(--success)]",
-	info: "from-[var(--info)] via-[var(--accent)] to-[var(--success)]",
-	success: "from-[var(--success)] via-[var(--accent)] to-[var(--warning)]",
-	warning: "from-[var(--warning)] via-[var(--accent)] to-[var(--success)]",
+	primary: "from-[var(--accent)] via-[var(--info)] to-[var(--success)]",
+	info: "from-[var(--info)] via-[var(--success)] to-[var(--accent)]",
+	success: "from-[var(--success)] via-[var(--warning)] to-[var(--accent)]",
+	warning: "from-[var(--warning)] via-[var(--danger)] to-[var(--accent)]",
+	accent: "from-[var(--accent)] via-[var(--warning)] to-[var(--danger)]",
+	secondary: "from-[var(--info)] via-[var(--accent)] to-[var(--warning)]",
 };
 
 export function CheckoutCard(props: CheckoutCardProps) {

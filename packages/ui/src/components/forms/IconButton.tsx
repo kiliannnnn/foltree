@@ -13,10 +13,12 @@ export interface IconButtonProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButto
   children?: JSX.Element;
 }
 
+// Sizes in rem so icon buttons ride the fluid root font-size (see base.css)
+// and stay in step with the surrounding rem-based controls and spacing.
 const IB_SIZES = {
-  sm: { box: "28px", radius: "var(--radius-sm)", icon: "16px" },
-  md: { box: "36px", radius: "var(--radius-md)", icon: "20px" },
-  lg: { box: "44px", radius: "var(--radius-md)", icon: "24px" },
+  sm: { box: "1.75rem", radius: "var(--radius-sm)", icon: "1rem" },
+  md: { box: "2.25rem", radius: "var(--radius-md)", icon: "1.25rem" },
+  lg: { box: "2.75rem", radius: "var(--radius-md)", icon: "1.5rem" },
 } as const;
 
 const IB_VARIANTS = {

@@ -29,11 +29,11 @@ export function Lang(props: LangProps) {
 		<div class="group relative z-[110]">
 			<Button
 				variant="ghost"
-				size="sm"
+				size="md"
 				role="button"
 				aria-haspopup="menu"
 				aria-label={"Language: " + currentLabel}
-				iconLeft={<Icon name={flagName(lang)} class="w-5 h-5 sm:w-6 sm:h-6" />}
+				iconLeft={<Icon name={flagName(lang)} class="w-5 h-5" />}
 			>
 				<span class="hidden lg:inline">{currentLabel}</span>
 			</Button>
@@ -43,7 +43,7 @@ export function Lang(props: LangProps) {
 					.map(({ locale, label, path }) => (
 						<li>
 							<a href={path} class={MENU_ITEM}>
-								<Icon name={flagName(locale)} class="w-5 h-5 sm:w-6 sm:h-6" />
+								<Icon name={flagName(locale)} class="w-5 h-5" />
 								<span>{label}</span>
 							</a>
 						</li>

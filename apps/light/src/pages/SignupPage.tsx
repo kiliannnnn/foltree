@@ -14,14 +14,12 @@ export function SignupPage() {
 	return (
 		<BaseLayout title={t("auth.signup")}>
 			<div class="grid min-h-screen place-items-center bg-[var(--surface-sunken)] px-4">
-				<Card class="w-full max-w-md" elevation="lg">
-					<div class="grid grid-cols-3 items-center">
+				<Card class="w-full max-w-sm" elevation="lg">
+					<div class="flex items-center justify-between">
 						<IconButton href={getRelativeLocaleUrl(lang, "")} label="Back home"><Icon name="left-arr" class="w-full h-full" /></IconButton>
-						<h1 class="text-3xl font-bold text-center">{t("auth.signup")}</h1>
-						<div class="flex justify-end">
-							<Theme />
-						</div>
+						<Theme />
 					</div>
+					<h1 class="mt-4 text-center text-2xl font-bold sm:text-3xl">{t("auth.signup")}</h1>
 
 					<p class="mt-3 text-center text-sm text-muted-foreground">
 						{t("auth.alreadyHaveAccount")}{" "}

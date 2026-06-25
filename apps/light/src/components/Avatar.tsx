@@ -19,9 +19,9 @@ export function Avatar(props: AvatarProps) {
 		<div class="group relative">
 			<button type="button" aria-haspopup="menu" aria-label="Account menu" class={ICON_ACTION}>
 				{props.user ? (
-					<Icon name="person_outline" class="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" />
+					<Icon name="person_outline" class="w-5 h-5" />
 				) : (
-					<Icon name="person_fill" class="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" />
+					<Icon name="person_fill" class="w-5 h-5" />
 				)}
 			</button>
 			<ul tabindex={0} class={`${POPOVER} ${MENU} top-0 mt-0 hidden group-focus-within:block ${props.dropdown === "dropdown-right" ? "left-full ml-2" : "right-0 top-full mt-2"}`}>
