@@ -1,4 +1,5 @@
 import { mergeProps, splitProps, Show, type JSX } from "solid-js";
+import { Dynamic } from "solid-js/web";
 
 export interface ButtonProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Visual style. @default "primary" */
@@ -13,6 +14,8 @@ export interface ButtonProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement>
   iconLeft?: JSX.Element;
   /** Element rendered after the label. */
   iconRight?: JSX.Element;
+  /** When set, renders an anchor (`<a href>`) styled as a button. */
+  href?: string;
 }
 
 const SIZES = {
@@ -36,17 +39,21 @@ export function Button(props: ButtonProps) {
     props,
   );
   const [local, rest] = splitProps(merged, [
-    "variant", "size", "type", "disabled", "loading", "fullWidth", "iconLeft", "iconRight", "children", "style", "class",
+    "variant", "size", "type", "disabled", "loading", "fullWidth", "iconLeft", "iconRight", "children", "style", "class", "href",
   ]);
 
   const s = () => SIZES[local.size] ?? SIZES.md;
   const v = () => VARIANTS[local.variant] ?? VARIANTS.primary;
   const isDisabled = () => local.disabled || local.loading;
+  const isLink = () => local.href != null;
 
   return (
-    <button
-      type={local.type}
-      disabled={isDisabled()}
+    <Dynamic
+      component={isLink() ? "a" : "button"}
+      href={isLink() ? local.href : undefined}
+      type={isLink() ? undefined : local.type}
+      disabled={isLink() ? undefined : isDisabled()}
+      aria-disabled={isLink() && isDisabled() ? "true" : undefined}
       data-variant={local.variant}
       class={`gx-button${local.class ? " " + local.class : ""}`}
       style={{
@@ -63,9 +70,9 @@ export function Button(props: ButtonProps) {
         ...v(),
         ...(local.style as JSX.CSSProperties),
       }}
-      onMouseDown={(e) => { if (!isDisabled()) e.currentTarget.style.transform = "scale(0.97)"; }}
-      onMouseUp={(e) => { e.currentTarget.style.transform = "scale(1)"; }}
-      onMouseLeave={(e) => { e.currentTarget.style.transform = "scale(1)"; }}
+      onMouseDown={(e: MouseEvent & { currentTarget: HTMLElement }) => { if (!isDisabled()) e.currentTarget.style.transform = "scale(0.97)"; }}
+      onMouseUp={(e: MouseEvent & { currentTarget: HTMLElement }) => { e.currentTarget.style.transform = "scale(1)"; }}
+      onMouseLeave={(e: MouseEvent & { currentTarget: HTMLElement }) => { e.currentTarget.style.transform = "scale(1)"; }}
       {...rest}
     >
       <Show when={local.loading}>
@@ -84,7 +91,8 @@ export function Button(props: ButtonProps) {
         .gx-button[data-variant="ghost"]:hover:not(:disabled) { background: var(--surface-hover) !important; color: var(--text) !important; }
         .gx-button[data-variant="subtle"]:hover:not(:disabled) { background: var(--accent-border) !important; }
         .gx-button[data-variant="danger"]:hover:not(:disabled) { background: var(--danger-hover) !important; }
+        .gx-button[aria-disabled="true"] { pointer-events: none; }
         .gx-button:focus-visible { box-shadow: var(--ring-focus) !important; }`}</style>
-    </button>
+    </Dynamic>
   );
 }

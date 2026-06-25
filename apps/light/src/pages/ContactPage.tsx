@@ -1,6 +1,8 @@
 import { createSignal, Show } from "solid-js";
 import { useLocation } from "@solidjs/router";
+import { Alert, Button, Card, Input, Textarea } from "@galaxy/ui";
 import { getLangFromPathname, getRelativeLocaleUrl, useTranslationsRoute } from "~/i18n/utils";
+import { LINK_MUTED } from "~/lib/styles";
 import { Icon } from "~/components/Icon";
 import { MainLayout } from "~/components/MainLayout";
 import { getSocialLinks } from "~/lib/socials";
@@ -139,18 +141,18 @@ export function ContactPage() {
 				<div class="max-w-3xl mx-auto">
 					<h1 class="text-3xl sm:text-4xl font-bold mb-4">{copy.heading}</h1>
 
-					<p class="text-lg text-muted-foreground mb-6">
+					<p class="mb-6 text-lg text-muted-foreground">
 						{copy.intro}{" "}
-						<a class="text-primary underline" href={getRelativeLocaleUrl(lang, tRoute("about"))}>
+						<a class="text-[var(--text-link)] underline" href={getRelativeLocaleUrl(lang, tRoute("about"))}>
 							{copy.aboutLink}
 						</a>{" "}
 						{copy.introSuffix}
 					</p>
 
 					<div class="grid gap-8 md:grid-cols-2">
-						<div>
+						<Card>
 							<h2 class="text-xl font-semibold mb-3">{copy.contactInfo}</h2>
-							<ul class="text-muted-foreground space-y-2">
+							<ul class="space-y-2 text-muted-foreground">
 								<li>
 									<strong>{copy.name}:</strong> {copy.nameValue}
 								</li>
@@ -163,56 +165,34 @@ export function ContactPage() {
 								<li>
 									<strong>{copy.socials}:</strong>
 									{getSocialLinks().map((s) => (
-										<a class="link link-hover tooltip" href={s.href} data-tip={s.label}>
+										<a class={`${LINK_MUTED} ml-2 inline-flex`} href={s.href} title={s.label}>
 											<Icon name={s.icon} class="w-5 h-5 inline mr-2" />
 										</a>
 									))}
 								</li>
 							</ul>
-						</div>
+						</Card>
 
-						<div>
+						<Card>
 							<h2 class="text-xl font-semibold mb-3">{copy.sendMessage}</h2>
 							<form class="space-y-4" onSubmit={handleSubmit}>
-								<div>
-									<label class="block text-sm font-medium mb-1" for="name">
-										{copy.formName}
-									</label>
-									<input id="name" name="name" type="text" placeholder={copy.formNamePlaceholder} class="w-full input" required />
-								</div>
+								<Input id="name" name="name" type="text" label={copy.formName} placeholder={copy.formNamePlaceholder} required />
+
+								<Input id="email" name="email" type="email" label={copy.formEmail} placeholder={copy.formEmailPlaceholder} required />
+
+								<Textarea id="message" name="message" rows={5} label={copy.formMessage} placeholder={copy.formMessagePlaceholder} required />
 
 								<div>
-									<label class="block text-sm font-medium mb-1" for="email">
-										{copy.formEmail}
-									</label>
-									<input id="email" name="email" type="email" placeholder={copy.formEmailPlaceholder} class="w-full input" required />
-								</div>
-
-								<div>
-									<label class="block text-sm font-medium mb-1" for="message">
-										{copy.formMessage}
-									</label>
-									<textarea
-										id="message"
-										name="message"
-										rows="5"
-										placeholder={copy.formMessagePlaceholder}
-										class="w-full textarea"
-										required
-									/>
-								</div>
-
-								<div>
-									<button type="submit" class="btn btn-primary">
+									<Button type="submit">
 										{copy.send}
-									</button>
+									</Button>
 								</div>
 
 								<Show when={submitted()}>
-									<p class="text-sm text-green-600">{copy.sent}</p>
+									<Alert variant="success">{copy.sent}</Alert>
 								</Show>
 							</form>
-						</div>
+						</Card>
 					</div>
 				</div>
 			</section>

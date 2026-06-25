@@ -12,7 +12,7 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
   - `apps/light`: SolidStart and the Supabase auth flows (`apps/light/src/middleware.ts`, `packages/core/src/supabase.ts`).
   - `apps/extension`: WXT + Solid browser extension. Look at `apps/extension/wxt.config.ts` and `apps/extension/entrypoints/*` for manifest and extension surfaces.
   - `apps/terminal`: Rust CLI template. Look at `apps/terminal/src/cli.rs`, `apps/terminal/src/commands/billing.rs`, `apps/terminal/src/commands/update.rs`, `apps/terminal/Cargo.toml`, `scripts/build-cli.sh`, and `scripts/install-cli.sh`.
-  - `packages/core`, `packages/components`, `packages/types`: compiled/shared artifacts used across apps. `packages/core` contains `vitest` tests in `packages/core/tests`.
+  - `packages/core`, `packages/ui`, `packages/types`: compiled/shared artifacts used across apps. `packages/ui` is the Solid design system package published internally as `@galaxy/ui`; `packages/core` contains `vitest` tests in `packages/core/tests`.
 
 - Common developer flows (explicit commands):
   - Install dependencies: `npm install` at repo root (workspaces). Use `-w <workspace>` to run workspace-specific scripts from root.
@@ -21,7 +21,7 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
   - Dev server: `npm run dev:server`.
   - Dev terminal CLI: `npm run dev:terminal` or `npm run dev:run -w terminal`.
   - Dev extension: `npm run dev:extension` or browser-specific scripts like `npm run dev:chromium -w extension` and `npm run dev:firefox -w extension`.
-  - Full repo build: `npm run build` (runs `scripts/sync-env.js`, builds `types`, generates tailwind/classes, builds `core/components/terminal/extension/server/heavy/light`).
+  - Full repo build: `npm run build` (runs `scripts/sync-env.js`, builds `types`, generates tailwind/classes, builds `core/ui/terminal/extension/server/heavy/light`).
   - Generate per-workspace env files: `npm run generate:env` (runs `scripts/sync-env.js`). Important before running apps that expect `.env`.
   - Regenerate Tailwind classes: `npm run generate:classes` (`scripts/generate-tailwind-classes.js`).
   - Regenerate app icons: `npm run icons` (all faced apps), or target one app with `npm run icons:light`, `npm run icons:heavy`, or `npm run icons:extension`.
@@ -35,7 +35,7 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
   - Env handling: the canonical flow is a root `.env` + `npm run generate:env` to create minimal `.env` files per workspace. Do not assume a workspace has a complete `.env` unless generated.
   - Tailwind class extraction: the repo uses a generator that writes `packages/core/classes.html` to keep utilities visible to Tailwind’s JIT/purge. When adding dynamic classes, run the generator.
   - App icons: `assets/icon.svg` is the canonical source. Web favicon settings live in `assets/favicon-settings.json`. Extension PNGs are generated into `apps/extension/public` for WXT auto-discovery. Run `npm run icons` or an app-specific `icons:*` command after changing either file.
-  - UI icons: SVG sources live under `packages/components/src/icons`. Add SVGs there and run `npm run icons:components` so the manifest and TSX components stay in sync.
+  - UI icons: SVG sources live under `packages/ui/src/icons`. Add SVGs there and run `npm run icons:components` so the manifest and TSX components stay in sync.
   - i18n: translations live under `apps/*/src/i18n`. Use `scripts/scan-translations.js` to detect missing/unused keys and produce reports in `scripts/output`.
   - Template setup: `scripts/setup-template.sh --name <project-name> --origin <repo-url>` requires at least one lowercase ASCII letter in the project name, then derives a package slug, Rust crate identifier, and release env prefix. It renames common `Galaxy`/`galaxy` occurrences across package metadata, Tauri config, Rust crates, the terminal binary/artifacts, release scripts, app labels, README, CHANGELOG, and AGENTS.
   - Billing: shared request/response types live in `packages/types/src/billing.ts`. Provider credentials, Polar SDK usage, checkout validation, portal sessions, and webhooks live in `apps/server/src/billing` and `apps/server/src/routes/billing.ts`. Heavy, terminal, extension, and future light implementations should consume the provider-neutral server API instead of importing a provider SDK.
@@ -45,7 +45,7 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
 - Code and architecture cues to reference in PRs or patches:
   - For auth flows and env-sensitive code: `packages/core/src/supabase.ts`, `apps/light/src/middleware.ts`, and `apps/heavy/src-tauri/*` (native hooks).
   - Shared types: `packages/types/src` — prefer adding or updating types here when changing data models used across workspaces.
-  - UI components: `packages/components/src/ui` and icons under `packages/components/src/icons`.
+  - UI components: `packages/ui/src/components` and icons under `packages/ui/src/icons`.
   - Server entry: `apps/server/src/index.ts` (start here for API changes).
   - Terminal entry: `apps/terminal/src/cli.rs`; lifecycle command implementations live under `apps/terminal/src/commands`.
   - Extension entrypoints: `apps/extension/entrypoints/background.ts`, `content.ts`, `popup`, and `options`.
@@ -65,7 +65,7 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
 - Example quick fixes (what to do and where):
   - Missing env variable used by `apps/light`: add to `packages/types` and update `.env.example` at repo root, then run `npm run generate:env`.
   - New shared React/Solid/TS type: add to `packages/types/src`, run `npm run build -w types`, and update consumers via import paths like `import { Foo } from 'types'`.
-  - New UI icon: add `my-icon.svg` into `packages/components/src/icons/svg/`, run `npm run icons:components`, and import the generated icon from `packages/components`.
+  - New UI icon: add `my-icon.svg` into `packages/ui/src/icons/svg/`, run `npm run icons:components`, and import the generated icon from `@galaxy/ui`.
   - New terminal command: add a Rust module under `apps/terminal/src/commands`, expose it in `commands/mod.rs`, wire it through `apps/terminal/src/cli.rs`, then run `cargo test -p galaxy` and `npm run build -w terminal`.
 
 If anything here is unclear or you'd like more examples (e.g., the exact Vite/Tauri dev sequence or how tests are organized across packages), tell me which area to expand and I'll iterate.

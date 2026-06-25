@@ -27,13 +27,12 @@ async function* walk(dir) {
   }
 }
 
-// Detect whether a file imports from the components package
-function importsComponents(source) {
-  // match: from 'components' or paths that contain packages/components
-  return /from\s+['"][^'"]*packages\/components[^'"]*['"]/.test(source)
-    || /from\s+['"]components['"]/.test(source)
-    || /import\s+['"]components['"]/.test(source)
-    || /import\s+['"][^'"]*packages\/components[^'"]*['"]/.test(source);
+// Detect whether a file imports from the UI package.
+function importsUi(source) {
+  return /from\s+['"][^'"]*packages\/ui[^'"]*['"]/.test(source)
+    || /from\s+['"](?:@galaxy\/ui|ui)['"]/.test(source)
+    || /import\s+['"](?:@galaxy\/ui|@galaxy\/ui\/styles\.css|ui)['"]/.test(source)
+    || /import\s+['"][^'"]*packages\/ui[^'"]*['"]/.test(source);
 }
 
 // Extract literal class / className attributes from a tag attribute string
@@ -57,7 +56,7 @@ function extractClassesFromAttrs(attrText) {
 // Parse a file and collect classes from component usage sites
 async function collectClassesFromFile(filePath) {
   const content = await fs.readFile(filePath, 'utf8');
-  if (!importsComponents(content)) return [];
+  if (!importsUi(content)) return [];
 
   const classes = [];
   // Find JSX/HTML-like component tags that start with uppercase letter

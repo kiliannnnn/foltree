@@ -2,7 +2,7 @@ import { mergeProps, splitProps, Show, type JSX } from "solid-js";
 
 export type ToastVariant = "neutral" | "success" | "warning" | "danger" | "info";
 
-export interface ToastProps extends JSX.HTMLAttributes<HTMLDivElement> {
+export interface ToastProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "title"> {
   /** @default "neutral" */
   variant?: ToastVariant;
   title?: JSX.Element;

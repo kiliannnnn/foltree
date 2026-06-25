@@ -4,7 +4,13 @@
    Minimal, opinionated reset + global defaults. Sets the body in
    the brand sans, default text color and antialiasing. Keeps the
    canvas neutral so components own their own surfaces.
+   ------------------------------------------------------------
+   Wrapped in `@layer base` so consumer Tailwind utilities (which live in the
+   later `utilities` layer) can override these element defaults — otherwise an
+   unlayered reset outranks every layered utility (mx-auto, text colours, …).
    ============================================================ */
+
+@layer base {
 
 *,
 *::before,
@@ -88,3 +94,5 @@ code, kbd, pre, samp {
   background-clip: content-box;
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--text-subtle); background-clip: content-box; }
+
+}

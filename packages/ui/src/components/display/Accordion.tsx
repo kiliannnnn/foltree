@@ -7,7 +7,7 @@ export interface AccordionItem {
   content: JSX.Element;
 }
 
-export interface AccordionProps extends JSX.HTMLAttributes<HTMLDivElement> {
+export interface AccordionProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
   items: AccordionItem[];
   /** "single" keeps one panel open; "multiple" allows many. @default "single" */
   type?: "single" | "multiple";

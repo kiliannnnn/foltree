@@ -1,6 +1,7 @@
 import { createResource, Show, For } from "solid-js";
 import { getRequestEvent, isServer } from "solid-js/web";
 import { useLocation } from "@solidjs/router";
+import { Alert, Badge, Button, Card, CardHeader, Select } from "@galaxy/ui";
 import type { BillingProduct, BillingSubscriptionResponse } from "types";
 import { getLangFromPathname } from "~/i18n/utils";
 import { MainLayout } from "~/components/MainLayout";
@@ -56,67 +57,57 @@ export function DashboardPage() {
 					{(value) => (
 						<Show
 							when={!value().billingError}
-							fallback={<div class="alert alert-error">{value().billingError}</div>}
+							fallback={<Alert variant="danger">{value().billingError}</Alert>}
 						>
 							<Show
 								when={value().subscription}
 								fallback={
-									<div class="card bg-base-100 shadow-xl">
-										<div class="card-body">
-											<h2 class="card-title">No active subscription</h2>
-											<p>Choose a plan to start a subscription linked to this account.</p>
-											<div class="card-actions">
-												<a class="btn btn-primary" href="/pricing">
-													View plans
-												</a>
-											</div>
-										</div>
-									</div>
+									<Card elevation="lg">
+										<CardHeader title="No active subscription" subtitle="Choose a plan to start a subscription linked to this account." />
+										<div class="mt-2"><Button href="/pricing">View plans</Button></div>
+									</Card>
 								}
 							>
 								{(subscription) => (
 									<div class="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-										<div class="card bg-base-100 shadow-xl">
-											<div class="card-body">
+										<Card elevation="lg">
 												<div class="flex flex-wrap items-start justify-between gap-3">
 													<div>
-														<h2 class="card-title text-2xl">{subscription().productName}</h2>
-														<p class="text-sm opacity-70">{subscription().status.replace("_", " ")}</p>
+														<h2 class="text-2xl font-bold">{subscription().productName}</h2>
+														<p class="text-sm text-muted-foreground">{subscription().status.replace("_", " ")}</p>
 													</div>
-													<span class={`badge badge-lg ${subscription().cancelAtPeriodEnd ? "badge-warning" : "badge-success"}`}>
+													<Badge variant={subscription().cancelAtPeriodEnd ? "warning" : "success"}>
 														{subscription().cancelAtPeriodEnd ? "Cancels at period end" : "Current"}
-													</span>
+													</Badge>
 												</div>
 												<p class="mt-4">
 													Current period ends{" "}
 													{new Intl.DateTimeFormat("en", { dateStyle: "long" }).format(new Date(subscription().currentPeriodEnd))}.
 												</p>
-												<div class="card-actions mt-4">
+												<div class="mt-4 flex flex-wrap gap-3">
 													<form method="post" action="/api/billing/subscription">
 														<input type="hidden" name="action" value="portal" />
-														<button class="btn btn-outline">Invoices and payment methods</button>
+														<Button type="submit" variant="secondary">Invoices and payment methods</Button>
 													</form>
 													{subscription().cancelAtPeriodEnd ? (
 														<form method="post" action="/api/billing/subscription">
 															<input type="hidden" name="action" value="resume" />
-															<button class="btn btn-primary">Resume subscription</button>
+															<Button type="submit">Resume subscription</Button>
 														</form>
 													) : (
 														<form method="post" action="/api/billing/subscription">
 															<input type="hidden" name="action" value="cancel" />
-															<button class="btn btn-error btn-outline">Cancel at period end</button>
+															<Button type="submit" variant="danger">Cancel at period end</Button>
 														</form>
 													)}
 												</div>
-											</div>
-										</div>
+										</Card>
 
-										<div class="card bg-base-100 shadow-xl">
-											<div class="card-body">
-												<h2 class="card-title">Change plan</h2>
+										<Card elevation="lg">
+												<CardHeader title="Change plan" />
 												<form method="post" action="/api/billing/subscription" class="space-y-4">
 													<input type="hidden" name="action" value="change" />
-													<select name="planId" class="select select-bordered w-full" required>
+													<Select name="planId" required>
 														<For each={data()!.plans.filter((plan) => plan.id !== subscription().productId)}>
 															{(plan) => (
 																<option value={plan.id}>
@@ -124,11 +115,10 @@ export function DashboardPage() {
 																</option>
 															)}
 														</For>
-													</select>
-													<button class="btn btn-primary w-full">Change immediately</button>
+													</Select>
+													<Button type="submit" fullWidth>Change immediately</Button>
 												</form>
-											</div>
-										</div>
+										</Card>
 									</div>
 								)}
 							</Show>

@@ -1,5 +1,6 @@
 import { createSignal, For, Show } from "solid-js";
 import { useLocation } from "@solidjs/router";
+import { Badge, Button } from "@galaxy/ui";
 import { getLangFromPathname, useTranslatedPath } from "~/i18n/utils";
 import type { BillingProductView } from "~/lib/billing/types";
 
@@ -28,13 +29,13 @@ export function ProductCard(props: ProductCardProps) {
 
 	return (
 		<article
-			class="group flex h-full flex-col overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+			class="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
 		>
-			<div class="relative aspect-square overflow-hidden bg-base-200">
+			<div class="relative aspect-square overflow-hidden bg-[var(--surface-sunken)]">
 				<Show
 					when={images.length > 0}
 					fallback={
-						<div class="flex h-full items-center justify-center bg-linear-to-br from-primary/10 via-base-200 to-secondary/10 text-base-content/25">
+						<div class="flex h-full items-center justify-center bg-linear-to-br from-[var(--accent-subtle)] via-[var(--surface-sunken)] to-[var(--success-subtle)] text-[var(--text-subtle)]">
 							<svg viewBox="0 0 24 24" class="h-16 w-16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
 								<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z" />
 								<circle cx="9" cy="9" r="1.5" />
@@ -51,20 +52,20 @@ export function ProductCard(props: ProductCardProps) {
 					/>
 				</Show>
 
-				<span class="badge badge-neutral badge-sm absolute left-3 top-3 border-0 bg-base-100/90 text-base-content shadow-sm backdrop-blur">
-					{typeLabel}
+				<span class="absolute left-3 top-3">
+					<Badge>{typeLabel}</Badge>
 				</span>
 
-				{product.featured && <span class="badge badge-primary badge-sm absolute right-3 top-3 shadow-sm">{copy.featured}</span>}
+				{product.featured && <span class="absolute right-3 top-3"><Badge variant="success">{copy.featured}</Badge></span>}
 			</div>
 
 			{images.length > 1 && (
-				<div class="flex gap-1.5 border-b border-base-300 px-3 py-2" aria-label={`${product.name} ${copy.images}`}>
+				<div class="flex gap-1.5 border-b border-[var(--border)] px-3 py-2" aria-label={`${product.name} ${copy.images}`}>
 					<For each={images}>
 						{(image, index) => (
 							<button
 								type="button"
-								class={`h-9 w-9 overflow-hidden rounded-lg border bg-base-200 transition hover:border-primary ${index() === activeImageIndex() ? "border-primary" : "border-base-300"}`}
+								class={`h-9 w-9 overflow-hidden rounded-lg border bg-[var(--surface-sunken)] transition hover:border-[var(--accent)] ${index() === activeImageIndex() ? "border-[var(--accent)]" : "border-[var(--border)]"}`}
 								onClick={() => setActiveImageIndex(index())}
 								aria-label={`${copy.showImage} ${index() + 1}: ${product.name}`}
 							>
@@ -77,11 +78,11 @@ export function ProductCard(props: ProductCardProps) {
 
 			<div class="flex flex-1 flex-col p-4">
 				<div class="flex items-start justify-between gap-3">
-					<h2 class="line-clamp-2 text-base font-bold leading-snug text-base-content">{product.name}</h2>
-					<p class="shrink-0 text-base font-black text-base-content">{product.priceLabel}</p>
+					<h2 class="line-clamp-2 text-base font-bold leading-snug text-[var(--text)]">{product.name}</h2>
+					<p class="shrink-0 text-base font-black text-[var(--text)]">{product.priceLabel}</p>
 				</div>
 
-				<p class="mt-2 line-clamp-2 min-h-10 text-xs leading-5 text-base-content/60">{product.description ?? copy.fallback}</p>
+				<p class="mt-2 line-clamp-2 min-h-10 text-xs leading-5 text-[var(--text-muted)]">{product.description ?? copy.fallback}</p>
 
 				<form method="get" action="/api/billing/checkout" class="mt-auto pt-4">
 					<input type="hidden" name="metadata" value={metadataValue} />
@@ -90,9 +91,9 @@ export function ProductCard(props: ProductCardProps) {
 						<input type="hidden" name="products" value={productId} />
 					))}
 					{product.seatBased && <input type="hidden" name="seats" value="1" />}
-					<button type="submit" class="btn btn-primary btn-sm w-full">
+					<Button type="submit" size="sm" fullWidth>
 						{typeof product.metadata.cta === "string" ? product.ctaLabel : copy.buy}
-					</button>
+					</Button>
 				</form>
 			</div>
 		</article>

@@ -130,7 +130,7 @@ Top-level layout (relevant parts):
   - server/   — Fastify API (TypeScript)
   - terminal/ — Rust CLI template with update/uninstall lifecycle commands
 - packages/
-  - components/ — shared UI components
+  - ui/         — Solid design system package (`@galaxy/ui`)
   - core/       — shared utilities and logic
   - types/      — shared TypeScript types
 - scripts/     — helper scripts used by root npm scripts (see below)
@@ -173,7 +173,7 @@ Examples and commonly used scripts:
   - `npm run build:all` — build Chromium, Firefox, Edge, and Safari targets
   - `npm run zip:*` — create store-ready archives for a target
 
-- packages/components, packages/core, packages/types
+- packages/ui, packages/core, packages/types
   - `npm run build` — build or compile the package
   - `npm run build:watch` (when present) — start watch mode
 
@@ -321,7 +321,7 @@ live in `assets/favicon-settings.json`.
 ### 4) generate-component-icons.js (alias: `npm run icons:components`)
 
 What it does
-- Walks `packages/components/src/icons` and generates an `index.ts` manifest and, optionally, TSX icon components extracted from SVGs.
+- Walks `packages/ui/src/icons` and generates an `index.ts` manifest and, optionally, TSX icon components extracted from SVGs.
 
 Usage & flags
 - Basic: `node scripts/generate-component-icons.js` or `npm run icons:components`
@@ -425,7 +425,7 @@ node scripts/scan-translations.js --translations apps/heavy/src/i18n --src apps 
 
 - Keep commits small and focused; run `npm run build` locally for changes touching multiple packages.
 - When changing UI component classes, run `npm run generate:classes` to update `packages/core/classes.html` if needed for Tailwind extraction.
-- For UI icons, add SVGs under `packages/components/src/icons/svg` (or follow existing folder conventions) and run `npm run icons:components`.
+- For UI icons, add SVGs under `packages/ui/src/icons/svg` (or follow existing folder conventions) and run `npm run icons:components`.
 - If you update translations, run `node scripts/scan-translations.js` to inspect unused/missing keys.
 
 ---

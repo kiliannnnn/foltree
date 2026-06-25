@@ -1,6 +1,8 @@
 import { useLocation } from "@solidjs/router";
+import { Button } from "@galaxy/ui";
 import { languages } from "~/i18n/ui";
 import { getLangFromPathname, getRouteFromPathname, useTranslatedPath } from "~/i18n/utils";
+import { MENU, MENU_ITEM, POPOVER } from "~/lib/styles";
 import { Icon } from "./Icon";
 
 export interface LangProps {
@@ -24,23 +26,23 @@ export function Lang(props: LangProps) {
 	const flagName = (locale: string) => `flags/flag_${locale}`;
 
 	return (
-		<div class={`dropdown relative z-[110] ${props.dropdown ?? "dropdown-top sm:dropdown-bottom dropdown-start sm:dropdown-end"}`}>
-			<button
-				tabindex={0}
+		<div class="group relative z-[110]">
+			<Button
+				variant="ghost"
+				size="sm"
 				role="button"
 				aria-haspopup="menu"
 				aria-label={"Language: " + currentLabel}
-				class="btn btn-ghost text-xs px-2 py-1 sm:px-3 sm:py-2 flex items-center gap-2"
+				iconLeft={<Icon name={flagName(lang)} class="w-5 h-5 sm:w-6 sm:h-6" />}
 			>
-				<Icon name={flagName(lang)} class="w-5 h-5 sm:w-6 sm:h-6" />
 				<span class="hidden lg:inline">{currentLabel}</span>
-			</button>
-			<ul tabindex={0} class="menu dropdown-content z-[120] w-36 rounded-box bg-base-100 p-1 text-xs shadow sm:w-52 sm:p-2">
+			</Button>
+			<ul tabindex={0} class={`${POPOVER} ${MENU} hidden group-focus-within:block ${props.dropdown === "dropdown-right" ? "left-full top-0 ml-2" : "right-0 top-full mt-2"}`}>
 				{languageEntries
 					.filter((entry) => !entry.isCurrent)
 					.map(({ locale, label, path }) => (
 						<li>
-							<a href={path} class="flex items-center gap-2">
+							<a href={path} class={MENU_ITEM}>
 								<Icon name={flagName(locale)} class="w-5 h-5 sm:w-6 sm:h-6" />
 								<span>{label}</span>
 							</a>

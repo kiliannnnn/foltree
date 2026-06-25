@@ -8,14 +8,19 @@ const messages = {
   ja: { 401: '続行するにはサインインしてください。', 403: 'このページにアクセスできません。', 404: 'ページが見つかりません。', 500: 'このページを表示できませんでした。', 503: 'サービスは一時的に利用できません。', maintenance: 'メンテナンス中です。' },
 } as const;
 
-export default function ErrorPage(props: { status?: string }) {
+export default function ErrorPage(props: any) {
   const params = useParams();
   const status = () => props.status ?? params.status ?? '500';
   const message = () => messages[currentLocale()][status() as keyof typeof messages.en] ?? messages[currentLocale()][500];
   return <div class="flex min-h-[70vh] items-center justify-center px-4 text-center">
-    <div><p class="text-7xl font-black text-primary">{status() === 'maintenance' ? '503' : status()}</p>
+    <div><p class="text-7xl font-black text-[var(--accent)]">{status() === 'maintenance' ? '503' : status()}</p>
       <h1 class="mt-4 text-2xl font-bold">{message()}</h1>
-      <a href="/" class="btn btn-primary mt-6">Home</a>
+      <a
+        href="/"
+        class="mt-6 inline-flex h-[var(--control-height-md)] items-center justify-center rounded-md border border-transparent bg-[var(--accent)] px-3.5 text-base font-medium leading-none text-[var(--accent-fg)] shadow-[var(--shadow-xs)] transition-colors hover:bg-[var(--accent-hover)] focus-visible:shadow-[var(--ring-focus)]"
+      >
+        Home
+      </a>
     </div>
   </div>;
 }

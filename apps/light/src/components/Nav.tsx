@@ -2,6 +2,7 @@ import { useLocation } from "@solidjs/router";
 import { resolveIconName } from "core";
 import { getLangFromPathname, useTranslations, useTranslationsRoute } from "~/i18n/utils";
 import { getNavLinks } from "~/lib/links";
+import { MENU, MENU_ITEM } from "~/lib/styles";
 import { Icon } from "./Icon";
 
 export interface NavProps {
@@ -24,13 +25,7 @@ export function Nav(props: NavProps) {
 	const links = getNavLinks(lang, t as any, tRoute as any);
 
 	return (
-		<ul
-			class={
-				orientation === "vertical"
-					? "menu p-0 bg-base-100 items-center"
-					: "menu px-1 lg:menu-horizontal sm:dropdown-content sm:bg-base-100 sm:rounded-box sm:z-1 sm:mt-3 w-52 lg:w-auto sm:p-2 sm:shadow bg-base-100"
-			}
-		>
+		<ul class={orientation === "vertical" ? `${MENU} items-center` : `${MENU} w-52 lg:w-auto lg:flex-row lg:items-center`}>
 			{links.map(({ href, label, icon }) => {
 				const isActive = href === location.pathname;
 				const iconName = resolveIconName(icon, isActive);
@@ -39,8 +34,9 @@ export function Nav(props: NavProps) {
 						<a
 							href={href}
 							aria-label={label}
-							data-tip={label}
-							class={`flex items-center justify-center gap-2 w-auto ${tooltip ? "tooltip tooltip-right" : ""}`}
+							title={tooltip ? label : undefined}
+							data-active={isActive}
+							class={`${MENU_ITEM} justify-center`}
 						>
 							<Icon name={iconName} class={iconClass} />
 							<span class={labelClass}>{label}</span>

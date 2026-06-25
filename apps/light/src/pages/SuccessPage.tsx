@@ -1,4 +1,5 @@
 import { createResource, Show } from "solid-js";
+import { Button } from "@galaxy/ui";
 import { useLocation } from "@solidjs/router";
 import { getLangFromPathname, useTranslatedPath } from "~/i18n/utils";
 import { isServer } from "solid-js/web";
@@ -119,7 +120,7 @@ export function SuccessPage() {
 		<BaseLayout title={copy.pageTitle} description={copy.pageDescription}>
 			<Show
 				when={!purchase.loading}
-				fallback={<section class="relative isolate flex min-h-screen flex-col items-center justify-center bg-base-200" />}
+				fallback={<section class="relative isolate flex min-h-screen flex-col items-center justify-center bg-[var(--surface-sunken)]" />}
 			>
 				{(() => {
 					const summary = purchase();
@@ -136,71 +137,71 @@ export function SuccessPage() {
 						: null;
 
 					return (
-						<section class="relative isolate flex min-h-screen flex-col items-center justify-center overflow-hidden bg-base-200 px-4 py-14 text-base-content sm:px-6 sm:py-16">
+						<section class="relative isolate flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[var(--surface-sunken)] px-4 py-14 text-[var(--text)] sm:px-6 sm:py-16">
 							<div class="absolute inset-0 opacity-40" aria-hidden="true">
-								<div class="absolute inset-y-0 left-1/2 w-160 -translate-x-1/2 rounded-full bg-linear-to-r from-success/70 via-primary/60 to-accent/50 blur-3xl" />
-								<div class="absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-success/30 blur-3xl" />
+								<div class="absolute inset-y-0 left-1/2 w-160 -translate-x-1/2 rounded-full bg-linear-to-r from-[var(--success)] via-[var(--accent)] to-[var(--warning)] blur-3xl" />
+								<div class="absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-[var(--success-subtle)] blur-3xl" />
 							</div>
 
-							<div class="relative z-10 w-full max-w-3xl rounded-3xl border border-base-300 bg-base-100/80 p-6 shadow-2xl backdrop-blur sm:p-8">
+							<div class="relative z-10 w-full max-w-3xl rounded-3xl border border-[var(--border)] bg-[var(--surface)]/80 p-6 shadow-2xl backdrop-blur sm:p-8">
 								<div class="flex min-h-112 flex-col gap-4 sm:gap-6">
-									<div class="flex items-start justify-between text-[11px] font-semibold uppercase tracking-[0.3em] text-success/80 sm:text-xs sm:tracking-[0.35em]">
+									<div class="flex items-start justify-between text-[11px] font-semibold uppercase tracking-[0.3em] text-[var(--success)] sm:text-xs sm:tracking-[0.35em]">
 										<span>Astronomia</span>
 										<Theme />
 									</div>
 
 									<div class="flex flex-1 flex-col items-center justify-center gap-6 py-6 text-center">
-										<div class="flex h-24 w-24 items-center justify-center rounded-full border border-success/30 bg-success/10 shadow-xl shadow-success/20 sm:h-28 sm:w-28">
-											<svg viewBox="0 0 24 24" class="h-12 w-12 text-success sm:h-14 sm:w-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<div class="flex h-24 w-24 items-center justify-center rounded-full border border-[var(--success)]/30 bg-[var(--success-subtle)] shadow-xl sm:h-28 sm:w-28">
+											<svg viewBox="0 0 24 24" class="h-12 w-12 text-[var(--success)] sm:h-14 sm:w-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 												<path d="m5 12 4 4L19 6" />
 											</svg>
 										</div>
 
 										<div class="max-w-xl">
-											<p class="text-xs font-bold uppercase tracking-[0.35em] text-success">{summary ? eyebrow : copy.success}</p>
-											<h1 class="mt-3 text-3xl font-black tracking-tight text-base-content sm:text-4xl">{title}</h1>
-											<p class="mt-4 text-base leading-7 text-base-content/75 sm:text-lg">{message}</p>
+											<p class="text-xs font-bold uppercase tracking-[0.35em] text-[var(--success)]">{summary ? eyebrow : copy.success}</p>
+											<h1 class="mt-3 text-3xl font-black tracking-tight text-[var(--text)] sm:text-4xl">{title}</h1>
+											<p class="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">{message}</p>
 										</div>
 
 										<Show
 											when={summary}
 											fallback={
 												<div class="grid w-full max-w-xl gap-3 text-left sm:grid-cols-2">
-													<div class="rounded-2xl border border-base-300 bg-base-200/60 p-4">
+													<div class="rounded-2xl border border-[var(--border)] bg-[var(--surface-sunken)] p-4">
 														<p class="font-semibold">{copy.inbox}</p>
-														<p class="mt-1 text-sm leading-5 text-base-content/65">{copy.orderDetails}</p>
+														<p class="mt-1 text-sm leading-5 text-muted-foreground">{copy.orderDetails}</p>
 													</div>
-													<div class="rounded-2xl border border-base-300 bg-base-200/60 p-4">
+													<div class="rounded-2xl border border-[var(--border)] bg-[var(--surface-sunken)] p-4">
 														<p class="font-semibold">{copy.manage}</p>
-														<p class="mt-1 text-sm leading-5 text-base-content/65">{copy.manageText}</p>
+														<p class="mt-1 text-sm leading-5 text-muted-foreground">{copy.manageText}</p>
 													</div>
 												</div>
 											}
 										>
 											<div class="grid w-full max-w-xl gap-3 text-left sm:grid-cols-2">
-												<div class="rounded-2xl border border-base-300 bg-base-200/60 p-4">
-													<p class="text-xs font-semibold uppercase tracking-wider text-base-content/50">{copy.purchase}</p>
+												<div class="rounded-2xl border border-[var(--border)] bg-[var(--surface-sunken)] p-4">
+													<p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-subtle)]">{copy.purchase}</p>
 													<p class="mt-1 font-semibold">{summary?.productName}</p>
-													{totalLabel && <p class="mt-1 text-sm text-base-content/65">{totalLabel}</p>}
+													{totalLabel && <p class="mt-1 text-sm text-muted-foreground">{totalLabel}</p>}
 												</div>
-												<div class="rounded-2xl border border-base-300 bg-base-200/60 p-4">
-													<p class="text-xs font-semibold uppercase tracking-wider text-base-content/50">
+												<div class="rounded-2xl border border-[var(--border)] bg-[var(--surface-sunken)] p-4">
+													<p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-subtle)]">
 														{trialEndLabel ? copy.trial : copy.confirmation}
 													</p>
 													<p class="mt-1 font-semibold">{trialEndLabel ? copy.freeUntil(trialEndLabel) : copy.inbox}</p>
-													<p class="mt-1 text-sm text-base-content/65">{copy.receipt}</p>
+													<p class="mt-1 text-sm text-muted-foreground">{copy.receipt}</p>
 												</div>
 											</div>
 										</Show>
 									</div>
 
 									<div class="flex flex-wrap items-center justify-center gap-3 pt-4 sm:gap-4">
-										<a href={routeHref(primaryRoute)} class="btn btn-success px-6 text-base font-semibold sm:px-8">
+										<Button href={routeHref(primaryRoute)} size="lg" class="font-semibold">
 											{primaryLabel}
-										</a>
-										<a href={routeHref(secondaryRoute)} class="btn btn-ghost px-6 text-base font-semibold sm:px-8">
+											</Button>
+										<Button href={routeHref(secondaryRoute)} variant="secondary" size="lg" class="font-semibold">
 											{secondaryLabel}
-										</a>
+											</Button>
 									</div>
 								</div>
 							</div>

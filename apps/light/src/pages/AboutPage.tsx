@@ -1,6 +1,7 @@
 import { createResource, Show } from "solid-js";
 import { useLocation } from "@solidjs/router";
 import { getLangFromPathname } from "~/i18n/utils";
+import { LINK_MUTED } from "~/lib/styles";
 import { Icon } from "~/components/Icon";
 import { MainLayout } from "~/components/MainLayout";
 import { TipCard } from "~/components/billing/TipCard";
@@ -47,11 +48,11 @@ export function AboutPage() {
 			<section class="container mx-auto px-6 py-20">
 				<div class="max-w-4xl mx-auto">
 					<h1 class="text-3xl sm:text-4xl font-bold mb-4">{copy.heading}</h1>
-					<p class="text-lg text-muted-foreground mb-6">{copy.bio}</p>
+					<p class="mb-6 text-lg text-muted-foreground">{copy.bio}</p>
 
 					<div class="flex gap-4">
 						{getSocialLinks().map((s) => (
-							<a class="link link-hover" href={s.href} aria-label={s.label}>
+							<a class={LINK_MUTED} href={s.href} aria-label={s.label}>
 								<Icon name={s.icon} class="w-5 h-5 inline mr-2" />
 								{s.label}
 							</a>

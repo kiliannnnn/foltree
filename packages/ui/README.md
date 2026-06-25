@@ -9,8 +9,24 @@ Galaxy is intended to eventually replace third-party UI libraries (e.g. daisyUI)
 > - **Observatory** *(default · light · charted)* — warm chart paper, ink-navy and a sodium-amber signal, set in **Space Grotesk + JetBrains Mono** over a hairline coordinate grid. Crisp, near-square corners. The everyday product face.
 > - **Deep Field** *(dark · luminous · cosmic)* — near-black canvas where color behaves like *light*: violet→cyan glows on focus, live and active states only. **Sora + DM Mono**, soft capsules. (Aliased to the legacy `data-theme="dark"` / `.dark` selectors, so it is also the dark mode.)
 > - **Almanac** *(warm · editorial · ink)* — cream almanac paper, 2px ink borders and a printed-not-rendered vermillion, with a **Newsreader** serif display over **Archivo** labels and hard letterpress shadows. The contrarian anti-tech take.
->
-> **Sources:** authored from a written brief only — no codebase, Figma file or existing brand assets were provided. If you have an existing repo or Figma library, share it and the tokens/components here can be reconciled against it.
+
+## Monorepo usage
+
+The package is wired as the `@galaxy/ui` workspace and is structured for later npm publication under that name.
+
+Import the stylesheet once at the app root:
+
+```ts
+import "@galaxy/ui/styles.css";
+```
+
+Import Solid components from the package root:
+
+```tsx
+import { Button, Card } from "@galaxy/ui";
+```
+
+Theme selection is controlled on the document root. Observatory is the default theme, Deep Field is selected with `data-theme="deep-field"` and is also aliased by legacy `data-theme="dark"` / `.dark`, and Almanac is selected with `data-theme="almanac"`.
 
 ## Core principles
 Beautiful by default · Consistent across products · Flexible and themeable · Accessible and inclusive · Fast to implement · Easy to maintain · Suitable for both professional software and creative websites.
@@ -115,25 +131,9 @@ Components are self-contained React primitives styled exclusively through CSS va
 
 **`tokens/`** — `fonts.css` (loads all three type pairings), `colors.css` (the three theme scopes), `typography.css` (theme-scoped families + shared scale), `spacing.css`, `radius.css` (theme-scoped), `shadows.css` (theme-scoped), `motion.css`, `base.css` (reset, display-font headings, per-theme canvas texture).
 
-**`assets/`** — `galaxy-mark.svg` (logo tile), `galaxy-glyph.svg` (currentColor glyph).
-
-**`guidelines/`** — foundation specimen cards (Themes, Type, Colors, Spacing, Brand) rendered in the Design System tab. The **Theme switcher** card (`theme-playground.html`) is a live demo of all three identities reskinning the real components.
-
 **`components/`** — reusable primitives, grouped:
 - `forms/` — Button, IconButton, Input, Textarea, Select, Checkbox, Radio, Switch, Slider, Combobox, ChipInput
 - `display/` — Card (+ CardHeader), Badge, Tag, Avatar, Table, Stat, Accordion
 - `feedback/` — Alert, Toast, Tooltip, Spinner, Skeleton, EmptyState, Progress, Banner
 - `navigation/` — Tabs, Dropdown, Dialog, Drawer, Breadcrumbs, Pagination, Stepper, Menubar
 - `overlay/` — Popover, CommandPalette, DatePicker
-
-**`ui_kits/`** — full product recreations (live demos in the Design System tab):
-- `console/` — interactive SaaS app (login → dashboard → settings). `index.html` runs it.
-- `marketing/` — full landing page (hero → pricing → CTA). `index.html` runs it.
-
-**`templates/`** — starting points consuming projects can copy (each loads the system via its sibling `ds-base.js`):
-- `marketing-landing/` — the marketing landing page as a Design Component (`MarketingLanding.dc.html` + `landing.jsx`).
-- `saas-console/` — the interactive console as a Design Component (`SaasConsole.dc.html` + `app.jsx`).
-
-**`_solid/`** — a 1:1 **SolidJS** port of every component (`.tsx`, typed props, idiomatic signals), for production Solid/Tauri apps. Source only — the leading underscore keeps it out of the design-system compile (so it doesn't collide with the React components); it is not loaded by the preview. Same prop contracts, same tokens; see `_solid/README.md` for the port conventions.
-
-Each component directory has `<Name>.jsx`, `<Name>.d.ts`, `<Name>.prompt.md`, and a `*.card.html` specimen. The compiler bundles all components into `window.GalaxyDesignSystem_<namespace>` — run the design-system check to get the exact namespace before mounting in raw HTML.

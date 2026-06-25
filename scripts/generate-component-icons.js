@@ -2,8 +2,8 @@ import { promises as fs } from 'fs';
 import * as fsSync from 'fs';
 import path from 'path';
 
-const ICONS_BASE = path.resolve(process.cwd(), 'packages/components/src/icons');
-const SRC = path.resolve(process.cwd(), 'packages/components/src/icons');
+const ICONS_BASE = path.resolve(process.cwd(), 'packages/ui/src/icons');
+const SRC = path.resolve(process.cwd(), 'packages/ui/src/icons');
 const SVG_SRC_DIR = path.join(ICONS_BASE, 'svg');
 const TSX_DIR_DEFAULT = path.join(ICONS_BASE, 'tsx');
 const TARGET_DIR = ICONS_BASE;

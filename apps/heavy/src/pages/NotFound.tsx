@@ -4,8 +4,8 @@ import { t } from "../i18n";
 const NotFound: Component = () => {
   return (
     <div class="px-4 py-6">
-      <h1 class="text-2xl font-bold mb-4">{t('notfound.title')}</h1>
-      <p class="text-base-content/60">{t('notfound.message')}</p>
+      <h1 class="mb-4 text-2xl font-bold">{t('notfound.title')}</h1>
+      <p class="text-[var(--text-muted)]">{t('notfound.message')}</p>
     </div>
   );
 };

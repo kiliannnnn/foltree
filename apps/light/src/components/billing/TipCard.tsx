@@ -1,4 +1,5 @@
 import { useLocation } from "@solidjs/router";
+import { Button } from "@galaxy/ui";
 import { getLangFromPathname, useTranslatedPath } from "~/i18n/utils";
 import type { BillingProductView } from "~/lib/billing/types";
 
@@ -67,15 +68,15 @@ export function TipCard(props: TipCardProps) {
 			.find((part) => part.type === "currency")?.value ?? currency;
 
 	return (
-		<aside id="support" class="scroll-mt-8 overflow-hidden rounded-3xl border border-primary/25 bg-base-100 shadow-xl shadow-primary/10">
+		<aside id="support" class="scroll-mt-8 overflow-hidden rounded-3xl border border-[var(--accent-border)] bg-[var(--surface)] shadow-xl">
 			<div class="grid lg:grid-cols-[1fr_0.8fr]">
 				<div class="relative overflow-hidden p-6 sm:p-8">
-					<div class="absolute -left-16 -top-16 h-48 w-48 rounded-full bg-primary/10 blur-3xl" aria-hidden="true" />
+					<div class="absolute -left-16 -top-16 h-48 w-48 rounded-full bg-[var(--accent-subtle)] blur-3xl" aria-hidden="true" />
 					<div class="relative">
-						<p class="text-xs font-bold uppercase tracking-[0.28em] text-primary">{copy.eyebrow}</p>
+						<p class="text-xs font-bold uppercase tracking-[0.28em] text-[var(--accent)]">{copy.eyebrow}</p>
 						<h2 class="mt-3 text-2xl font-black tracking-tight sm:text-3xl">{copy.title}</h2>
-						<p class="mt-3 max-w-xl leading-7 text-base-content/70">{copy.message}</p>
-						<p class="mt-4 text-sm text-base-content/55">
+						<p class="mt-3 max-w-xl leading-7 text-[var(--text-muted)]">{copy.message}</p>
+						<p class="mt-4 text-sm text-[var(--text-subtle)]">
 							{copy.optional} {currencySymbol}{minimumAmount}.
 						</p>
 					</div>
@@ -84,32 +85,27 @@ export function TipCard(props: TipCardProps) {
 				<form
 					method="get"
 					action="/api/billing/checkout"
-					class="flex flex-col justify-center border-t border-base-300 bg-base-200/55 p-6 sm:p-8 lg:border-l lg:border-t-0"
+					class="flex flex-col justify-center border-t border-[var(--border)] bg-[var(--surface-sunken)] p-6 sm:p-8 lg:border-l lg:border-t-0"
 				>
 					<input type="hidden" name="products" value={product.id} />
 					<input type="hidden" name="metadata" value='{"surface":"tip"}' />
 					<input type="hidden" name="successUrl" value={translatePath("success", lang)} />
-					<label for="tip-amount" class="text-sm font-semibold">
-						{copy.amount}
-					</label>
-					<label class="input input-bordered mt-2 flex items-center gap-2 bg-base-100">
-						<span class="font-semibold text-base-content/55">{currencySymbol}</span>
-						<input
-							id="tip-amount"
-							name="amount"
-							type="number"
-							min={minimumAmount}
-							max={maximumAmount}
-							step="0.01"
-							value={presetAmount}
-							required
-							class="min-w-0 grow"
-						/>
-					</label>
-					<button type="submit" class="btn btn-primary mt-4">
+					<Input
+						id="tip-amount"
+						name="amount"
+						type="number"
+						label={copy.amount}
+						leading={<span class="font-semibold text-[var(--text-subtle)]">{currencySymbol}</span>}
+						min={minimumAmount}
+						max={maximumAmount}
+						step="0.01"
+						value={presetAmount}
+						required
+					/>
+					<Button type="submit" class="mt-4">
 						{copy.button}
-					</button>
-					<p class="mt-3 text-center text-xs text-base-content/50">
+					</Button>
+					<p class="mt-3 text-center text-xs text-[var(--text-subtle)]">
 						{copy.secure} {product.priceCurrency ? "Polar" : copy.provider}.
 					</p>
 				</form>

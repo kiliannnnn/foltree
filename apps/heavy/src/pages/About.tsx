@@ -1,5 +1,5 @@
 import { Component, Show, createResource, createSignal } from "solid-js";
-import { Card, CardBody, CardTitle, Avatar, Button } from "components";
+import { Avatar, Alert, Button, Card, Input } from "@galaxy/ui";
 import { t } from "../i18n";
 import { createTipCheckout, getBillingProducts } from "../lib/billing";
 import { openBillingUrl } from "../lib/openBilling";
@@ -8,6 +8,7 @@ export const About: Component = () => {
   const [tips] = createResource(() => getBillingProducts("tip"));
   const [amount, setAmount] = createSignal(5);
   const [tipError, setTipError] = createSignal("");
+
   const tip = async () => {
     const product = tips()?.products[0];
     if (!product) return;
@@ -22,72 +23,74 @@ export const About: Component = () => {
       setTipError(error instanceof Error ? error.message : "Unable to create tip checkout.");
     }
   };
+
   return (
     <div class="px-4 py-6">
-      <h1 class="text-2xl font-bold mb-4">{t('about.title')}</h1>
+      <h1 class="mb-4 text-2xl font-bold">{t("about.title")}</h1>
 
       <div class="grid gap-4 md:grid-cols-3">
-        <Card class="bg-base-100 shadow col-span-1">
-          <CardBody class="items-center text-center">
-            <Avatar class="w-24 h-24 mb-3" />
-            <h2 class="text-lg font-semibold">{t('about.card.name')}</h2>
-            <p class="text-sm text-base-content/70 mt-2">{t('about.card.description')}</p>
-
-            <Button class="btn-sm btn-primary mt-4">{t('about.card.getStarted')}</Button>
-          </CardBody>
+        <Card class="col-span-1">
+          <div class="flex flex-col items-center text-center">
+            <Avatar name="Galaxy" size="xl" />
+            <h2 class="mt-3 text-lg font-semibold">{t("about.card.name")}</h2>
+            <p class="mt-2 text-sm text-[var(--text-muted)]">{t("about.card.description")}</p>
+            <Button class="mt-4" size="sm">{t("about.card.getStarted")}</Button>
+          </div>
         </Card>
 
-        <div class="md:col-span-2 grid gap-4">
-          <Card class="bg-base-100 shadow">
-            <CardBody>
-              <CardTitle>{t('about.mission.title')}</CardTitle>
-              <p class="text-base-content/70">{t('about.mission.description')}</p>
-            </CardBody>
+        <div class="grid gap-4 md:col-span-2">
+          <Card>
+            <h2 class="text-lg font-semibold">{t("about.mission.title")}</h2>
+            <p class="mt-2 text-[var(--text-muted)]">{t("about.mission.description")}</p>
           </Card>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Card class="bg-base-100 shadow">
-              <CardBody>
-                <CardTitle>{t('about.features.title')}</CardTitle>
-                <ul class="mt-2 space-y-2 text-sm text-base-content/70">
-                  <li>• {t('about.features.items.1')}</li>
-                  <li>• {t('about.features.items.2')}</li>
-                  <li>• {t('about.features.items.3')}</li>
-                </ul>
-              </CardBody>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <Card>
+              <h2 class="text-lg font-semibold">{t("about.features.title")}</h2>
+              <ul class="mt-2 space-y-2 text-sm text-[var(--text-muted)]">
+                <li>• {t("about.features.items.1")}</li>
+                <li>• {t("about.features.items.2")}</li>
+                <li>• {t("about.features.items.3")}</li>
+              </ul>
             </Card>
 
-            <Card class="bg-base-100 shadow">
-              <CardBody>
-                <CardTitle>{t('about.contributors.title')}</CardTitle>
-                <div class="flex items-center gap-2 mt-2">
-                  <Avatar class="w-8 h-8" />
-                  <Avatar class="w-8 h-8" />
-                  <Avatar class="w-8 h-8" />
-                  <span class="text-sm text-base-content/70">{t('about.contributors.andYou')}</span>
-                </div>
-              </CardBody>
+            <Card>
+              <h2 class="text-lg font-semibold">{t("about.contributors.title")}</h2>
+              <div class="mt-3 flex items-center gap-2">
+                <Avatar name="A" size="sm" />
+                <Avatar name="B" size="sm" />
+                <Avatar name="C" size="sm" />
+                <span class="text-sm text-[var(--text-muted)]">{t("about.contributors.andYou")}</span>
+              </div>
             </Card>
           </div>
         </div>
       </div>
-      <Show when={tips()?.products[0]}>{(product) =>
-        <Card class="mt-4 bg-base-100 shadow">
-          <CardBody>
-            <CardTitle>Support Galaxy</CardTitle>
-            <p class="text-base-content/70">Leave an optional anonymous tip through secure checkout.</p>
-            <div class="mt-3 flex flex-wrap items-end gap-3">
-              <label class="form-control"><span class="label-text">Amount ({product().priceCurrency ?? "EUR"})</span>
-                <input class="input input-bordered" type="number"
-                  min={(product().customPrice?.minimumAmount ?? 100) / 100}
-                  max={product().customPrice?.maximumAmount ? product().customPrice!.maximumAmount! / 100 : undefined}
-                  step="0.01" value={amount()} onInput={(event) => setAmount(event.currentTarget.valueAsNumber)} />
-              </label>
-              <button class="btn btn-primary" onClick={tip}>Leave a tip</button>
+
+      <Show when={tips()?.products[0]}>
+        {(product) => (
+          <Card class="mt-4">
+            <h2 class="text-lg font-semibold">Support Galaxy</h2>
+            <p class="mt-2 text-[var(--text-muted)]">Leave an optional anonymous tip through secure checkout.</p>
+            <div class="mt-4 flex flex-wrap items-end gap-3">
+              <Input
+                type="number"
+                label={`Amount (${product().priceCurrency ?? "EUR"})`}
+                min={(product().customPrice?.minimumAmount ?? 100) / 100}
+                max={product().customPrice?.maximumAmount ? product().customPrice!.maximumAmount! / 100 : undefined}
+                step="0.01"
+                value={amount()}
+                onInput={(event) => setAmount(event.currentTarget.valueAsNumber)}
+              />
+              <Button onClick={tip}>Leave a tip</Button>
             </div>
-            <Show when={tipError()}><div class="alert alert-error mt-3">{tipError()}</div></Show>
-          </CardBody>
-        </Card>}
+            <Show when={tipError()}>
+              <div class="mt-3">
+                <Alert variant="danger">{tipError()}</Alert>
+              </div>
+            </Show>
+          </Card>
+        )}
       </Show>
     </div>
   );

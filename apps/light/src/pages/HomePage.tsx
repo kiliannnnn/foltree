@@ -1,4 +1,5 @@
 import { useLocation } from "@solidjs/router";
+import { Button } from "@galaxy/ui";
 import { getLangFromPathname, getRelativeLocaleUrl, useTranslationsRoute } from "~/i18n/utils";
 import { getLocals } from "~/lib/locals";
 import { Icon } from "~/components/Icon";
@@ -49,17 +50,17 @@ export function HomePage() {
 		<MainLayout title={copy.title} user={user} isAdmin={isAdmin}>
 			<section class="flex-1 flex items-center justify-center">
 				<div class="max-w-3xl text-center px-6 py-20">
-					<Icon name="astronomia" class="w-16 h-16 mx-auto mb-4" />
+					<Icon name="astronomia" class="w-16 h-16 mx-auto mb-6" />
 					<h1 class="text-4xl sm:text-5xl font-extrabold leading-tight mb-4">{copy.heading}</h1>
-					<p class="text-lg text-muted-foreground mb-8">{copy.description}</p>
+					<p class="text-lg text-muted-foreground mb-8 mx-auto max-w-2xl">{copy.description}</p>
 
-					<div class="flex flex-wrap justify-center gap-4">
-						<a class="btn btn-primary" href={getRelativeLocaleUrl(lang, tRoute("about"))}>
+					<div class="flex flex-wrap justify-center gap-3">
+						<Button href={getRelativeLocaleUrl(lang, tRoute("about"))} size="lg">
 							{copy.about}
-						</a>
-						<a class="btn btn-ghost" href={getRelativeLocaleUrl(lang, tRoute("signup"))}>
+						</Button>
+						<Button href={getRelativeLocaleUrl(lang, tRoute("signup"))} variant="secondary" size="lg">
 							{copy.getStarted}
-						</a>
+						</Button>
 					</div>
 				</div>
 			</section>

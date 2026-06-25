@@ -2,7 +2,7 @@ import { mergeProps, splitProps, Show, type JSX } from "solid-js";
 
 export type AlertVariant = "info" | "success" | "warning" | "danger";
 
-export interface AlertProps extends JSX.HTMLAttributes<HTMLDivElement> {
+export interface AlertProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "title"> {
   /** @default "info" */
   variant?: AlertVariant;
   title?: JSX.Element;

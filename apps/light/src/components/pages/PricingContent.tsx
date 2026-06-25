@@ -3,6 +3,7 @@ import { useLocation } from "@solidjs/router";
 import { getLangFromPathname, useTranslatedPath } from "~/i18n/utils";
 import { fetchBillingProducts } from "~/lib/billing/client";
 import type { BillingProductView } from "~/lib/billing/types";
+import { PANEL_DASHED } from "~/lib/styles";
 import { CheckoutCard } from "~/components/billing/CheckoutCard";
 
 const copyByLang = {
@@ -171,15 +172,15 @@ export function PricingContent() {
 				<div class="mx-auto max-w-3xl text-center">
 					<p class="text-sm font-bold uppercase tracking-[0.3em] text-primary">{copy.title}</p>
 					<h1 class="mt-4 text-4xl font-black tracking-tight sm:text-6xl">{copy.heading}</h1>
-					<p class="mx-auto mt-5 max-w-2xl text-lg leading-8 text-base-content/70">{copy.introduction}</p>
+					<p class="mx-auto mt-5 max-w-2xl text-lg leading-8 text-[var(--text-muted)]">{copy.introduction}</p>
 				</div>
 
 				<Show
 					when={orderedProducts().length > 0}
 					fallback={
-						<div class="mx-auto mt-12 max-w-2xl rounded-3xl border border-dashed border-base-300 bg-base-100/80 p-8 text-center shadow-lg">
+						<div class={`${PANEL_DASHED} mx-auto mt-12 max-w-2xl p-8 text-center shadow-lg`}>
 							<h2 class="text-xl font-bold">{copy.emptyTitle}</h2>
-							<p class="mt-2 text-sm leading-6 text-base-content/65">{copy.emptyText}</p>
+							<p class="mt-2 text-sm leading-6 text-[var(--text-muted)]">{copy.emptyText}</p>
 						</div>
 					}
 				>
@@ -210,19 +211,19 @@ export function PricingContent() {
 					</div>
 				</Show>
 
-				<div class="mx-auto mt-12 grid max-w-4xl gap-4 border-t border-base-300 pt-8 text-center sm:grid-cols-3">
+				<div class="mx-auto mt-12 grid max-w-4xl gap-4 border-t border-[var(--border)] pt-8 text-center sm:grid-cols-3">
 					<div>
 						<p class="font-semibold">{copy.secureTitle}</p>
-						<p class="mt-1 text-sm text-base-content/60">{copy.secureText}</p>
+						<p class="mt-1 text-sm text-[var(--text-muted)]">{copy.secureText}</p>
 					</div>
 					<div>
 						<p class="font-semibold">{copy.billingTitle}</p>
-						<p class="mt-1 text-sm text-base-content/60">{copy.billingText}</p>
+						<p class="mt-1 text-sm text-[var(--text-muted)]">{copy.billingText}</p>
 					</div>
 					<div>
 						<p class="font-semibold">{copy.helpTitle}</p>
-						<p class="mt-1 text-sm text-base-content/60">
-							<a href={translatePath("contact", lang)} class="link link-primary">
+						<p class="mt-1 text-sm text-[var(--text-muted)]">
+							<a href={translatePath("contact", lang)} class="text-[var(--text-link)] hover:underline">
 								{copy.contact}
 							</a>{" "}
 							{copy.helpText}

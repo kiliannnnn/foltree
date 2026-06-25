@@ -1,6 +1,6 @@
 import { Component, onMount } from "solid-js";
 import { useNavigate, useSearchParams } from "@solidjs/router";
-import { SignInForm } from "components";
+import SignInForm from "../components/SignInForm";
 import { supabase } from "core";
 import { t } from "../i18n";
 
@@ -35,7 +35,7 @@ export const SignIn: Component = () => {
   });
 
   return (
-    <div class="h-dvh flex items-center justify-center overflow-hidden bg-base-200 px-4">
+    <div class="flex h-dvh items-center justify-center overflow-hidden bg-[var(--bg)] px-4">
       <SignInForm
         onSubmit={handleSignIn}
         onForgotPassword={handleForgotPassword}

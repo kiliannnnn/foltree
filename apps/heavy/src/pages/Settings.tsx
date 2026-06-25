@@ -1,160 +1,157 @@
-import { Component, createSignal, onMount, onCleanup } from "solid-js";
-import { Card, CardBody, CardTitle, Toggle, Input, Select, Range, Progress } from "components";
-import { t, currentLocale, setLocale } from "../i18n";
+import { Component, createSignal, onCleanup, onMount } from "solid-js";
+import { Card, Input, Progress, Select, Slider, Switch } from "@galaxy/ui";
+import { currentLocale, setLocale, t } from "../i18n";
 
-type ThemeSelection = string;
+type ThemeSelection = "light" | "deep-field";
+
+function readThemeSelection(): ThemeSelection {
+  const stored = localStorage.getItem("theme") || localStorage.getItem("theme-variant") || document.documentElement.getAttribute("data-theme");
+  return stored === "dark" || stored === "deep-field" ? "deep-field" : "light";
+}
 
 export const Settings: Component = () => {
   const [autoSync, setAutoSync] = createSignal(true);
   const [displayName, setDisplayName] = createSignal("Athlete");
   const [units, setUnits] = createSignal("metric");
   const [dailyGoal, setDailyGoal] = createSignal(8000);
-  const [themeSelection, setThemeSelection] = createSignal<ThemeSelection>('light');
-  const [langSelection, setLangSelection] = createSignal<string>('en');
+  const [themeSelection, setThemeSelection] = createSignal<ThemeSelection>("light");
+  const [langSelection, setLangSelection] = createSignal<string>("en");
 
   onMount(() => {
     try {
-      const variant = localStorage.getItem('theme-variant') || document.documentElement.getAttribute('data-theme');
-      setThemeSelection((variant as string) ?? 'light');
-    } catch (e) {
-      setThemeSelection(document.documentElement.getAttribute('data-theme') || 'light');
+      setThemeSelection(readThemeSelection());
+    } catch {
+      setThemeSelection("light");
     }
 
     const onStorage = () => {
       try {
-        const variant = localStorage.getItem('theme-variant') || document.documentElement.getAttribute('data-theme');
-        setThemeSelection((variant as string) ?? 'light');
-      } catch (e) {
-        setThemeSelection(document.documentElement.getAttribute('data-theme') || 'light');
+        setThemeSelection(readThemeSelection());
+      } catch {
+        setThemeSelection("light");
       }
     };
 
-    window.addEventListener('storage', onStorage);
-    onCleanup(() => window.removeEventListener('storage', onStorage));
+    window.addEventListener("storage", onStorage);
+    onCleanup(() => window.removeEventListener("storage", onStorage));
   });
 
   onMount(() => {
     try {
-      const stored = localStorage.getItem('locale');
-      setLangSelection(stored ?? currentLocale() ?? 'en');
-    } catch (e) {
-      setLangSelection(currentLocale() ?? 'en');
+      const stored = localStorage.getItem("locale");
+      setLangSelection(stored ?? currentLocale() ?? "en");
+    } catch {
+      setLangSelection(currentLocale() ?? "en");
     }
 
     const onStorageLang = () => {
       try {
-        const s = localStorage.getItem('locale');
-        setLangSelection(s ?? currentLocale() ?? 'en');
-      } catch (e) {
-        setLangSelection(currentLocale() ?? 'en');
+        const stored = localStorage.getItem("locale");
+        setLangSelection(stored ?? currentLocale() ?? "en");
+      } catch {
+        setLangSelection(currentLocale() ?? "en");
       }
     };
 
-    window.addEventListener('storage', onStorageLang);
-    onCleanup(() => window.removeEventListener('storage', onStorageLang));
+    window.addEventListener("storage", onStorageLang);
+    onCleanup(() => window.removeEventListener("storage", onStorageLang));
   });
 
   return (
     <div class="px-4 py-6">
-      <h1 class="text-2xl font-bold mb-4">{t('settings.title')}</h1>
+      <h1 class="mb-4 text-2xl font-bold">{t("settings.title")}</h1>
 
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <Card class="bg-base-100 shadow">
-          <CardBody>
-            <CardTitle class="mb-2">{t('settings.account.title')}</CardTitle>
-            <div class="grid gap-3">
-              <Input class="input input-bordered w-full" placeholder={t('settings.account.displayNamePlaceholder')} value={displayName()} onInput={(e) => setDisplayName((e.target as HTMLInputElement).value)} />
-              <Select class="w-full" value={units()} onInput={(e) => setUnits((e.target as HTMLSelectElement).value as any)}>
-                <option value="metric">{t('settings.account.units.metric')}</option>
-                <option value="imperial">{t('settings.account.units.imperial')}</option>
-              </Select>
-            </div>
-          </CardBody>
+        <Card>
+          <h2 class="mb-3 text-lg font-semibold">{t("settings.account.title")}</h2>
+          <div class="grid gap-3">
+            <Input placeholder={t("settings.account.displayNamePlaceholder")} value={displayName()} onInput={(event) => setDisplayName(event.currentTarget.value)} />
+            <Select
+              value={units()}
+              onInput={(event) => setUnits(event.currentTarget.value)}
+              options={[
+                { value: "metric", label: t("settings.account.units.metric") },
+                { value: "imperial", label: t("settings.account.units.imperial") },
+              ]}
+            />
+          </div>
         </Card>
 
-        {/* Language card */}
-        <Card class="bg-base-100 shadow">
-          <CardBody>
-            <CardTitle class="mb-2">{t('settings.language.title')}</CardTitle>
+        <Card>
+          <h2 class="mb-3 text-lg font-semibold">{t("settings.language.title")}</h2>
+          <div>
+            <div class="font-medium">{t("settings.language.defaultLabel")}</div>
+            <div class="text-sm text-[var(--text-muted)]">{t("settings.language.defaultDescription")}</div>
+            <div class="mt-3">
+              <Select
+                value={langSelection()}
+                onInput={(event) => {
+                  const value = event.currentTarget.value;
+                  try { localStorage.setItem("locale", value); } catch {}
+                  try { setLocale(value as any); } catch {}
+                  setLangSelection(value);
+                }}
+                options={[
+                  { value: "en", label: t("settings.language.option.en") },
+                  { value: "fr", label: t("settings.language.option.fr") },
+                  { value: "es", label: t("settings.language.option.es") },
+                  { value: "ja", label: t("settings.language.option.ja") },
+                ]}
+              />
+            </div>
+          </div>
+        </Card>
+
+        <Card>
+          <h2 class="mb-3 text-lg font-semibold">{t("settings.appearance.themeTitle")}</h2>
+          <div>
+            <div class="font-medium">{t("settings.appearance.defaultThemeLabel")}</div>
+            <div class="text-sm text-[var(--text-muted)]">{t("settings.appearance.defaultThemeDescription")}</div>
+            <div class="mt-3">
+              <Select
+                value={themeSelection()}
+                onInput={(event) => {
+                  const value = event.currentTarget.value as ThemeSelection;
+                  try { localStorage.setItem("theme", value); } catch {}
+                  try { localStorage.setItem("theme-variant", value === "deep-field" ? "dark" : "light"); } catch {}
+                  document.documentElement.setAttribute("data-theme", value);
+                  setThemeSelection(value);
+                  window.dispatchEvent(new Event("storage"));
+                }}
+                options={[
+                  { value: "light", label: t("settings.options.light") },
+                  { value: "deep-field", label: t("settings.options.dark") },
+                ]}
+              />
+            </div>
+          </div>
+        </Card>
+
+        <Card class="md:col-span-2">
+          <h2 class="mb-3 text-lg font-semibold">{t("settings.tracking.title")}</h2>
+          <div class="grid gap-4">
             <div>
-              <div class="font-medium">{t('settings.language.defaultLabel')}</div>
-              <div class="text-sm text-base-content/60">{t('settings.language.defaultDescription')}</div>
-              <div class="mt-2">
-                <Select
-                  class="w-full"
-                  value={langSelection()}
-                  onInput={(e: any) => {
-                    const v = (e.target as HTMLSelectElement).value as any;
-                    try { localStorage.setItem('locale', v); } catch (err) {}
-                    try { setLocale(v); } catch (err) {}
-                    setLangSelection(v);
-                  }}
-                >
-                  <option value="en">{t('settings.language.option.en')}</option>
-                  <option value="fr">{t('settings.language.option.fr')}</option>
-                  <option value="es">{t('settings.language.option.es')}</option>
-                  <option value="ja">{t('settings.language.option.ja')}</option>
-                </Select>
+              <div class="mb-3 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-medium">{t("settings.tracking.dailyStepGoalLabel")}</div>
+                  <div class="text-sm text-[var(--text-muted)]">{t("settings.tracking.dailyStepGoalDescription")}</div>
+                </div>
+                <div class="font-semibold">{t("settings.tracking.dailyStepGoalValue", { n: dailyGoal() })}</div>
               </div>
+              <Slider min={1000} max={20000} value={dailyGoal()} onChange={setDailyGoal} />
             </div>
-          </CardBody>
-        </Card>
 
-        {/* Theme card */}
-        <Card class="bg-base-100 shadow">
-          <CardBody>
-            <CardTitle class="mb-2">{t('settings.appearance.themeTitle')}</CardTitle>
             <div>
-              <div class="font-medium">{t('settings.appearance.defaultThemeLabel')}</div>
-              <div class="text-sm text-base-content/60">{t('settings.appearance.defaultThemeDescription')}</div>
-              <div class="mt-2">
-                <Select
-                  class="w-full"
-                  value={themeSelection()}
-                  onInput={(e: any) => {
-                    const val = (e.target as HTMLSelectElement).value as 'light' | 'dark';
-                    try { localStorage.setItem('theme', 'default'); } catch (err) {}
-                    try { localStorage.setItem('theme-variant', val); } catch (err) {}
-                    try { document.documentElement.setAttribute('data-theme', val); } catch (err) {}
-                    setThemeSelection(val);
-                    window.dispatchEvent(new Event('storage'));
-                  }}
-                >
-                  <option value="light">{t('settings.options.light')}</option>
-                  <option value="dark">{t('settings.options.dark')}</option>
-                </Select>
+              <div class="mb-3 flex items-center justify-between gap-3">
+                <div class="font-medium">{t("settings.tracking.syncProgressLabel")}</div>
+                <div class="text-sm text-[var(--text-muted)]">{autoSync() ? t("settings.tracking.auto") : t("settings.tracking.manual")}</div>
+              </div>
+              <Progress value={autoSync() ? 100 : 20} size="sm" />
+              <div class="mt-3">
+                <Switch checked={autoSync()} onChange={(event) => setAutoSync(event.currentTarget.checked)} />
               </div>
             </div>
-          </CardBody>
-        </Card>
-
-        <Card class="bg-base-100 shadow md:col-span-2">
-          <CardBody>
-            <CardTitle class="mb-2">{t('settings.tracking.title')}</CardTitle>
-            <div class="grid gap-4">
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <div>
-                    <div class="font-medium">{t('settings.tracking.dailyStepGoalLabel')}</div>
-                    <div class="text-sm text-base-content/60">{t('settings.tracking.dailyStepGoalDescription')}</div>
-                  </div>
-                  <div class="font-semibold">{t('settings.tracking.dailyStepGoalValue', { n: dailyGoal() })}</div>
-                </div>
-                <Range min={1000} max={20000} value={dailyGoal()} onInput={(e: any) => setDailyGoal(Number(e.target.value))} />
-              </div>
-
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <div class="font-medium">{t('settings.tracking.syncProgressLabel')}</div>
-                  <div class="text-sm text-base-content/60">{autoSync() ? t('settings.tracking.auto') : t('settings.tracking.manual')}</div>
-                </div>
-                <Progress value={autoSync() ? 100 : 20} class="progress-sm" />
-                <div class="mt-2">
-                  <Toggle checked={autoSync()} onChange={(e:any)=> setAutoSync(e.target?.checked ?? !autoSync())} />
-                </div>
-              </div>
-            </div>
-          </CardBody>
+          </div>
         </Card>
       </div>
     </div>

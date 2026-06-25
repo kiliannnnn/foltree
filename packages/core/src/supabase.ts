@@ -15,23 +15,25 @@ let browserClient: SupabaseClientTyped | null;
 let nodeClient: SupabaseClientTyped | null;
 
 function resolveSupabaseEnv(): SupabaseEnv {
-  const metaEnv = typeof import.meta !== 'undefined' ? (import.meta as any).env : undefined;
+  // Vite-injected env must be read via STATIC keys: the SSR module runner throws on
+  // whole-object access of `import.meta.env`. The try/catch lets non-Vite runtimes
+  // (Node server/CLI), where `import.meta.env` is undefined, fall through to process.env.
+  let metaUrl: string | undefined;
+  let metaAnonKey: string | undefined;
+  try {
+    metaUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? import.meta.env.SUPABASE_URL;
+    metaAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? import.meta.env.SUPABASE_ANON_KEY;
+  } catch {
+    /* import.meta.env unavailable outside Vite — handled by process.env fallback */
+  }
+
   const nodeEnv =
     typeof process !== 'undefined' && typeof process.env !== 'undefined'
       ? process.env
       : undefined;
 
-  const url =
-    metaEnv?.PUBLIC_SUPABASE_URL ??
-    metaEnv?.SUPABASE_URL ??
-    nodeEnv?.PUBLIC_SUPABASE_URL ??
-    nodeEnv?.SUPABASE_URL;
-
-  const anonKey =
-    metaEnv?.PUBLIC_SUPABASE_ANON_KEY ??
-    metaEnv?.SUPABASE_ANON_KEY ??
-    nodeEnv?.PUBLIC_SUPABASE_ANON_KEY ??
-    nodeEnv?.SUPABASE_ANON_KEY;
+  const url = metaUrl ?? nodeEnv?.PUBLIC_SUPABASE_URL ?? nodeEnv?.SUPABASE_URL;
+  const anonKey = metaAnonKey ?? nodeEnv?.PUBLIC_SUPABASE_ANON_KEY ?? nodeEnv?.SUPABASE_ANON_KEY;
 
   return { url, anonKey };
 }

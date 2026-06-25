@@ -1,6 +1,6 @@
 import { Component, onMount } from "solid-js";
 import { useNavigate } from "@solidjs/router";
-import { SignUpForm } from "components";
+import SignUpForm from "../components/SignUpForm";
 import { supabase } from "core";
 import { t } from "../i18n";
 
@@ -28,7 +28,7 @@ export const SignUp: Component = () => {
   });
 
   return (
-    <div class="h-dvh flex items-center justify-center overflow-hidden bg-base-200 px-4">
+    <div class="flex h-dvh items-center justify-center overflow-hidden bg-[var(--bg)] px-4">
       <SignUpForm onSubmit={handleSignUp} t={t} />
     </div>
   );

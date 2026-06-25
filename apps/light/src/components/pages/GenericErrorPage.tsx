@@ -1,6 +1,7 @@
 import { useLocation } from "@solidjs/router";
 import { getLangFromPathname, useTranslations } from "~/i18n/utils";
 import { BaseLayout } from "~/components/BaseLayout";
+import { Button } from "@galaxy/ui";
 import { ErrorPage } from "~/components/ErrorPage";
 
 export interface GenericErrorPageProps {
@@ -26,17 +27,9 @@ export function GenericErrorPage(props: GenericErrorPageProps) {
 				actions={
 					<div class="flex items-center gap-4">
 						{showGoBack && (
-							<button
-								type="button"
-								onClick={() => window.history.back()}
-								class="btn btn-secondary px-8 text-base font-semibold"
-							>
-								{t("error.goBack")}
-							</button>
+							<Button type="button" variant="secondary" size="lg" class="font-semibold" onClick={() => window.history.back()}>{t("error.goBack")}</Button>
 						)}
-						<a href="/" class="btn btn-primary px-8 text-base font-semibold">
-							{t("error.home")}
-						</a>
+						<Button href="/" size="lg" class="font-semibold">{t("error.home")}</Button>
 					</div>
 				}
 			/>

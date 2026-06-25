@@ -1,4 +1,5 @@
 import { mergeProps, splitProps, type JSX } from "solid-js";
+import { Dynamic } from "solid-js/web";
 
 export interface IconButtonProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
   /** Visual style. @default "ghost" */
@@ -7,6 +8,8 @@ export interface IconButtonProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButto
   size?: "sm" | "md" | "lg";
   /** Accessible label — required (sets aria-label + title). */
   label: string;
+  /** When set, renders an anchor (`<a href>`) styled as an icon button. */
+  href?: string;
   children?: JSX.Element;
 }
 
@@ -27,15 +30,18 @@ const IB_VARIANTS = {
 /** Square, icon-only button. Shares Button's variants and sizing. */
 export function IconButton(props: IconButtonProps) {
   const merged = mergeProps({ variant: "ghost" as const, size: "md" as const, type: "button" as const, disabled: false }, props);
-  const [local, rest] = splitProps(merged, ["variant", "size", "type", "disabled", "label", "children", "style", "class"]);
+  const [local, rest] = splitProps(merged, ["variant", "size", "type", "disabled", "label", "href", "children", "style", "class"]);
 
   const s = () => IB_SIZES[local.size] ?? IB_SIZES.md;
   const v = () => IB_VARIANTS[local.variant] ?? IB_VARIANTS.ghost;
+  const isLink = () => local.href != null;
 
   return (
-    <button
-      type={local.type}
-      disabled={local.disabled}
+    <Dynamic
+      component={isLink() ? "a" : "button"}
+      href={isLink() ? local.href : undefined}
+      type={isLink() ? undefined : local.type}
+      disabled={isLink() ? undefined : local.disabled}
       aria-label={local.label}
       title={local.label}
       data-variant={local.variant}
@@ -49,12 +55,12 @@ export function IconButton(props: IconButtonProps) {
         ...v(),
         ...(local.style as JSX.CSSProperties),
       }}
-      onMouseDown={(e) => { if (!local.disabled) e.currentTarget.style.transform = "scale(0.92)"; }}
-      onMouseUp={(e) => { e.currentTarget.style.transform = "scale(1)"; }}
-      onMouseLeave={(e) => { e.currentTarget.style.transform = "scale(1)"; }}
+      onMouseDown={(e: MouseEvent & { currentTarget: HTMLElement }) => { if (!local.disabled) e.currentTarget.style.transform = "scale(0.92)"; }}
+      onMouseUp={(e: MouseEvent & { currentTarget: HTMLElement }) => { e.currentTarget.style.transform = "scale(1)"; }}
+      onMouseLeave={(e: MouseEvent & { currentTarget: HTMLElement }) => { e.currentTarget.style.transform = "scale(1)"; }}
       {...rest}
     >
-      <span style={{ display: "inline-flex", width: s().icon, height: s().icon }}>{local.children}</span>
+      <span style={{ display: "inline-flex", "align-items": "center", "justify-content": "center", width: s().icon, height: s().icon }}>{local.children}</span>
       <style>{`
         .gx-iconbutton[data-variant="ghost"]:hover:not(:disabled) { background: var(--surface-hover) !important; color: var(--text) !important; }
         .gx-iconbutton[data-variant="secondary"]:hover:not(:disabled) { background: var(--surface-hover) !important; }
@@ -62,6 +68,6 @@ export function IconButton(props: IconButtonProps) {
         .gx-iconbutton[data-variant="subtle"]:hover:not(:disabled) { background: var(--accent-border) !important; }
         .gx-iconbutton[data-variant="danger"]:hover:not(:disabled) { background: var(--danger-hover) !important; }
         .gx-iconbutton:focus-visible { box-shadow: var(--ring-focus) !important; }`}</style>
-    </button>
+    </Dynamic>
   );
 }

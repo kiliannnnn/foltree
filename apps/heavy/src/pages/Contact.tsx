@@ -1,5 +1,5 @@
 import { Component, createSignal } from "solid-js";
-import { Card, CardBody, CardTitle, Button, Input, Textarea, Alert, Badge } from "components";
+import { Alert, Badge, Button, Card, Input, Select, Textarea } from "@galaxy/ui";
 import { t } from "../i18n";
 
 export const Contact: Component = () => {
@@ -9,8 +9,8 @@ export const Contact: Component = () => {
   const [message, setMessage] = createSignal("");
   const [sent, setSent] = createSignal(false);
 
-  function handleSubmit(e?: Event) {
-    e?.preventDefault();
+  function handleSubmit(event?: Event) {
+    event?.preventDefault();
     setSent(true);
     setTimeout(() => {
       setSent(false);
@@ -23,54 +23,50 @@ export const Contact: Component = () => {
 
   return (
     <div class="px-4 py-6">
-      <h1 class="text-2xl font-bold mb-4">{t('contact.title')}</h1>
+      <h1 class="mb-4 text-2xl font-bold">{t("contact.title")}</h1>
 
       <div class="grid gap-4 md:grid-cols-3">
-        <Card class="bg-base-100 shadow col-span-1">
-          <CardBody>
-            <CardTitle>{t('contact.getInTouchTitle')}</CardTitle>
-            <p class="text-sm text-base-content/70">{t('contact.getInTouchDescription')}</p>
+        <Card class="col-span-1">
+          <h2 class="text-lg font-semibold">{t("contact.getInTouchTitle")}</h2>
+          <p class="mt-2 text-sm text-[var(--text-muted)]">{t("contact.getInTouchDescription")}</p>
 
-            <div class="mt-4 space-y-2 text-sm">
-              <div><Badge class="badge-sm mr-2">{t('contact.emailLabel')}</Badge> hello@galaxy.app</div>
-              <div><Badge class="badge-sm mr-2">{t('contact.supportLabel')}</Badge> support@galaxy.app</div>
-            </div>
+          <div class="mt-4 space-y-2 text-sm">
+            <div><Badge size="sm">{t("contact.emailLabel")}</Badge> hello@galaxy.app</div>
+            <div><Badge size="sm">{t("contact.supportLabel")}</Badge> support@galaxy.app</div>
+          </div>
 
-            <div class="mt-4">
-              <Button class="btn-sm">{t('contact.communityButton')}</Button>
-            </div>
-          </CardBody>
+          <Button class="mt-4" variant="secondary" size="sm">{t("contact.communityButton")}</Button>
         </Card>
 
-        <Card class="bg-base-100 shadow md:col-span-2">
-          <CardBody>
-            <CardTitle>{t('contact.formTitle')}</CardTitle>
+        <Card class="md:col-span-2">
+          <h2 class="text-lg font-semibold">{t("contact.formTitle")}</h2>
 
-            {sent() ? (
-              <Alert class="alert-success">{t('contact.sentMessage')}</Alert>
-            ) : (
-              <form class="grid gap-3 mt-3" onSubmit={handleSubmit}>
-                <Input class="input input-bordered w-full" placeholder={t('contact.placeholder.name')} value={name()} onInput={(e) => setName((e.target as HTMLInputElement).value)} />
-                <Input class="input input-bordered w-full" placeholder={t('contact.placeholder.email')} value={email()} onInput={(e) => setEmail((e.target as HTMLInputElement).value)} />
+          {sent() ? (
+            <div class="mt-3">
+              <Alert variant="success">{t("contact.sentMessage")}</Alert>
+            </div>
+          ) : (
+            <form class="mt-3 grid gap-3" onSubmit={handleSubmit}>
+              <Input placeholder={t("contact.placeholder.name")} value={name()} onInput={(event) => setName(event.currentTarget.value)} />
+              <Input type="email" placeholder={t("contact.placeholder.email")} value={email()} onInput={(event) => setEmail(event.currentTarget.value)} />
+              <Select
+                value={subject()}
+                onInput={(event) => setSubject(event.currentTarget.value)}
+                options={[
+                  t("contact.subject.options.general"),
+                  t("contact.subject.options.bug"),
+                  t("contact.subject.options.feature"),
+                  t("contact.subject.options.partner"),
+                ]}
+              />
+              <Textarea rows={5} placeholder={t("contact.placeholder.message")} value={message()} onInput={(event) => setMessage(event.currentTarget.value)} />
 
-                <select class="select select-bordered w-full" value={subject()} onInput={(e) => setSubject((e.target as HTMLSelectElement).value)}>
-                  <option>{t('contact.subject.options.general')}</option>
-                  <option>{t('contact.subject.options.bug')}</option>
-                  <option>{t('contact.subject.options.feature')}</option>
-                  <option>{t('contact.subject.options.partner')}</option>
-                </select>
-
-                <Textarea class="textarea textarea-bordered w-full h-32" placeholder={t('contact.placeholder.message')} value={message()} onInput={(e) => setMessage((e.target as HTMLTextAreaElement).value)} />
-
-                <div class="flex items-center justify-between">
-                  <div class="text-sm text-base-content/70">{t('contact.replyETA')}</div>
-                  <div class="text-right">
-                    <Button class="btn btn-primary" type="submit">{t('contact.sendButton')}</Button>
-                  </div>
-                </div>
-              </form>
-            )}
-          </CardBody>
+              <div class="flex items-center justify-between gap-3">
+                <div class="text-sm text-[var(--text-muted)]">{t("contact.replyETA")}</div>
+                <Button type="submit">{t("contact.sendButton")}</Button>
+              </div>
+            </form>
+          )}
         </Card>
       </div>
     </div>

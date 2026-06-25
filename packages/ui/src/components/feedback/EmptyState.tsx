@@ -1,6 +1,6 @@
 import { splitProps, Show, type JSX } from "solid-js";
 
-export interface EmptyStateProps extends JSX.HTMLAttributes<HTMLDivElement> {
+export interface EmptyStateProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "title"> {
   icon?: JSX.Element;
   title?: JSX.Element;
   description?: JSX.Element;

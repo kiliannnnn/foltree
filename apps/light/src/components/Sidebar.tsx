@@ -1,6 +1,8 @@
 import { useLocation } from "@solidjs/router";
+import { Button } from "@galaxy/ui";
 import { getLangFromPathname, getRelativeLocaleUrl, useTranslations, useTranslationsRoute } from "~/i18n/utils";
 import { getSocialLinks } from "~/lib/socials";
+import { LINK_MUTED } from "~/lib/styles";
 import { Icon } from "./Icon";
 import { Lang } from "./Lang";
 import { Nav } from "./Nav";
@@ -19,14 +21,13 @@ export function Sidebar(props: SidebarProps) {
 	const tRoute = useTranslationsRoute(lang);
 
 	return (
-		<aside class="fixed left-0 top-0 h-screen w-16 lg:w-64 bg-base-100 border-r border-base-200 flex flex-col z-20">
+		<aside class="fixed left-0 top-0 z-20 flex h-screen w-16 flex-col border-r border-[var(--border)] bg-[var(--surface)] lg:w-64">
 			{/* Top */}
-			<div class="px-2 lg:px-4 py-3 border-b border-base-200">
+			<div class="border-b border-[var(--border)] px-2 py-3 lg:px-4">
 				<div class="flex lg:flex-row flex-col items-center lg:items-center gap-3">
-					<a href={getRelativeLocaleUrl(lang, "")} class="btn btn-ghost text-xl px-2 flex items-center justify-center gap-2">
-						<Icon name="astronomia" class="w-8 h-8 lg:w-9 lg:h-9" />
-						<span class="hidden lg:inline text-lg">Astronomia</span>
-					</a>
+					<Button href={getRelativeLocaleUrl(lang, "")} variant="ghost" class="px-2" iconLeft={<Icon name="astronomia" class="w-8 h-8 lg:w-9 lg:h-9" />}>
+						<span class="hidden lg:inline text-lg font-semibold">Astronomia</span>
+					</Button>
 					<div class="flex flex-col items-center gap-2 lg:ml-auto">
 						<Avatar user={props.user} isAdmin={props.isAdmin} dropdown="dropdown-right" />
 						<div class="lg:hidden flex items-center flex-col gap-2">
@@ -47,25 +48,25 @@ export function Sidebar(props: SidebarProps) {
 			</nav>
 
 			{/* Bottom */}
-			<div class="px-2 lg:px-4 py-6 flex flex-col lg:border-t lg:border-base-200 grow justify-end min-h-28 lg:min-h-0 gap-3">
+			<div class="flex min-h-28 grow flex-col justify-end gap-3 px-2 py-6 lg:min-h-0 lg:border-t lg:border-[var(--border)] lg:px-4">
 				<div class="hidden lg:flex flex-row gap-3 items-center">
 					{getSocialLinks().map((s) => (
-						<a class="link link-hover" href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer">
+						<a class={LINK_MUTED} href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer">
 							<Icon name={s.icon} class="w-5 h-5 inline" />
 						</a>
 					))}
-					<a class="link link-hover" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="Surprise" target="_blank" rel="noopener noreferrer">
+					<a class={LINK_MUTED} href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="Surprise" target="_blank" rel="noopener noreferrer">
 						🎸
 					</a>
 				</div>
 
 				<div class="lg:hidden flex flex-col items-center gap-4">
 					{getSocialLinks().map((s) => (
-						<a class="link link-hover" href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer">
+						<a class={LINK_MUTED} href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer">
 							<Icon name={s.icon} class="w-5 h-5 inline" />
 						</a>
 					))}
-					<a class="link link-hover" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="Surprise" target="_blank" rel="noopener noreferrer">
+					<a class={LINK_MUTED} href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" aria-label="Surprise" target="_blank" rel="noopener noreferrer">
 						🎸
 					</a>
 				</div>
@@ -77,11 +78,11 @@ export function Sidebar(props: SidebarProps) {
 				</div>
 
 				<div class="lg:hidden flex flex-col items-center gap-2 mb-2">
-					<a class="link link-hover" href={getRelativeLocaleUrl(lang, tRoute("legal-info"))} aria-label={t("footer.legal")}>
+					<a class={LINK_MUTED} href={getRelativeLocaleUrl(lang, tRoute("legal-info"))} aria-label={t("footer.legal")}>
 						<span class="text-xs">{t("footer.legal")}</span>
 					</a>
 					<a
-						class="link link-hover text-xs [writing-mode:sideways-lr] [text-orientation:mixed] tracking-widest"
+						class={`${LINK_MUTED} text-xs [writing-mode:sideways-lr] [text-orientation:mixed] tracking-widest`}
 						href={getRelativeLocaleUrl(lang, tRoute("legal-info"))}
 					>
 						Copyright © {new Date().getFullYear()}
@@ -89,10 +90,9 @@ export function Sidebar(props: SidebarProps) {
 					</a>
 				</div>
 
-				<a class="btn btn-ghost" href={getRelativeLocaleUrl(lang, tRoute("legal-info"))} aria-label={t("footer.legal")}>
-					<Icon name="legal" class="w-6 h-6" />
+				<Button href={getRelativeLocaleUrl(lang, tRoute("legal-info"))} variant="ghost" aria-label={t("footer.legal")} iconLeft={<Icon name="legal" class="w-6 h-6" />}>
 					<span class="hidden lg:inline">{t("footer.legal")}</span>
-				</a>
+				</Button>
 			</div>
 		</aside>
 	);

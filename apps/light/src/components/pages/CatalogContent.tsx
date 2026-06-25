@@ -1,8 +1,10 @@
 import { createResource, createSignal, createMemo, For, Show } from "solid-js";
 import { useLocation } from "@solidjs/router";
+import { Button, Input } from "@galaxy/ui";
 import { getLangFromPathname } from "~/i18n/utils";
 import { fetchBillingProducts } from "~/lib/billing/client";
 import type { BillingProductKind } from "~/lib/billing/types";
+import { PANEL_DASHED } from "~/lib/styles";
 import { ProductCard } from "~/components/billing/ProductCard";
 
 const copyByLang = {
@@ -90,48 +92,51 @@ export function CatalogContent() {
 	});
 
 	return (
-		<section class="min-h-[70vh] bg-base-200/40">
+		<section class="min-h-[70vh] bg-[var(--surface-sunken)]/40">
 			<div class="container mx-auto px-4 py-8 sm:px-6 sm:py-10">
-				<div class="sticky top-0 z-20 rounded-2xl border border-base-300 bg-base-100/95 p-3 shadow-sm backdrop-blur sm:p-4">
+				<div class="sticky top-0 z-20 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-3 shadow-sm backdrop-blur sm:p-4">
 					<div class="flex flex-col gap-3 lg:flex-row lg:items-center">
-						<label class="input input-bordered flex min-w-0 flex-1 items-center gap-2 bg-base-100">
-							<svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 opacity-45" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+						<Input
+							id="product-search"
+							type="search"
+							class="min-w-0"
+							style={{ flex: "1 1 0" }}
+							placeholder={copy.search}
+							autocomplete="off"
+							value={search()}
+							onInput={(e) => setSearch(e.currentTarget.value)}
+							leading={<svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 opacity-45" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
 								<circle cx="11" cy="11" r="7" />
 								<path d="m20 20-4-4" />
-							</svg>
-							<input
-								id="product-search"
-								type="search"
-								class="min-w-0 grow"
-								placeholder={copy.search}
-								autocomplete="off"
-								value={search()}
-								onInput={(e) => setSearch(e.currentTarget.value)}
-							/>
-						</label>
+							</svg>}
+						/>
 
 						<div class="flex min-w-0 gap-2 overflow-x-auto pb-1 lg:pb-0" aria-label={copy.filterLabel}>
-							<button
+							<Button
 								type="button"
-								class={`btn btn-sm shrink-0 ${activeKind() === "all" ? "btn-primary" : "btn-ghost"}`}
+								variant={activeKind() === "all" ? "primary" : "ghost"}
+								size="sm"
+								class="shrink-0"
 								onClick={() => setActiveKind("all")}
 							>
 								{copy.all}
-							</button>
+							</Button>
 							<For each={availableKinds()}>
 								{(kind) => (
-									<button
+									<Button
 										type="button"
-										class={`btn btn-sm shrink-0 ${activeKind() === kind ? "btn-primary" : "btn-ghost"}`}
+										variant={activeKind() === kind ? "primary" : "ghost"}
+										size="sm"
+										class="shrink-0"
 										onClick={() => setActiveKind(kind)}
 									>
 										{kindLabels[kind]}
-									</button>
+									</Button>
 								)}
 							</For>
 						</div>
 
-						<p class="shrink-0 text-sm text-base-content/55">
+						<p class="shrink-0 text-sm text-[var(--text-subtle)]">
 							<span>{visibleProducts().length}</span>
 							<span> {visibleProducts().length === 1 ? copy.item : copy.items}</span>
 						</p>
@@ -141,9 +146,9 @@ export function CatalogContent() {
 				<Show
 					when={orderedProducts().length > 0}
 					fallback={
-						<div class="mt-10 rounded-2xl border border-dashed border-base-300 bg-base-100 p-8 text-center">
+						<div class={`${PANEL_DASHED} mt-10 p-8 text-center`}>
 							<h2 class="text-lg font-bold">{copy.unavailableTitle}</h2>
-							<p class="mt-2 text-sm text-base-content/60">{copy.unavailableText}</p>
+							<p class="mt-2 text-sm text-muted-foreground">{copy.unavailableText}</p>
 						</div>
 					}
 				>
@@ -152,19 +157,21 @@ export function CatalogContent() {
 					</div>
 
 					<Show when={visibleProducts().length === 0}>
-						<div class="mt-12 rounded-2xl border border-dashed border-base-300 bg-base-100 p-8 text-center">
+						<div class={`${PANEL_DASHED} mt-12 p-8 text-center`}>
 							<h2 class="text-lg font-bold">{copy.emptyTitle}</h2>
-							<p class="mt-2 text-sm text-base-content/60">{copy.emptyText}</p>
-							<button
+							<p class="mt-2 text-sm text-muted-foreground">{copy.emptyText}</p>
+							<Button
 								type="button"
-								class="btn btn-ghost btn-sm mt-4"
+								variant="ghost"
+								size="sm"
+								class="mt-4"
 								onClick={() => {
 									setActiveKind("all");
 									setSearch("");
 								}}
 							>
 								{copy.clear}
-							</button>
+							</Button>
 						</div>
 					</Show>
 				</Show>

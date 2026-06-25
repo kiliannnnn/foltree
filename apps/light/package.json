@@ -8,13 +8,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@galaxy/ui": "*",
     "@solidjs/meta": "^0.29.4",
     "@solidjs/router": "^0.15.0",
     "@solidjs/start": "2.0.0-alpha.3",
     "@solidjs/vite-plugin-nitro-2": "^0.1.0",
     "@supabase/ssr": "^0.8.0",
     "@supabase/supabase-js": "^2.48.1",
-    "components": "*",
     "core": "*",
     "solid-js": "^1.9.5",
     "types": "*",
@@ -23,7 +23,6 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.7",
-    "daisyui": "^5.0.28",
     "tailwindcss": "^4.0.7"
   },
   "engines": {

@@ -5,3 +5,5 @@ export * from "./display/index";
 export * from "./feedback/index";
 export * from "./navigation/index";
 export * from "./overlay/index";
+export * from "./visual/index";
+export * from "./theme/index";

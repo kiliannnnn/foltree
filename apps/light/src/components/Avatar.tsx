@@ -1,5 +1,6 @@
 import { useLocation } from "@solidjs/router";
 import { getLangFromPathname, getRelativeLocaleUrl, useTranslations, useTranslationsRoute } from "~/i18n/utils";
+import { ICON_ACTION, MENU, MENU_ITEM, POPOVER } from "~/lib/styles";
 import { Icon } from "./Icon";
 
 export interface AvatarProps {
@@ -15,36 +16,36 @@ export function Avatar(props: AvatarProps) {
 	const tRoute = useTranslationsRoute(lang);
 
 	return (
-		<div class={`dropdown ${props.dropdown ?? "dropdown-end"}`}>
-			<button aria-haspopup="menu" aria-label="Account menu" class="btn btn-ghost btn-rounded-xl p-2 avatar">
+		<div class="group relative">
+			<button type="button" aria-haspopup="menu" aria-label="Account menu" class={ICON_ACTION}>
 				{props.user ? (
 					<Icon name="person_outline" class="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" />
 				) : (
 					<Icon name="person_fill" class="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" />
 				)}
 			</button>
-			<ul tabindex={0} class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+			<ul tabindex={0} class={`${POPOVER} ${MENU} top-0 mt-0 hidden group-focus-within:block ${props.dropdown === "dropdown-right" ? "left-full ml-2" : "right-0 top-full mt-2"}`}>
 				{props.isAdmin ? (
 					<li>
-						<a href={getRelativeLocaleUrl(lang, tRoute("admin"))}>{t("auth.admin")}</a>
+						<a class={MENU_ITEM} href={getRelativeLocaleUrl(lang, tRoute("admin"))}>{t("auth.admin")}</a>
 					</li>
 				) : null}
 				{props.user ? (
 					<>
 						<li>
-							<a href={getRelativeLocaleUrl(lang, tRoute("dashboard"))}>{t("auth.dashboard")}</a>
+							<a class={MENU_ITEM} href={getRelativeLocaleUrl(lang, tRoute("dashboard"))}>{t("auth.dashboard")}</a>
 						</li>
 						<li>
-							<a href="/api/auth/signout">{t("auth.signout")}</a>
+							<a class={MENU_ITEM} href="/api/auth/signout">{t("auth.signout")}</a>
 						</li>
 					</>
 				) : (
 					<>
 						<li>
-							<a href={getRelativeLocaleUrl(lang, tRoute("signin"))}>{t("auth.signin")}</a>
+							<a class={MENU_ITEM} href={getRelativeLocaleUrl(lang, tRoute("signin"))}>{t("auth.signin")}</a>
 						</li>
 						<li>
-							<a href={getRelativeLocaleUrl(lang, tRoute("signup"))}>{t("auth.signup")}</a>
+							<a class={MENU_ITEM} href={getRelativeLocaleUrl(lang, tRoute("signup"))}>{t("auth.signup")}</a>
 						</li>
 					</>
 				)}
