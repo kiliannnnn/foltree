@@ -4,22 +4,83 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## [1.7.0](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.6.0...v1.7.0) (2026-06-25)
 
-## [1.6.0](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.5.1...v1.6.0) (2026-06-18)
 
-### [1.5.1](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.5.0...v1.5.1) (2026-06-10)
+### Features
 
-## [1.5.0](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.4.0...v1.5.0) (2026-06-07)
+* extension UI rework ([490a3e4](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/490a3e43afd6a2c24748e4e994138dcf996f8331))
+* global UI rework ([e5bc9ef](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/e5bc9ef2085c7812dfedaa33a84132564eafbaf6))
+* improved UI/UX for light ([2157eef](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/2157eefa0a492157a70b21dcdf67cac1b4c23758))
+* integrated design system ([ab9819d](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/ab9819d7503fd0dfab1c0211eebc70acd26f953b))
+* raw design system ([ecfba5e](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/ecfba5e2e436a42190e4bf1c664a9292edf6346e))
+* terminal rework ([9ed483c](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/9ed483cbdea64fcc3219b9d7833e387c2fd92ca4))
 
 
 ### Bug Fixes
 
+* dependencies audit ([ec5783f](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/ec5783f1c8c062a7f95920125a632b702537449b))
+* extension UX ([847ec2f](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/847ec2ffaed0fba9e9f4d85f4630fb32a5d79450))
+* input component and light crashes ([7987e54](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/7987e54fd3238ed20f33efd9b10e35f1354dd794))
+* setup template update ([dc18643](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/dc18643c5c4c97f889877576f5861734b727d6d4))
+* theme toggler ([81077b5](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/81077b5912f9e8092b038ee867edd3c125675879))
+* tooltip overflow and z-index ([269d8d3](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/269d8d396a6600364a61d6a5679a3565847893df))
+
+## [1.6.0](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.5.1...v1.6.0) (2026-06-18)
+
+
+### Features
+
+* billing ([2b32776](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/2b32776c0f3f986d4cca35367f4ccab0baf6ceb4))
+* favicons & SEO ([cb5a37e](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/cb5a37e963c06a6137cd9da1797ad596e1483e09))
+* globalized billing ([21999ee](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/21999ee286c313febabe05dd9130160128f75ea1))
+* i18n ([f5f6670](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/f5f6670c25ed0611282c6f240c74985777b6dcf1))
+* improved billing across apps ([2176a6a](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/2176a6a2ff90cb6a6fe9ef65631ee833305ecae0))
+* init light-solid ([b1362bd](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/b1362bd23bc2b7b98dd8cbe8ba961f7122ffc821))
+* light-solid layout, components & styling ([c4029c5](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/c4029c5cb3dbc93e050d91243d351cb85b723683))
+* light-solid middleware & i18n ([6161849](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/6161849adb03a59d719ba4714139804ac1055df2))
+* migration end ([74b23f1](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/74b23f11b80cc5d7d36a956bcd4e9a747315e3af))
+
+
+### Bug Fixes
+
+* env ([af365d8](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/af365d84497a38b9ce4fa461185096030caad383))
+
+### [1.5.1](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.5.0...v1.5.1) (2026-06-10)
+
+
+### Bug Fixes
+
+* env example ([ee1127b](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/ee1127b63832af779f66c63dfffd6019991c6d9e))
+
+## [1.5.0](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.4.0...v1.5.0) (2026-06-07)
+
+
+### Features
+
+* icons generation ([388096a](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/388096a35819669eaea1db1952fcaab55f87f41e))
+
+
+### Bug Fixes
+
+* heavy startup ([ebd43fe](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/ebd43fecb82c17d5973ea9a3f4b639033228b806))
+* setup rename favicon metadata ([c54deba](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/c54deba38b7caba5f194c9c7d7b7c5e07889008c))
 * setup script - in the new README, give the path and name of the preserved README ([1101402](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/110140211859d0e50aa25eb7afd51b04b08d604e))
 * setup script require lowercase chars ([3df4941](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/3df49412ac4fdae6c9569b45e5fd12a525e1a65b))
 * tauri process doesn't exists ([32ca04c](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/32ca04c2a914824eb6cbb8e1d4a65bd9552c1bc8))
+* update dependencies ([1aea458](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/1aea4589ca291a16915e8ee97b832283e1a5f6a5))
 
 ## [1.4.0](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.3.0...v1.4.0) (2026-06-05)
 
+
+### Features
+
+* added browser extension boilerplate ([77bbda7](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/77bbda788e75dde4e814a33f47ff7f43ae47e8c2))
+
 ## [1.3.0](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.2.2...v1.3.0) (2026-06-05)
+
+
+### Features
+
+* migrated terminal from js to rust ([ddcc81c](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/ddcc81c6c8596b6565ff448266a70426f62f2302))
 
 ### [1.2.2](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.2.1...v1.2.2) (2025-12-15)
 
@@ -40,7 +101,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 * setup script push after all changes ([6d7476b](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/6d7476b0f6b97e392b00f2b4c5db725a0949e597))
 
-## [1.2.0](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.1.0...v1.2.0) (2025-11-20)
+## [1.2.0](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/1.2.0...v1.2.0) (2025-11-20)
 
 
 ### Features
@@ -55,7 +116,7 @@ All notable changes to this project will be documented in this file. See [standa
 * renamed project ([ae05c82](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/ae05c822f116571ca8058b0de56013cf33d455ea))
 * setup script ([b9205f8](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/b9205f889507b632bcb96749230621b4fed26c94))
 
-## 1.1.0 (2025-11-12)
+## [1.1.0](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/94f0d7ea25683d62c07cfe8ba0d8a891c59c245f...v1.1.0) (2025-11-12)
 
 
 ### Features
@@ -107,21 +168,3 @@ All notable changes to this project will be documented in this file. See [standa
 * tsx icons and dynamic flag ([092ed3e](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/092ed3ed957285acd131976cdc166c93fc60f9d5))
 * UI and iOS UX ([267fc8a](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/267fc8a79d80731a9183e059dcbb0f136a93ab7e))
 
-## 1.0.0 (2025-11-03)
-
-
-### Features
-
-* subtree updater script ([3e43d87](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/3e43d87b1c411b97ca19a23001524f412800e608))
-
-
-### Bug Fixes
-
-* clean up web app ([a709bc2](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/a709bc2a88589895c11c29bf313d2e5ac9f858db))
-* dependencies update ([cbf3f4f](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/cbf3f4f581c32d30c6f540063f3bdef1b750bb86))
-* few fixes and windows test ([94f0d7e](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/94f0d7ea25683d62c07cfe8ba0d8a891c59c245f))
-* final script ?? ([d5e81cc](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/d5e81cc7708018feb287195f11a826aee15a90d0))
-* galaxy logo and favicons ([67cc56e](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/67cc56e79f64696cfb21d6e03dd3fe5c3a2adebf))
-* improved script ([f392d0c](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/f392d0c16226d3e688e47669b768b18e7197471f))
-* renaming projects ([c3cbf07](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/c3cbf0722573605ea2f972b199273b985d17ba77))
-* small adjustment ([db33cb5](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/db33cb5a0e4e9af3d30aa818dcd2dcb8226fa991))

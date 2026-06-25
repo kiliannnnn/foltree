@@ -1,4 +1,8 @@
 {
+  "parserOpts": {
+    "headerPattern": "^(\\w*)(?:\\(([\\w$.\\-*/ ]*)\\))?\\s*:\\s+(.*)$",
+    "headerCorrespondence": ["type", "scope", "subject"]
+  },
   "bumpFiles": [
     "package.json",
     "package-lock.json",
