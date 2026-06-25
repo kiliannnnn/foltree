@@ -255,6 +255,47 @@ replaceText("apps/terminal/src/cli.rs", [
   [/name = "galaxy"/g, `name = "${slug}"`],
   [/Reusable Rust terminal template for Galaxy projects/g, `Reusable Rust terminal for ${displayName}`],
   [/installed galaxy binary/g, `installed ${slug} binary`],
+  [/GALAXY_API_BASE/g, `${envPrefix}_API_BASE`],
+  [/galaxy auth login/g, `${slug} auth login`],
+]);
+
+// Session store, config dir and shared HTTP layer carry the project name and
+// env prefix. The keychain SERVICE name in particular must be unique per fork
+// so credentials don't collide with the template or sibling projects.
+replaceText("apps/terminal/src/commands/auth.rs", [
+  [/const SERVICE: &str = "galaxy"/g, `const SERVICE: &str = "${slug}"`],
+  [/GALAXY_ACCESS_TOKEN/g, `${envPrefix}_ACCESS_TOKEN`],
+  [/galaxy auth login/g, `${slug} auth login`],
+  [/galaxy doctor/g, `${slug} doctor`],
+]);
+
+replaceText("apps/terminal/src/config.rs", [
+  [/join\("galaxy"\)/g, `join("${slug}")`],
+  [/galaxy config get\/set/g, `${slug} config get/set`],
+  [/galaxy config command/g, `${slug} config command`],
+  [/galaxy config set api-base/g, `${slug} config set api-base`],
+]);
+
+replaceText("apps/terminal/src/api.rs", [
+  [/GALAXY_API_BASE/g, `${envPrefix}_API_BASE`],
+  [/galaxy config set api-base/g, `${slug} config set api-base`],
+  [/Galaxy backend/g, `${displayName} backend`],
+]);
+
+replaceText("apps/terminal/src/main.rs", [
+  [/galaxy auth login/g, `${slug} auth login`],
+  [/galaxy subscription change/g, `${slug} subscription change`],
+  [/galaxy doctor/g, `${slug} doctor`],
+]);
+
+replaceText("apps/terminal/src/dashboard.rs", [
+  [/✦ Galaxy/g, `✦ ${displayName}`],
+  [/galaxy dashboard/g, `${slug} dashboard`],
+  [/galaxy auth login/g, `${slug} auth login`],
+]);
+
+replaceText("apps/terminal/src/menu.rs", [
+  [/galaxy auth login/g, `${slug} auth login`],
 ]);
 
 replaceText("apps/terminal/src/commands/uninstall.rs", [
@@ -336,10 +377,6 @@ for (const locale of ["en", "es", "fr", "ja"]) {
 replaceText("apps/heavy/src/pages/Contact.tsx", [
   [/hello@galaxy\.app/g, `hello@${slug}.app`],
   [/support@galaxy\.app/g, `support@${slug}.app`],
-]);
-
-replaceText("scripts/update-template.js", [
-  [/Galaxy Template Updater/g, `${displayName} Template Updater`],
 ]);
 
 replaceText("apps/extension/wxt.config.ts", [

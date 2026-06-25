@@ -36,5 +36,8 @@ target/
 # web extension build output
 .output/
 
+# generated translation reports (scripts/scan-translations.js)
+scripts/output/
+
 # ai
 .claude
