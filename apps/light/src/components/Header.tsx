@@ -18,8 +18,8 @@ export function Header(props: HeaderProps) {
 	const lang = getLangFromPathname(location.pathname);
 
 	return (
-		<header class="relative z-[100] flex min-h-16 items-center justify-between border-b border-[var(--border)] bg-[var(--surface)] px-3 sm:px-5">
-			<div class="flex items-center gap-2">
+		<header class="relative z-[100] grid min-h-16 grid-cols-[1fr_auto_1fr] items-center border-b border-[var(--border)] bg-[var(--surface)] px-3 sm:px-5">
+			<div class="flex min-w-0 items-center gap-2 justify-self-start">
 				<div class="group relative lg:hidden">
 					<button type="button" aria-label="Open navigation menu" class={ICON_ACTION}>
 						<Icon name="menu" class="w-6 h-6" />
@@ -32,10 +32,10 @@ export function Header(props: HeaderProps) {
 					Galaxy
 				</Button>
 			</div>
-			<nav class="hidden lg:flex">
+			<nav class="hidden justify-self-center lg:flex">
 				<Nav />
 			</nav>
-			<div class="flex items-center gap-3">
+			<div class="flex min-w-0 items-center gap-3 justify-self-end">
 				<div class="hidden sm:flex items-center gap-3">
 					<Lang />
 					<Theme />

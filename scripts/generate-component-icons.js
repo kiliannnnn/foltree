@@ -221,7 +221,7 @@ async function main() {
       const compRelPath = `./tsx/${e.name}`;
       compImports.push({ var: compName, path: compRelPath, key: e.name });
 
-      let svgMarkup = e.content.replace(/\s*(?:width|height)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+      let svgMarkup = e.content.replace(/\s(?:width|height)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
       svgMarkup = svgMarkup.replace(/<svg([^>]*)>/i, (match, attrs) => {
         let s = "<svg" + attrs;
         if (!/preserveAspectRatio=/i.test(attrs)) s += ' preserveAspectRatio="xMidYMid meet"';

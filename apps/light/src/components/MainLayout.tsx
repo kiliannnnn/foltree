@@ -21,24 +21,26 @@ export function MainLayout(props: MainLayoutProps) {
 
 	return (
 		<BaseLayout title={props.title} description={props.description}>
-			{sidebar ? (
-				<div class={fab ? "hidden md:block" : ""}>
-					<Sidebar user={props.user} isAdmin={props.isAdmin} />
+			<div class="flex min-h-screen flex-col">
+				{sidebar ? (
+					<div class={fab ? "hidden md:block" : ""}>
+						<Sidebar user={props.user} isAdmin={props.isAdmin} />
+					</div>
+				) : (
+					<div class={fab ? "hidden md:block" : ""}>
+						<Header user={props.user} isAdmin={props.isAdmin} />
+					</div>
+				)}
+				<div class={sidebar ? (fab ? "grow md:ml-16 lg:ml-64" : "grow ml-16 lg:ml-64") : "grow"}>
+					{props.children}
 				</div>
-			) : (
-				<div class={fab ? "hidden md:block" : ""}>
-					<Header user={props.user} isAdmin={props.isAdmin} />
-				</div>
-			)}
-			<div class={sidebar ? (fab ? "grow md:ml-16 lg:ml-64" : "grow ml-16 lg:ml-64") : "grow"}>
-				{props.children}
+				{!sidebar && (
+					<div class={fab ? "hidden md:block" : ""}>
+						<Footer />
+					</div>
+				)}
+				{fab && <FAB user={props.user} isAdmin={props.isAdmin} />}
 			</div>
-			{!sidebar && (
-				<div class={fab ? "hidden md:block" : ""}>
-					<Footer />
-				</div>
-			)}
-			{fab && <FAB user={props.user} isAdmin={props.isAdmin} />}
 		</BaseLayout>
 	);
 }
