@@ -215,7 +215,6 @@ Note on workspace flags: The root uses npm workspace flags (`-w <workspace>`). F
 
 - Generator shortcuts:
   - `npm run generate:env` — run `scripts/sync-env.js` (creates per-workspace `.env` files)
-  - `npm run generate:classes` — runs `scripts/generate-tailwind-classes.js`
   - `npm run icons` — regenerates icons for light, heavy, and extension from `assets/icon.svg`
   - `npm run icons:light` / `icons:heavy` / `icons:extension` — regenerates one app's icons
   - `npm run icons:components` — runs `scripts/generate-component-icons.js` for shared UI icons
@@ -281,23 +280,7 @@ node scripts/sync-env.js --use-root
 
 ---
 
-### 2) generate-tailwind-classes.js (alias: `npm run generate:classes`)
-
-What it does
-- Scans the repo source files for Tailwind/daisyUI classes used in components and writes a hidden `classes.html` into `packages/core` with a single element containing all discovered classes.
-
-Why
-- Useful to include only required Tailwind class names (or to ensure utility classes are included when using JIT/purge setups).
-
-Usage
-- Run without arguments: `node scripts/generate-tailwind-classes.js` or `npm run generate:classes`
-
-Notes
-- Scans many file extensions (.js/.ts/.tsx/.jsx/.astro) and includes some safe fallback classes.
-
----
-
-### 3) generate-app-icons.js (aliases: `npm run icons` and `npm run icons:<app>`)
+### 2) generate-app-icons.js (aliases: `npm run icons` and `npm run icons:<app>`)
 
 What it does
 - Uses `assets/icon.svg` as the canonical application icon.
@@ -318,7 +301,7 @@ live in `assets/favicon-settings.json`.
 
 ---
 
-### 4) generate-component-icons.js (alias: `npm run icons:components`)
+### 3) generate-component-icons.js (alias: `npm run icons:components`)
 
 What it does
 - Walks `packages/ui/src/icons` and generates an `index.ts` manifest and, optionally, TSX icon components extracted from SVGs.
@@ -344,7 +327,7 @@ Notes
 
 ---
 
-### 5) scan-translations.js (detailed: used for i18n maintenance)
+### 4) scan-translations.js (detailed: used for i18n maintenance)
 
 What it does
 - Scans translation files and source code to report:
@@ -404,10 +387,9 @@ npm run build
 npm run build:packages
 ```
 
-- Regenerate classes/icons after adding components or icons:
+- Regenerate icon components after adding UI icons:
 
 ```bash
-npm run generate:classes
 npm run icons:components
 ```
 
@@ -424,7 +406,7 @@ node scripts/scan-translations.js --translations apps/heavy/src/i18n --src apps 
 ## Contributing notes
 
 - Keep commits small and focused; run `npm run build` locally for changes touching multiple packages.
-- When changing UI component classes, run `npm run generate:classes` to update `packages/core/classes.html` if needed for Tailwind extraction.
+- Tailwind scans shared UI sources through `@source` directives in app CSS files. If shared class usage moves outside the current roots, update those CSS sources.
 - For UI icons, add SVGs under `packages/ui/src/icons/svg` (or follow existing folder conventions) and run `npm run icons:components`.
 - If you update translations, run `node scripts/scan-translations.js` to inspect unused/missing keys.
 

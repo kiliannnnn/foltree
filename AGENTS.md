@@ -7,7 +7,7 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
 
 - Use these anchors when reasoning or making changes:
   - `package.json` (repo root): composite build/dev scripts and workspace orchestration.
-  - `scripts/` folder: `sync-env.js`, `generate-tailwind-classes.js`, `generate-component-icons.js`, `generate-app-icons.js`, `scan-translations.js` — these are side-effectful helpers the repo relies on.
+  - `scripts/` folder: `sync-env.js`, `generate-component-icons.js`, `generate-app-icons.js`, `scan-translations.js` — these are side-effectful helpers the repo relies on.
   - `apps/heavy`: Tauri + Solid + Vite. Look at `apps/heavy/src-tauri/tauri.conf.json` and `apps/heavy/src-tauri/` for native integration and Rust build steps.
   - `apps/light`: SolidStart and the Supabase auth flows (`apps/light/src/middleware.ts`, `packages/core/src/supabase.ts`).
   - `apps/extension`: WXT + Solid browser extension. Look at `apps/extension/wxt.config.ts` and `apps/extension/entrypoints/*` for manifest and extension surfaces.
@@ -21,9 +21,8 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
   - Dev server: `npm run dev:server`.
   - Dev terminal CLI: `npm run dev:terminal` or `npm run dev:run -w terminal`.
   - Dev extension: `npm run dev:extension` or browser-specific scripts like `npm run dev:chromium -w extension` and `npm run dev:firefox -w extension`.
-  - Full repo build: `npm run build` (runs `scripts/sync-env.js`, builds `types`, generates tailwind/classes, builds `core/ui/terminal/extension/server/heavy/light`).
+  - Full repo build: `npm run build` (runs `scripts/sync-env.js`, builds `types`, then builds `core/ui/terminal/extension/server/heavy/light`).
   - Generate per-workspace env files: `npm run generate:env` (runs `scripts/sync-env.js`). Important before running apps that expect `.env`.
-  - Regenerate Tailwind classes: `npm run generate:classes` (`scripts/generate-tailwind-classes.js`).
   - Regenerate app icons: `npm run icons` (all faced apps), or target one app with `npm run icons:light`, `npm run icons:heavy`, or `npm run icons:extension`.
   - Regenerate the shared SVG icon manifest & components: `npm run icons:components` (`scripts/generate-component-icons.js`). `npm run generate:icons` remains as a compatibility alias.
   - Scan translations / i18n reports: `npm run scan-translations -- --open --vscode`.
@@ -33,7 +32,7 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
 - Project-specific conventions and patterns:
   - Workspace-aware commands: prefer `npm run <script> -w <workspace>` when invoking from repo root to ensure the correct working directory and package context.
   - Env handling: the canonical flow is a root `.env` + `npm run generate:env` to create minimal `.env` files per workspace. Do not assume a workspace has a complete `.env` unless generated.
-  - Tailwind class extraction: the repo uses a generator that writes `packages/core/classes.html` to keep utilities visible to Tailwind’s JIT/purge. When adding dynamic classes, run the generator.
+  - Tailwind source scanning: app-level CSS files declare shared scan roots with Tailwind `@source` directives, such as `packages/ui/src` and `packages/ui/dist`. Add new shared Tailwind usage under those scanned roots or update the app CSS sources.
   - App icons: `assets/icon.svg` is the canonical source. Web favicon settings live in `assets/favicon-settings.json`. Extension PNGs are generated into `apps/extension/public` for WXT auto-discovery. Run `npm run icons` or an app-specific `icons:*` command after changing either file.
   - UI icons: SVG sources live under `packages/ui/src/icons`. Add SVGs there and run `npm run icons:components` so the manifest and TSX components stay in sync.
   - i18n: translations live under `apps/*/src/i18n`. Use `scripts/scan-translations.js` to detect missing/unused keys and produce reports in `scripts/output`.
