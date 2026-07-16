@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.7.1](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.7.0...v1.7.1) (2026-07-16)
+
+
+### Bug Fixes
+
+* changelog and release syntax ([70cd132](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/70cd1323f77b0650174c7ca9e51a75b8adf1c3e5))
+* small ui tweaks ([d463b6e](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/d463b6e09d0c8c1e5cec5ca916b1dac9e6587c76))
+* tailwind classes ([f8bed1e](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/f8bed1eeaebd20c7400a6e17b447a1f589a0f74d))
+* tsconfig error ([66471d8](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/66471d8127df965a355a311995c646302c5e09f2))
+
 ## [1.7.0](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/compare/v1.6.0...v1.7.0) (2026-06-25)
 
 
@@ -167,4 +177,3 @@ All notable changes to this project will be documented in this file. See [standa
 * tauri runtime detection ([3d9814b](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/3d9814b3ab9fa45691871fae5dabd278e1db6ce9))
 * tsx icons and dynamic flag ([092ed3e](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/092ed3ed957285acd131976cdc166c93fc60f9d5))
 * UI and iOS UX ([267fc8a](http://forgejo-rsgkowkw48wwg0wk8wgw4oss.5.75.185.84.sslip.io/kiliannnnn/Galaxy/commit/267fc8a79d80731a9183e059dcbb0f136a93ab7e))
-
