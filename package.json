@@ -55,10 +55,7 @@
   "overrides": {
     "shell-quote": "^1.8.4",
     "uuid": "^11.1.1",
-    "tmp": "^0.2.7",
-    "@solidjs/start": {
-      "h3": "^2.0.1-rc.22"
-    }
+    "tmp": "^0.2.7"
   },
   "devDependencies": {
     "@realfavicongenerator/generate-favicon": "^0.8.3",
