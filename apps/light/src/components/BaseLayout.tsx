@@ -2,7 +2,6 @@ import type { JSX } from "solid-js";
 import { useLocation } from "@solidjs/router";
 import { Title, Meta, Link } from "@solidjs/meta";
 import { getRequestEvent } from "solid-js/web";
-import { isValidUrl, isInteger } from "core";
 import { getLangFromPathname, getRouteFromPathname, useTranslations } from "~/i18n/utils";
 import { getHreflangLinks } from "~/lib/hreflang";
 
@@ -17,9 +16,6 @@ function currentUrl(pathname: string): URL {
 	if (event) return new URL(event.request.url);
 	return new URL(pathname, window.location.origin);
 }
-
-const RYBBIT_URL = import.meta.env.PUBLIC_RYBBIT_URL;
-const RYBBIT_SITE_ID = import.meta.env.PUBLIC_RYBBIT_SITE_ID;
 
 export function BaseLayout(props: BaseLayoutProps) {
 	const location = useLocation();
@@ -36,9 +32,6 @@ export function BaseLayout(props: BaseLayoutProps) {
 			{hreflangLinks.map((l) => (
 				<Link rel="alternate" hreflang={l.hreflang} href={l.href} />
 			))}
-			{isValidUrl(RYBBIT_URL ?? "") && isInteger(RYBBIT_SITE_ID ?? "") ? (
-				<script src={RYBBIT_URL} data-site-id={RYBBIT_SITE_ID} defer />
-			) : null}
 			{props.children}
 		</>
 	);

@@ -7,8 +7,7 @@ interface ImportMetaEnv {
   readonly PUBLIC_SUPABASE_ANON_KEY: string
 
   // Optional Rybbit integration
-  readonly PUBLIC_RYBBIT_URL?: string
-  readonly PUBLIC_RYBBIT_SITE_ID?: string
+  readonly PUBLIC_RYBBIT_URL?: string // full script src, `?siteId=` included
 }
 
 interface ImportMeta {

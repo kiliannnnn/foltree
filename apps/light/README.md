@@ -80,7 +80,7 @@ keys, and maintenance levels outside `0`, `1`, or `2` fail during server startup
 ## Environment variables
 - Server-side: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `ADMIN_WHITELIST` (comma-separated IDs), `ADDITIONAL_PROTECTED_ROUTES`, `ADDITIONAL_ADMIN_ROUTES`, `ADDITIONAL_MAINTENANCE_BLOCKED_ROUTES`, `MAINTENANCE_LEVEL`
 - Billing: `API_BASE` or `PUBLIC_API_BASE`. Checkout and portal routes are resolved against the current request origin. Provider credentials belong only to `apps/server`.
-- Public (used in client or templates): `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `PUBLIC_RYBBIT_URL`, `PUBLIC_RYBBIT_SITE_ID`
+- Public (used in client or templates): `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `PUBLIC_RYBBIT_URL` (the full Rybbit script src, `?siteId=` included)
 
 The checkout adapter resolves `/success` and `/dashboard` against the current request origin and appends `checkout_id={CHECKOUT_ID}` to the success URL. The success page uses that ID server-side to display product-specific confirmation content without trusting purchase details supplied by the browser.
 
