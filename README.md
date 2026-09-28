@@ -11,6 +11,7 @@ Galaxy is a modern monorepo template and app collection used as the foundation f
 - App & package scripts (how to run/build/test)
 - Root-level custom scripts (what they do and usage)
 - `scripts/` utilities (detailed flags & examples)
+- Deploying one app (Coolify / Railpack / Docker)
 - Billing architecture (`BILLING.md`)
 - Contributing & notes
 - License
@@ -196,6 +197,12 @@ Note on workspace flags: The root uses npm workspace flags (`-w <workspace>`). F
   - Purpose: Split build into apps-only or packages-only.
   - Use when you only changed apps (fast) or only packages.
 
+- `npm run build:app -- <workspace...> [--dry-run]`
+  - Purpose: Build one deployable app and only the workspaces beneath it, in dependency order. See [Deploying one app](#deploying-one-app-coolify--railpack--docker).
+
+- `npm run start:server` and `npm run start:light`
+  - Purpose: Start the built API (`apps/server/dist/index.js`) or the built website (`apps/light/.output/server/index.mjs`).
+
 - `npm run clean`
   - Purpose: Remove dist artifacts across packages/apps using `rimraf`.
 
@@ -352,6 +359,62 @@ Flags (most important)
 
 Notes
 - The script attempts to parse JS/TS translation modules, falls back to heuristics when necessary, and can work without additional dependencies (Babel parser used if available for better AST matching).
+
+---
+
+## Deploying one app (Coolify / Railpack / Docker)
+
+A deploy container wants one app, not the whole repo. The root `npm run build` is
+wrong there for two reasons: it builds the Rust CLI (`apps/terminal`), and a Node
+image has no cargo; and it starts with `sync-env.js`, which exits 1 without a root
+`.env` — and on a host there never is one, because the environment comes from the
+platform.
+
+`scripts/build-app.js` resolves the requested app's dependency chain from every
+workspace's `package.json` and builds only that:
+
+```bash
+npm run build:app -- server --dry-run   # types → server
+npm run build:app -- light  --dry-run   # @galaxy/ui → types → core → light
+npm run build:app -- light              # build it for real
+```
+
+- The order is **derived, not hard-coded**. A new deployable app needs no change to
+  the script: declare its workspace dependencies (`"core": "*"`, `"types": "*"`, …)
+  in its own `package.json` and it falls out of the graph. An undeclared dependency
+  is a bug in that manifest — `core` imports `types`, so it declares it.
+- For each workspace it prefers a root `build:<dir>` script when one exists, else
+  `npm run build -w <package>`. That is how `@galaxy/ui` gets the icon codegen.
+  Add a root `build:<dir>` only if an app's build needs more than its own `build`.
+- `sync-env.js` runs **only when a root `.env` exists** — a local convenience, a
+  silent no-op on a host. Workspaces with no `build` script are skipped.
+
+**Railpack (Coolify's default build pack).** The root `Cargo.toml` makes Railpack
+detect a Rust project and run `cargo build`, which fails on missing system headers
+(`libdbus-sys`). `railpack.json` pins the Node provider. Build context stays the
+repo root for every service — npm workspaces resolve through the root lockfile, so
+a base directory of `apps/server` cannot install anything. Set per service:
+
+```
+# API
+RAILPACK_BUILD_CMD=npm run build:app -- server
+RAILPACK_START_CMD=npm run start:server
+
+# website
+RAILPACK_BUILD_CMD=npm run build:app -- light
+RAILPACK_START_CMD=npm run start:light
+HOST=0.0.0.0
+```
+
+Set the start command explicitly: a guessed one is how a platform ends up looking
+for some other framework's output path. `HOST=0.0.0.0` because Nitro otherwise
+binds loopback inside the container and the proxy cannot reach it; `apps/server`
+already binds `process.env.HOST ?? '0.0.0.0'` for the same reason.
+
+**Docker.** The same two commands work in a Dockerfile: `npm ci`, then
+`npm run build:app -- <app>`, then `npm run start:<app>`. Keep the build context at
+the repo root, and a `.dockerignore` that excludes `node_modules`, `target/` and
+`.env`.
 
 ---
 

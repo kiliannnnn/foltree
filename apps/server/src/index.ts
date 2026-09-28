@@ -111,7 +111,11 @@ const main = async () => {
   const fastify = await buildServer();
   try {
     await fastify.ready();
-    await fastify.listen({ port });
+    // Bind every interface, not Fastify's 127.0.0.1 default: inside a
+    // container that default is unreachable from outside, and the symptom is a
+    // healthy-looking process that never answers. HOST stays overridable for
+    // anyone who wants loopback only.
+    await fastify.listen({ port, host: process.env.HOST ?? '0.0.0.0' });
     console.log(`Galaxy API listening on ${base}`);
     console.log(`Swagger UI available at ${base}/docs`);
   } catch (err) {

@@ -21,6 +21,7 @@ Purpose: give an AI coding assistant the exact, actionable knowledge it needs to
   - Dev server: `npm run dev:server`.
   - Dev terminal CLI: `npm run dev:terminal` or `npm run dev:run -w terminal`.
   - Dev extension: `npm run dev:extension` or browser-specific scripts like `npm run dev:chromium -w extension` and `npm run dev:firefox -w extension`.
+  - Deploy build of a single app: `npm run build:app -- <workspace>` (`--dry-run` prints the chain). Derives the order from workspace manifests, skips cargo, and runs `sync-env.js` only if a root `.env` exists. Use it for Coolify/Railpack/Docker; see README "Deploying one app".
   - Full repo build: `npm run build` (runs `scripts/sync-env.js`, builds `types`, then builds `core/ui/terminal/extension/server/heavy/light`).
   - Generate per-workspace env files: `npm run generate:env` (runs `scripts/sync-env.js`). Important before running apps that expect `.env`.
   - Regenerate app icons: `npm run icons` (all faced apps), or target one app with `npm run icons:light`, `npm run icons:heavy`, or `npm run icons:extension`.
