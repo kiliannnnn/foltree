@@ -1,5 +1,5 @@
 import { createResource, Show, Suspense, ErrorBoundary } from "solid-js";
-import { useLocation } from "@solidjs/router";
+import { createAsync, useLocation } from "@solidjs/router";
 import { getLangFromPathname } from "~/i18n/utils";
 import { LINK_MUTED } from "~/lib/styles";
 import { Icon } from "~/components/Icon";
@@ -7,7 +7,7 @@ import { MainLayout } from "~/components/MainLayout";
 import { TipCard } from "~/components/billing/TipCard";
 import { fetchBillingProducts } from "~/lib/billing/client";
 import { getSocialLinks } from "~/lib/socials";
-import { getLocals } from "~/lib/locals";
+import { getSession } from "~/lib/session";
 
 const copyByLang = {
 	en: {
@@ -40,11 +40,11 @@ export function AboutPage() {
 	const location = useLocation();
 	const lang = getLangFromPathname(location.pathname);
 	const copy = copyByLang[lang];
-	const { user, isAdmin } = getLocals();
+	const session = createAsync(() => getSession());
 	const [tipProduct] = createResource(async () => (await fetchBillingProducts("tip"))[0]);
 
 	return (
-		<MainLayout title={copy.title} sidebar={false} user={user} isAdmin={isAdmin}>
+		<MainLayout title={copy.title} sidebar={false} user={session()?.user ?? null} isAdmin={session()?.isAdmin ?? false}>
 			<section class="container mx-auto px-6 py-20">
 				<div class="max-w-4xl mx-auto">
 					<h1 class="text-3xl sm:text-4xl font-bold mb-4">{copy.heading}</h1>

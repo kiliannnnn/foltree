@@ -1,7 +1,7 @@
-import { useLocation } from "@solidjs/router";
+import { createAsync, useLocation } from "@solidjs/router";
 import { getLangFromPathname } from "~/i18n/utils";
 import { MainLayout } from "~/components/MainLayout";
-import { getLocals } from "~/lib/locals";
+import { getSession } from "~/lib/session";
 
 const copyByLang = {
 	en: { title: "Administrator", heading: "Admin Panel", welcome: "Welcome to the admin panel" },
@@ -14,10 +14,10 @@ export function AdministratorPage() {
 	const location = useLocation();
 	const lang = getLangFromPathname(location.pathname);
 	const copy = copyByLang[lang];
-	const { user, isAdmin } = getLocals();
+	const session = createAsync(() => getSession());
 
 	return (
-		<MainLayout title={copy.title} user={user} isAdmin={isAdmin}>
+		<MainLayout title={copy.title} user={session()?.user ?? null} isAdmin={session()?.isAdmin ?? false}>
 			<h2>{copy.heading}</h2>
 			<p>{copy.welcome}</p>
 		</MainLayout>

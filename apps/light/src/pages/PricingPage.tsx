@@ -1,8 +1,8 @@
-import { useLocation } from "@solidjs/router";
+import { createAsync, useLocation } from "@solidjs/router";
 import { getLangFromPathname } from "~/i18n/utils";
 import { MainLayout } from "~/components/MainLayout";
 import { PricingContent } from "~/components/pages/PricingContent";
-import { getLocals } from "~/lib/locals";
+import { getSession } from "~/lib/session";
 
 const copyByLang = {
 	en: { title: "Pricing", description: "Clear, flexible plans designed to grow with you." },
@@ -15,10 +15,10 @@ export function PricingPage() {
 	const location = useLocation();
 	const lang = getLangFromPathname(location.pathname);
 	const copy = copyByLang[lang];
-	const { user, isAdmin } = getLocals();
+	const session = createAsync(() => getSession());
 
 	return (
-		<MainLayout title={copy.title} description={copy.description} user={user} isAdmin={isAdmin}>
+		<MainLayout title={copy.title} description={copy.description} user={session()?.user ?? null} isAdmin={session()?.isAdmin ?? false}>
 			<PricingContent />
 		</MainLayout>
 	);

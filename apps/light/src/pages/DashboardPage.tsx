@@ -1,11 +1,11 @@
 import { createResource, Show, For } from "solid-js";
 import { getRequestEvent, isServer } from "solid-js/web";
-import { useLocation } from "@solidjs/router";
+import { createAsync, useLocation } from "@solidjs/router";
 import { Alert, Badge, Button, Card, CardHeader, Select } from "@galaxy/ui";
 import type { BillingProduct, BillingSubscriptionResponse } from "types";
 import { getLangFromPathname } from "~/i18n/utils";
 import { MainLayout } from "~/components/MainLayout";
-import { getLocals } from "~/lib/locals";
+import { getSession } from "~/lib/session";
 
 // The original Astro app only built the full subscription-management UI for the
 // English dashboard; the fr/es/ja pages were left as a simple `<pre>` dump of the
@@ -21,12 +21,12 @@ const simpleTitleByLang = {
 export function DashboardPage() {
 	const location = useLocation();
 	const lang = getLangFromPathname(location.pathname);
-	const { user, isAdmin } = getLocals();
+	const session = createAsync(() => getSession());
 
 	if (lang !== "en") {
 		return (
-			<MainLayout title={simpleTitleByLang[lang]} user={user} isAdmin={isAdmin}>
-				<pre>{JSON.stringify(user, null, 2)}</pre>
+			<MainLayout title={simpleTitleByLang[lang]} user={session()?.user ?? null} isAdmin={session()?.isAdmin ?? false}>
+				<pre>{JSON.stringify(session()?.user ?? null, null, 2)}</pre>
 			</MainLayout>
 		);
 	}
@@ -45,12 +45,12 @@ export function DashboardPage() {
 	});
 
 	return (
-		<MainLayout title="Dashboard" user={user} isAdmin={isAdmin}>
+		<MainLayout title="Dashboard" user={session()?.user ?? null} isAdmin={session()?.isAdmin ?? false}>
 			<section class="container mx-auto px-6 py-10 space-y-6">
 				<div>
 					<p class="text-sm uppercase tracking-widest text-primary">Account</p>
 					<h1 class="mt-2 text-3xl font-black">Subscription</h1>
-					<p class="mt-2 text-muted-foreground">Signed in as {user?.email ?? ""}.</p>
+					<p class="mt-2 text-muted-foreground">Signed in as {session()?.user?.email ?? ""}.</p>
 				</div>
 
 				<Show when={data()}>
