@@ -52,9 +52,9 @@ export function FAB(props: FABProps) {
 					{props.user ? (
 						<>
 							<a class={`${FAB_BUTTON} z-50`} href={getRelativeLocaleUrl(lang, tRoute("dashboard"))} aria-label={t("auth.dashboard")} title={t("auth.dashboard")}>
-								<Icon name="person_outline" class="w-6 h-6" />
+								<Icon name="person_fill" class="w-6 h-6" />
 							</a>
-							<a class={`${FAB_BUTTON} z-50`} href="/api/auth/signout" aria-label={t("auth.signout")} title={t("auth.signout")}>
+							<a class={`${FAB_BUTTON} z-50`} href="/api/auth/signout" rel="external" aria-label={t("auth.signout")} title={t("auth.signout")}>
 								<Icon name="logout" class="w-6 h-6" />
 							</a>
 						</>

@@ -19,9 +19,9 @@ export function Avatar(props: AvatarProps) {
 		<div class="group relative">
 			<button type="button" aria-haspopup="menu" aria-label="Account menu" class={ICON_ACTION}>
 				{props.user ? (
-					<Icon name="person_outline" class="w-5 h-5" />
-				) : (
 					<Icon name="person_fill" class="w-5 h-5" />
+				) : (
+					<Icon name="person_outline" class="w-5 h-5" />
 				)}
 			</button>
 			<ul tabindex={0} class={`${POPOVER} ${MENU} top-0 mt-0 hidden group-focus-within:block ${props.dropdown === "dropdown-right" ? "left-full ml-2" : "right-0 top-full mt-2"}`}>
@@ -36,7 +36,7 @@ export function Avatar(props: AvatarProps) {
 							<a class={MENU_ITEM} href={getRelativeLocaleUrl(lang, tRoute("dashboard"))}>{t("auth.dashboard")}</a>
 						</li>
 						<li>
-							<a class={MENU_ITEM} href="/api/auth/signout">{t("auth.signout")}</a>
+							<a class={MENU_ITEM} href="/api/auth/signout" rel="external">{t("auth.signout")}</a>
 						</li>
 					</>
 				) : (
