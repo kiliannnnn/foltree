@@ -46,7 +46,13 @@ async function renderErrorResponse(event: FetchEvent, path: string, status: numb
 	});
 	const body = await upstream.text();
 	const headers = new Headers(upstream.headers);
+	// The body is re-sent as a plain string, so the upstream framing headers no
+	// longer apply: keeping `transfer-encoding: chunked` next to the length Node
+	// adds makes the response invalid ("Content-Length can't be present with
+	// Transfer-Encoding") and every 404 turns into a 500.
 	headers.delete("content-length");
+	headers.delete("transfer-encoding");
+	headers.delete("content-encoding");
 	return new HTTPResponse(body, { status, statusText: upstream.statusText, headers }) as unknown as Response;
 }
 
@@ -127,7 +133,9 @@ const auth: RequestMiddleware = async (event) => {
 	}
 
 	if (isProtectedRoute && !user) {
-		return Response.redirect(new URL(signInPath, url), 302);
+		const signIn = new URL(signInPath, url);
+		signIn.searchParams.set("returnTo", pathname);
+		return Response.redirect(signIn, 302);
 	}
 
 	if (isAuthRoute && user) {
