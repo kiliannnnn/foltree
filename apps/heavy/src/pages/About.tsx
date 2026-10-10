@@ -1,29 +1,8 @@
-import { Component, Show, createResource, createSignal } from "solid-js";
-import { Avatar, Alert, Button, Card, Input } from "@galaxy/ui";
+import { Component } from "solid-js";
+import { Avatar, Button, Card } from "@galaxy/ui";
 import { t } from "../i18n";
-import { createTipCheckout, getBillingProducts } from "../lib/billing";
-import { openBillingUrl } from "../lib/openBilling";
 
 export const About: Component = () => {
-  const [tips] = createResource(() => getBillingProducts("tip"));
-  const [amount, setAmount] = createSignal(5);
-  const [tipError, setTipError] = createSignal("");
-
-  const tip = async () => {
-    const product = tips()?.products[0];
-    if (!product) return;
-    setTipError("");
-    try {
-      const session = await createTipCheckout({
-        productId: product.id,
-        amount: Math.round(amount() * 100),
-      });
-      await openBillingUrl(session.url);
-    } catch (error) {
-      setTipError(error instanceof Error ? error.message : "Unable to create tip checkout.");
-    }
-  };
-
   return (
     <div class="px-4 py-6">
       <h1 class="mb-4 text-2xl font-bold">{t("about.title")}</h1>
@@ -67,31 +46,6 @@ export const About: Component = () => {
         </div>
       </div>
 
-      <Show when={tips()?.products[0]}>
-        {(product) => (
-          <Card class="mt-4">
-            <h2 class="text-lg font-semibold">{t("about.support.title")}</h2>
-            <p class="mt-2 text-[var(--text-muted)]">{t("about.support.description")}</p>
-            <div class="mt-4 flex flex-wrap items-end gap-3">
-              <Input
-                type="number"
-                label={`${t("about.support.amountLabel")} (${product().priceCurrency ?? "EUR"})`}
-                min={(product().customPrice?.minimumAmount ?? 100) / 100}
-                max={product().customPrice?.maximumAmount ? product().customPrice!.maximumAmount! / 100 : undefined}
-                step="0.01"
-                value={amount()}
-                onInput={(event) => setAmount(event.currentTarget.valueAsNumber)}
-              />
-              <Button onClick={tip}>{t("about.support.button")}</Button>
-            </div>
-            <Show when={tipError()}>
-              <div class="mt-3">
-                <Alert variant="danger">{tipError()}</Alert>
-              </div>
-            </Show>
-          </Card>
-        )}
-      </Show>
     </div>
   );
 };

@@ -6,33 +6,25 @@
     "packages/*",
     "apps/*"
   ],
-  "description": "",
-  "main": "index.js",
+  "description": "Turn folders into text, and text back into folders.",
   "scripts": {
-    "build": "node scripts/sync-env.js && npm run build -w types && npm run build -w core && node scripts/generate-component-icons.js && npm run build -w @galaxy/ui && npm run build -w terminal && npm run build:extension && npm run build -w server && npm run build -w heavy && npm run build -w light",
-    "build:apps": "node scripts/sync-env.js && npm run build -w terminal && npm run build:extension && npm run build -w server && npm run build -w heavy && npm run build -w light",
+    "build": "node scripts/sync-env.js && npm run build -w types && npm run build -w core && node scripts/generate-component-icons.js && npm run build -w @galaxy/ui && npm run build -w terminal && npm run build -w heavy && npm run build -w light",
+    "build:apps": "node scripts/sync-env.js && npm run build -w terminal && npm run build -w heavy && npm run build -w light",
     "build:packages": "node scripts/sync-env.js && npm run build -w types && npm run build -w core && node scripts/generate-component-icons.js && npm run build -w @galaxy/ui",
     "build:app": "node scripts/build-app.js",
-    "build:server": "npm run build -w server",
     "build:heavy": "npm run build -w heavy",
     "build:light": "npm run build -w light",
-    "start:server": "node apps/server/dist/index.js",
     "start:light": "node apps/light/.output/server/index.mjs",
     "build:terminal": "npm run build -w terminal",
-    "build:extension": "npm run build:all -w extension",
     "build:types": "npm run build -w types",
     "build:core": "npm run build -w core",
     "build:ui": "node scripts/generate-component-icons.js && npm run build -w @galaxy/ui",
     "clean": "rimraf ./packages/**/dist ./apps/**/dist ./apps/**/.output",
-    "pkgmac": "npm run pkgmac -w terminal && npm run tauri build -w heavy",
-    "pkgwin": "npm run pkgwin -w terminal && npm run tauri build -w heavy",
-    "pkglinux": "npm run pkglinux -w terminal && npm run tauri build -w heavy",
-    "pkgandroid": "npm run tauri android build -w heavy",
-    "pkgios": "npm run tauri ios build -w heavy",
-    "dev": "npm run dev -w server && npm run tauri:dev -w heavy && npm run dev -w light",
-    "dev:terminal": "npm run dev:run -w terminal",
-    "dev:extension": "npm run dev -w extension",
-    "dev:server": "npm run dev -w server",
+    "pkgmac": "npm run tauri build -w heavy",
+    "pkgwin": "npm run tauri build -w heavy",
+    "pkglinux": "npm run tauri build -w heavy",
+    "dev": "npm run dev -w light",
+    "dev:terminal": "npm run dev -w terminal --",
     "dev:heavy": "npm run tauri:dev -w heavy",
     "dev:light": "npm run dev -w light",
     "scan-translations": "node scripts/scan-translations.js --open --vscode",
@@ -40,17 +32,17 @@
     "icons": "node scripts/generate-app-icons.js all",
     "icons:light": "node scripts/generate-app-icons.js light",
     "icons:heavy": "node scripts/generate-app-icons.js heavy",
-    "icons:extension": "node scripts/generate-app-icons.js extension",
     "icons:components": "node scripts/generate-component-icons.js",
     "generate:icons": "npm run icons:components",
-    "test:billing:sandbox": "node scripts/test-billing-sandbox.js",
     "release:major": "standard-version --release-as major",
     "release:minor": "standard-version --release-as minor",
-    "release:patch": "standard-version --release-as patch"
+    "release:patch": "standard-version --release-as patch",
+    "test": "npm run test -w core -- --run && npm run test -w terminal",
+    "typecheck": "npm run typecheck -w core && npm run typecheck -w terminal && npm run typecheck -w heavy && npm run typecheck -w light"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "type": "module",
   "overrides": {
     "shell-quote": "^1.8.4",
@@ -68,8 +60,6 @@
     "typescript": "^5.9.2"
   },
   "dependencies": {
-    "@solid-primitives/i18n": "^2.2.1",
-    "@supabase/ssr": "^0.8.0",
-    "@supabase/supabase-js": "^2.80.0"
+    "@solid-primitives/i18n": "^2.2.1"
   }
 }

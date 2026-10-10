@@ -1,7 +1,6 @@
-import { createAsync, useLocation } from "@solidjs/router";
+import { useLocation } from "@solidjs/router";
 import { getLangFromPathname } from "~/i18n/utils";
 import { MainLayout } from "~/components/MainLayout";
-import { getSession } from "~/lib/session";
 
 const copyByLang = {
 	en: {
@@ -121,10 +120,9 @@ export function TermsOfUsePage() {
 	const location = useLocation();
 	const lang = getLangFromPathname(location.pathname);
 	const copy = copyByLang[lang];
-	const session = createAsync(() => getSession());
 
 	return (
-		<MainLayout title={copy.title} sidebar={false} user={session()?.user ?? null} isAdmin={session()?.isAdmin ?? false}>
+		<MainLayout title={copy.title}>
 			<section class="container mx-auto px-6 py-20">
 				<div class="max-w-3xl mx-auto">
 					<h1 class="text-3xl sm:text-4xl font-bold mb-4">{copy.heading}</h1>

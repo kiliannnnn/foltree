@@ -8,12 +8,7 @@ import { Icon } from "./Icon";
 import { Lang } from "./Lang";
 import { Theme } from "./ThemeIsland";
 
-export interface FABProps {
-	user: { id: string } | null;
-	isAdmin: boolean;
-}
-
-export function FAB(props: FABProps) {
+export function FAB() {
 	const location = useLocation();
 	const lang = getLangFromPathname(location.pathname);
 	const t = useTranslations(lang);
@@ -42,32 +37,6 @@ export function FAB(props: FABProps) {
 					<div title={t("language")} class={`${FAB_BUTTON} z-50`}>
 						<Lang dropdown="dropdown-right" />
 					</div>
-
-					{props.isAdmin ? (
-						<a class={`${FAB_BUTTON} z-50`} href={getRelativeLocaleUrl(lang, tRoute("admin"))} aria-label={t("auth.admin")} title={t("auth.admin")}>
-							<Icon name="shield_check_outline" class="w-6 h-6" />
-						</a>
-					) : null}
-
-					{props.user ? (
-						<>
-							<a class={`${FAB_BUTTON} z-50`} href={getRelativeLocaleUrl(lang, tRoute("dashboard"))} aria-label={t("auth.dashboard")} title={t("auth.dashboard")}>
-								<Icon name="person_fill" class="w-6 h-6" />
-							</a>
-							<a class={`${FAB_BUTTON} z-50`} href="/api/auth/signout" rel="external" aria-label={t("auth.signout")} title={t("auth.signout")}>
-								<Icon name="logout" class="w-6 h-6" />
-							</a>
-						</>
-					) : (
-						<>
-							<a class={`${FAB_BUTTON} z-50`} href={getRelativeLocaleUrl(lang, tRoute("signin"))} aria-label={t("auth.signin")} title={t("auth.signin")}>
-								<Icon name="login" class="w-6 h-6" />
-							</a>
-							<a class={`${FAB_BUTTON} z-50`} href={getRelativeLocaleUrl(lang, tRoute("signup"))} aria-label={t("auth.signup")} title={t("auth.signup")}>
-								<Icon name="person_add_outline" class="w-6 h-6" />
-							</a>
-						</>
-					)}
 
 					<a class={`${FAB_BUTTON} z-50`} href={getRelativeLocaleUrl(lang, tRoute("legal-info"))} aria-label={t("footer.legal")} title={t("footer.legal")}>
 						<Icon name="legal" class="w-6 h-6" />

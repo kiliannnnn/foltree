@@ -1,7 +1,6 @@
-import { createAsync, useLocation } from "@solidjs/router";
+import { useLocation } from "@solidjs/router";
 import { getLangFromPathname, getRelativeLocaleUrl, useTranslationsRoute } from "~/i18n/utils";
 import { MainLayout } from "~/components/MainLayout";
-import { getSession } from "~/lib/session";
 
 const copyByLang = {
 	en: {
@@ -16,7 +15,6 @@ const copyByLang = {
 			legalNotice: ["Legal Notice", "publisher and hosting identification (required in several jurisdictions)."],
 			copyright: ["Copyright Notice", "information about site copyright and rights."],
 			termsOfUse: ["Terms of Use", "rules for using the site and services."],
-			termsOfSale: ["Terms of Sale", "commercial conditions (if applicable)."],
 			accessibility: ["Accessibility Statement", "accessibility commitments and contact."],
 		},
 		howToTitle: "How to use these templates",
@@ -39,7 +37,6 @@ const copyByLang = {
 			legalNotice: ["Mentions légales", "identification de l'éditeur et de l'hébergeur (obligatoire dans plusieurs juridictions)."],
 			copyright: ["Avis de droits d'auteur", "informations sur le droit d'auteur du site et les droits associés."],
 			termsOfUse: ["Conditions d'utilisation", "règles d'utilisation du site et des services."],
-			termsOfSale: ["Conditions de vente", "conditions commerciales (le cas échéant)."],
 			accessibility: ["Déclaration d'accessibilité", "engagements en matière d'accessibilité et contact."],
 		},
 		howToTitle: "Comment utiliser ces modèles",
@@ -62,7 +59,6 @@ const copyByLang = {
 			legalNotice: ["Aviso legal", "identificación del editor y del alojamiento (requerido en varias jurisdicciones)."],
 			copyright: ["Aviso de derechos de autor", "información sobre derechos de autor del sitio y derechos asociados."],
 			termsOfUse: ["Términos de uso", "reglas para el uso del sitio y los servicios."],
-			termsOfSale: ["Condiciones de venta", "condiciones comerciales (si procede)."],
 			accessibility: ["Declaración de accesibilidad", "compromisos de accesibilidad y contacto."],
 		},
 		howToTitle: "Cómo usar estas plantillas",
@@ -85,7 +81,6 @@ const copyByLang = {
 			legalNotice: ["法的通知", "発行者およびホスティングの識別（いくつかの法域で必須）。"],
 			copyright: ["著作権に関する通知", "サイトの著作権および関連する権利についての情報。"],
 			termsOfUse: ["利用規約", "サイトおよびサービスの利用ルール。"],
-			termsOfSale: ["販売条件", "商取引に関する条件（該当する場合）。"],
 			accessibility: ["アクセシビリティに関する声明", "アクセシビリティへの取り組みと連絡先。"],
 		},
 		howToTitle: "これらのテンプレートの使い方",
@@ -103,10 +98,9 @@ export function LegalInfoPage() {
 	const lang = getLangFromPathname(location.pathname);
 	const tRoute = useTranslationsRoute(lang);
 	const copy = copyByLang[lang];
-	const session = createAsync(() => getSession());
 
 	return (
-		<MainLayout title={copy.title} sidebar={false} user={session()?.user ?? null} isAdmin={session()?.isAdmin ?? false}>
+		<MainLayout title={copy.title}>
 			<section class="container mx-auto px-6 py-20">
 				<div class="max-w-3xl mx-auto">
 					<h1 class="text-3xl sm:text-4xl font-bold mb-4">{copy.heading}</h1>
@@ -144,12 +138,6 @@ export function LegalInfoPage() {
 								{copy.links.termsOfUse[0]}
 							</a>{" "}
 							— {copy.links.termsOfUse[1]}
-						</li>
-						<li>
-							<a class="text-primary underline" href={getRelativeLocaleUrl(lang, tRoute("terms-of-sale"))}>
-								{copy.links.termsOfSale[0]}
-							</a>{" "}
-							— {copy.links.termsOfSale[1]}
 						</li>
 						<li>
 							<a class="text-primary underline" href={getRelativeLocaleUrl(lang, tRoute("accessibility"))}>

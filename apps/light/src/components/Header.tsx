@@ -5,15 +5,9 @@ import { ICON_ACTION, POPOVER } from "~/lib/styles";
 import { Icon } from "./Icon";
 import { Nav } from "./Nav";
 import { Lang } from "./Lang";
-import { Avatar } from "./Avatar";
 import { Theme } from "./ThemeIsland";
 
-export interface HeaderProps {
-	user: { id: string } | null;
-	isAdmin: boolean;
-}
-
-export function Header(props: HeaderProps) {
+export function Header() {
 	const location = useLocation();
 	const lang = getLangFromPathname(location.pathname);
 
@@ -29,7 +23,7 @@ export function Header(props: HeaderProps) {
 					</div>
 				</div>
 				<Button href={getRelativeLocaleUrl(lang, "")} variant="ghost" class="text-xl font-semibold">
-					Galaxy
+					Foltree
 				</Button>
 			</div>
 			<nav class="hidden justify-self-center lg:flex">
@@ -40,7 +34,6 @@ export function Header(props: HeaderProps) {
 					<Lang />
 					<Theme />
 				</div>
-				<Avatar user={props.user} isAdmin={props.isAdmin} />
 			</div>
 		</header>
 	);

@@ -1,18 +1,14 @@
 {
   "parserOpts": {
     "headerPattern": "^(\\w*)(?:\\(([\\w$.\\-*/ ]*)\\))?\\s*:\\s+(.*)$",
-    "headerCorrespondence": ["type", "scope", "subject"]
+    "headerCorrespondence": [
+      "type",
+      "scope",
+      "subject"
+    ]
   },
   "bumpFiles": [
     "package.json",
-    "package-lock.json",
-    {
-      "filename": "apps/terminal/Cargo.toml",
-      "updater": "scripts/standard-version-cargo-toml.cjs"
-    },
-    {
-      "filename": "Cargo.lock",
-      "updater": "scripts/standard-version-cargo-lock.cjs"
-    }
+    "package-lock.json"
   ]
 }

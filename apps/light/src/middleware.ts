@@ -1,28 +1,20 @@
 import { createMiddleware, type RequestMiddleware, type ResponseMiddleware } from "@solidjs/start/middleware";
-import { setCookie, deleteCookie, HTTPResponse } from "h3";
-import { createSupabaseServerClient } from "core";
+import { HTTPResponse } from "h3";
 import { getLangFromUrl } from "~/i18n/utils";
 import {
 	createMiddlewareRoutePolicy,
-	getLocalizedHomePath,
-	getLocalizedRoutePath,
 	normalizeRoutePathname,
 	parseMaintenanceLevel,
 	routeMatches,
-	type Locale,
 } from "~/lib/middleware/routes";
 import type { FetchEvent } from "@solidjs/start/server";
 
 const routePolicy = createMiddlewareRoutePolicy({
-	additionalProtectedRoutes: import.meta.env.ADDITIONAL_PROTECTED_ROUTES,
-	additionalAdminRoutes: import.meta.env.ADDITIONAL_ADMIN_ROUTES,
 	additionalMaintenanceBlockedRoutes: import.meta.env.ADDITIONAL_MAINTENANCE_BLOCKED_ROUTES,
 });
 const maintenanceLevel = parseMaintenanceLevel(import.meta.env.MAINTENANCE_LEVEL);
 
 const errorPages = {
-	401: "/error/401",
-	403: "/error/403",
 	404: "/error/404",
 	418: "/error/418",
 	503: "/error/503",
@@ -73,86 +65,6 @@ const maintenance: RequestMiddleware = async (event) => {
 	}
 };
 
-const auth: RequestMiddleware = async (event) => {
-	const url = new URL(event.request.url);
-	const pathname = normalizeRoutePathname(url.pathname);
-	const lang = getLangFromUrl(url) as Locale;
-	const isAdminRoute = routeMatches(pathname, routePolicy.adminRoutes);
-	const isProtectedRoute = routeMatches(pathname, routePolicy.protectedRoutes);
-	const signInPath = getLocalizedRoutePath("signin", lang);
-	const signUpPath = getLocalizedRoutePath("signup", lang);
-	const isAuthRoute = pathname === signInPath || pathname === signUpPath;
-
-	let user: App.RequestEventLocals["sb_user"] | null = null;
-	const cookieSetter = {
-		set(name: string, value: string, options?: any) {
-			setCookie(event.nativeEvent, name, value, options);
-		},
-	};
-	const supabase = createSupabaseServerClient(event.request, cookieSetter);
-	event.locals.supabase = supabase;
-	event.locals.isAdmin = false;
-
-	if (supabase) {
-		try {
-			const { data, error } = await supabase.auth.getUser();
-			if (error) {
-				deleteCookie(event.nativeEvent, "sb-access-token", { path: "/" });
-				deleteCookie(event.nativeEvent, "sb-refresh-token", { path: "/" });
-			}
-			if (data.user) {
-				user = {
-					id: data.user.id,
-					email: data.user.email ?? "",
-					name: data.user.user_metadata?.name,
-					emailConfirmedAt: data.user.email_confirmed_at ?? "",
-					lastSignInAt: data.user.last_sign_in_at ?? "",
-					createdAt: data.user.created_at ?? "",
-					updatedAt: data.user.updated_at ?? "",
-				};
-			}
-		} catch {
-			deleteCookie(event.nativeEvent, "sb-access-token", { path: "/" });
-			deleteCookie(event.nativeEvent, "sb-refresh-token", { path: "/" });
-		}
-		event.locals.sb_user = user;
-	} else {
-		event.locals.sb_user = null;
-		deleteCookie(event.nativeEvent, "sb-access-token", { path: "/" });
-		deleteCookie(event.nativeEvent, "sb-refresh-token", { path: "/" });
-
-		if (isAdminRoute) {
-			return renderErrorResponse(event, `/error/404?l=${lang}`, 404);
-		}
-		if (isProtectedRoute) {
-			return renderErrorResponse(event, `/error/401?l=${lang}`, 401);
-		}
-		if (isAuthRoute) {
-			return renderErrorResponse(event, `/error/503?l=${lang}`, 503);
-		}
-	}
-
-	if (isProtectedRoute && !user) {
-		const signIn = new URL(signInPath, url);
-		signIn.searchParams.set("returnTo", pathname);
-		return Response.redirect(signIn, 302);
-	}
-
-	if (isAuthRoute && user) {
-		return Response.redirect(new URL(getLocalizedHomePath(lang), url), 302);
-	}
-
-	const adminWhitelist = (import.meta.env.ADMIN_WHITELIST ?? "")
-		.split(",")
-		.map((id: string) => id.trim())
-		.filter(Boolean);
-
-	event.locals.isAdmin = Boolean(user && adminWhitelist.includes(user.id));
-	if (isAdminRoute && !event.locals.isAdmin) {
-		return renderErrorResponse(event, `/error/403?l=${lang}`, 403);
-	}
-};
-
 // Mirrors Astro's post-render `status` middleware: pages under /error/{code} get
 // their real HTTP status forced (they'd otherwise render with a 200), and any page
 // that organically rendered with a known error status (e.g. an unmatched route
@@ -180,6 +92,6 @@ async function status(event: FetchEvent) {
 }
 
 export default createMiddleware({
-	onRequest: [maintenance, auth],
+	onRequest: [maintenance],
 	onBeforeResponse: [status as ResponseMiddleware],
 });

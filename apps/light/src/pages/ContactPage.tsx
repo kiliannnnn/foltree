@@ -1,12 +1,11 @@
 import { createSignal, Show } from "solid-js";
-import { createAsync, useLocation } from "@solidjs/router";
+import { useLocation } from "@solidjs/router";
 import { Alert, Button, Card, Input, Textarea } from "@galaxy/ui";
 import { getLangFromPathname, getRelativeLocaleUrl, useTranslationsRoute } from "~/i18n/utils";
 import { LINK_MUTED } from "~/lib/styles";
 import { Icon } from "~/components/Icon";
 import { MainLayout } from "~/components/MainLayout";
 import { getSocialLinks } from "~/lib/socials";
-import { getSession } from "~/lib/session";
 
 const copyByLang = {
 	en: {
@@ -116,7 +115,6 @@ export function ContactPage() {
 	const lang = getLangFromPathname(location.pathname);
 	const tRoute = useTranslationsRoute(lang);
 	const copy = copyByLang[lang];
-	const session = createAsync(() => getSession());
 	const [submitted, setSubmitted] = createSignal(false);
 
 	function handleSubmit(e: SubmitEvent) {
@@ -136,7 +134,7 @@ export function ContactPage() {
 	}
 
 	return (
-		<MainLayout title={copy.title} sidebar={false} user={session()?.user ?? null} isAdmin={session()?.isAdmin ?? false}>
+		<MainLayout title={copy.title}>
 			<section class="container mx-auto px-6 py-20">
 				<div class="max-w-3xl mx-auto">
 					<h1 class="text-3xl sm:text-4xl font-bold mb-4">{copy.heading}</h1>

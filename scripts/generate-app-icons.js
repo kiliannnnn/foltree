@@ -6,7 +6,6 @@ import {
   generateFaviconFiles,
   generateFaviconHtml,
 } from "@realfavicongenerator/generate-favicon";
-import { scaleSvg } from "@realfavicongenerator/generate-favicon/dist/svg/index.js";
 import {
   getNodeImageAdapter,
   loadAndConvertToSvg,
@@ -17,8 +16,6 @@ const source = path.join(root, "assets/icon.svg");
 const settings = path.join(root, "assets/favicon-settings.json");
 const faviconData = path.join(root, "apps/light/.generated/favicon-data.json");
 const lightPublic = path.join(root, "apps/light/public");
-const extensionPublic = path.join(root, "apps/extension/public");
-const extensionIconSizes = [16, 32, 48, 128];
 
 const toBytes = async (data) => {
   if (data instanceof Blob) {
@@ -46,22 +43,6 @@ const generateLightIcons = async () => {
   await writeFile(faviconData, `${JSON.stringify(html, null, 2)}\n`);
 };
 
-const generateExtensionIcons = async () => {
-  const imageAdapter = await getNodeImageAdapter();
-  const masterIcon = await loadAndConvertToSvg(source);
-
-  await mkdir(extensionPublic, { recursive: true });
-  await Promise.all(extensionIconSizes.map(async (size) => {
-    const icon = await imageAdapter.convertSvgToPng(
-      scaleSvg(masterIcon, size, imageAdapter),
-    );
-    await writeFile(
-      path.join(extensionPublic, `icon-${size}.png`),
-      await toBytes(icon),
-    );
-  }));
-};
-
 const commands = {
   heavy: [
     "npm",
@@ -79,7 +60,7 @@ const commands = {
 
 const requestedTarget = process.argv[2] ?? "all";
 const targets = requestedTarget === "all"
-  ? ["light", "heavy", "extension"]
+  ? ["light", "heavy"]
   : [requestedTarget];
 
 for (const target of targets) {
@@ -88,15 +69,10 @@ for (const target of targets) {
     await generateLightIcons();
     continue;
   }
-  if (target === "extension") {
-    console.info("[icons] generating extension icons");
-    await generateExtensionIcons();
-    continue;
-  }
 
   const command = commands[target];
   if (!command) {
-    console.error(`Unknown icon target "${target}". Use light, heavy, extension, or all.`);
+    console.error(`Unknown icon target "${target}". Use light, heavy, or all.`);
     process.exit(1);
   }
 

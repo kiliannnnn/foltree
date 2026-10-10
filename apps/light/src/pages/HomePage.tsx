@@ -1,7 +1,6 @@
-import { createAsync, useLocation } from "@solidjs/router";
+import { useLocation } from "@solidjs/router";
 import { Button } from "@galaxy/ui";
 import { getLangFromPathname, getRelativeLocaleUrl, useTranslationsRoute } from "~/i18n/utils";
-import { getSession } from "~/lib/session";
 import { Icon } from "~/components/Icon";
 import { MainLayout } from "~/components/MainLayout";
 
@@ -43,11 +42,10 @@ export function HomePage() {
 	const location = useLocation();
 	const lang = getLangFromPathname(location.pathname);
 	const tRoute = useTranslationsRoute(lang);
-	const session = createAsync(() => getSession());
 	const copy = copyByLang[lang];
 
 	return (
-		<MainLayout title={copy.title} user={session()?.user ?? null} isAdmin={session()?.isAdmin ?? false}>
+		<MainLayout title={copy.title}>
 			<section class="flex-1 flex items-center justify-center">
 				<div class="max-w-3xl text-center px-6 py-20">
 					<Icon name="galaxy" class="w-16 h-16 mx-auto mb-6" />

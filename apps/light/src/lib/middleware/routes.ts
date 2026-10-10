@@ -5,19 +5,13 @@ export type Locale = keyof typeof routes;
 export type CanonicalRouteKey = keyof (typeof routes)[typeof defaultLang];
 
 export interface MiddlewareRouteEnvironment {
-	additionalProtectedRoutes?: string;
-	additionalAdminRoutes?: string;
 	additionalMaintenanceBlockedRoutes?: string;
 }
 
 export interface MiddlewareRoutePolicy {
-	protectedRoutes: readonly string[];
-	adminRoutes: readonly string[];
 	maintenanceBlockedRoutes: readonly string[];
 }
 
-const DEFAULT_PROTECTED_ROUTES: CanonicalRouteKey[] = ['dashboard'];
-const DEFAULT_ADMIN_ROUTES: CanonicalRouteKey[] = ['admin'];
 const DEFAULT_MAINTENANCE_BLOCKED_ROUTES: CanonicalRouteKey[] = ['contact'];
 const locales = Object.keys(routes) as Locale[];
 
@@ -90,15 +84,6 @@ function expandRouteEntries(entries: readonly string[]): string[] {
 export function createMiddlewareRoutePolicy(
 	environment: MiddlewareRouteEnvironment,
 ): MiddlewareRoutePolicy {
-	const adminEntries = [
-		...DEFAULT_ADMIN_ROUTES,
-		...parseRouteEntries(environment.additionalAdminRoutes, 'ADDITIONAL_ADMIN_ROUTES'),
-	];
-	const protectedEntries = [
-		...DEFAULT_PROTECTED_ROUTES,
-		...adminEntries,
-		...parseRouteEntries(environment.additionalProtectedRoutes, 'ADDITIONAL_PROTECTED_ROUTES'),
-	];
 	const maintenanceBlockedEntries = [
 		...DEFAULT_MAINTENANCE_BLOCKED_ROUTES,
 		...parseRouteEntries(
@@ -108,8 +93,6 @@ export function createMiddlewareRoutePolicy(
 	];
 
 	return {
-		protectedRoutes: expandRouteEntries(protectedEntries),
-		adminRoutes: expandRouteEntries(adminEntries),
 		maintenanceBlockedRoutes: expandRouteEntries(maintenanceBlockedEntries),
 	};
 }
