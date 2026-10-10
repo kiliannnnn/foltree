@@ -1,0 +1,19 @@
+@import "@galaxy/ui/styles.css";
+@import "tailwindcss";
+@source "../../../packages/ui/src";
+@source "../../../packages/ui/dist";
+
+/* default: show outline, hide filled */
+.icon_filled { display: none !important; }
+.icon_outline { display: inline-block !important; }
+
+/* when parent gets an "active" class (router activeClass), swap visibility */
+.active .icon_filled { display: inline-block !important; }
+.active .icon_outline { display: none !important; }
+
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+  overscroll-behavior: none;
+}

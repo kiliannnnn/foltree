@@ -1,0 +1,46 @@
+{
+  "icon": {
+    "desktop": {
+      "regularIconTransformation": {
+        "type": "none",
+        "backgroundRadius": 0,
+        "backgroundColor": "#ffffff",
+        "imageScale": 1,
+        "brightness": 1
+      },
+      "darkIconType": "none",
+      "darkIconTransformation": {
+        "type": "invert",
+        "backgroundRadius": 0,
+        "backgroundColor": "#ffffff",
+        "imageScale": 1,
+        "brightness": 1
+      }
+    },
+    "touch": {
+      "transformation": {
+        "type": "background",
+        "backgroundRadius": 0.2,
+        "backgroundColor": "#ffffff",
+        "imageScale": 0.75,
+        "brightness": 1
+      },
+      "appTitle": "Foltree"
+    },
+    "webAppManifest": {
+      "transformation": {
+        "type": "background",
+        "backgroundRadius": 0.2,
+        "backgroundColor": "#ffffff",
+        "imageScale": 0.75,
+        "brightness": 1
+      },
+      "name": "Foltree",
+      "shortName": "Foltree",
+      "backgroundColor": "#ffffff",
+      "themeColor": "#ffffff"
+    }
+  },
+  "path": "/",
+  "skipMetadataInjection": false
+}

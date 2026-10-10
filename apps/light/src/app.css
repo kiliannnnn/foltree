@@ -1,0 +1,26 @@
+@import "@galaxy/ui/styles.css";
+@import "tailwindcss";
+
+@source "../../../packages/ui/src";
+@source "../../../packages/ui/dist";
+
+/* Map the design-system semantic tokens onto canonical Tailwind colour
+   utilities (text-foreground, bg-background, text-muted-foreground,
+   text-primary…). `inline` keeps the underlying var() at the use-site so
+   theme switching (data-theme) stays live. */
+@theme inline {
+	--color-background: var(--bg);
+	--color-foreground: var(--text);
+	--color-muted-foreground: var(--text-muted);
+	--color-primary: var(--accent);
+}
+
+/* Surface texture + body colours come from @galaxy/ui base.css; we only need
+   to advertise the colour scheme so native UI (scrollbars, form chrome) follows. */
+html {
+	background: var(--bg);
+}
+
+[data-theme="dark"] {
+	color-scheme: dark;
+}

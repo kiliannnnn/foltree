@@ -1,0 +1,15 @@
+# Cargo.toml (racine)
+[workspace]
+members = [
+    "apps/terminal",
+]
+exclude = [
+    "apps/heavy/src-tauri",
+]
+
+resolver = "2"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1

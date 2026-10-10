@@ -1,0 +1,26 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "dev": "ts-node src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.1.0",
+    "@fastify/swagger": "^9.5.1",
+    "@fastify/swagger-ui": "^5.2.3",
+    "@polar-sh/sdk": "^0.47.1",
+    "@supabase/supabase-js": "^2.57.4",
+    "dotenv": "^17.4.2",
+    "fastify": "^5.4.0",
+    "fastify-raw-body": "^5.0.0",
+    "types": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.2.1",
+    "vitest": "^4.1.8"
+  }
+}
