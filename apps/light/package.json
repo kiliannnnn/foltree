@@ -13,14 +13,13 @@
     "@solidjs/meta": "^0.29.4",
     "@solidjs/router": "^0.16.3",
     "@solidjs/start": "^2.0.5",
-    "@supabase/ssr": "^0.8.0",
-    "@supabase/supabase-js": "^2.48.1",
     "core": "*",
     "nitro": "^3.0.260903-beta",
     "solid-js": "^1.9.5",
     "types": "*",
     "vite": "^8.3.0",
-    "zod": "^4.4.3"
+    "zod": "^4.4.3",
+    "workbench": "*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
@@ -28,5 +27,7 @@
   },
   "engines": {
     "node": ">=22"
-  }
+  },
+  "version": "4.0.0",
+  "description": "Foltree website"
 }

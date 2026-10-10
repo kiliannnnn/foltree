@@ -3,6 +3,7 @@
 
 @source "../../../packages/ui/src";
 @source "../../../packages/ui/dist";
+@source "../../../packages/workbench/src";
 
 /* Map the design-system semantic tokens onto canonical Tailwind colour
    utilities (text-foreground, bg-background, text-muted-foreground,

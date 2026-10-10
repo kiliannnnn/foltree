@@ -6,19 +6,11 @@ import { Icon } from "./Icon";
 import { Lang } from "./Lang";
 import { Theme } from "./ThemeIsland";
 
-const tipLabels: Record<string, string> = {
-	en: "Leave a tip",
-	fr: "Laisser un pourboire",
-	es: "Dejar una propina",
-	ja: "チップを送る",
-};
-
 export function Footer() {
 	const location = useLocation();
 	const lang = getLangFromPathname(location.pathname);
 	const t = useTranslations(lang);
 	const tRoute = useTranslationsRoute(lang);
-	const tipLabel = tipLabels[lang];
 
 	return (
 		<footer class="border-t border-[var(--border)] bg-[var(--surface)] px-6 py-8 text-[var(--text)] sm:px-10 sm:py-10">
@@ -41,11 +33,6 @@ export function Footer() {
 							<li>
 								<a class={LINK_MUTED} href={getRelativeLocaleUrl(lang, tRoute("accessibility"))}>
 									{t("nav.accessibility")}
-								</a>
-							</li>
-							<li>
-								<a class={`${LINK_MUTED} text-sm opacity-75`} href={`${getRelativeLocaleUrl(lang, tRoute("about"))}#support`}>
-									{tipLabel}
 								</a>
 							</li>
 						</ul>
@@ -101,10 +88,10 @@ export function Footer() {
 					<div class="flex flex-col gap-4 order-4 lg:order-1 sm:col-span-3 lg:col-span-1 items-center text-center lg:items-start lg:text-left">
 						<div class="w-full flex items-center justify-between gap-4">
 							<div class="flex items-center gap-3">
-								<Icon name="galaxy" class="w-16 h-16 lg:w-12 lg:h-12" />
+								<Icon name="foltree" class="w-16 h-16 lg:w-12 lg:h-12 text-[var(--accent)]" />
 								<div>
-									<p class="font-bold">Galaxy</p>
-									<p class="text-sm opacity-90">Exploring the sky, one page at a time</p>
+									<p class="font-bold">Foltree</p>
+									<p class="text-sm opacity-90">{t("footer.tagline")}</p>
 								</div>
 							</div>
 
@@ -120,16 +107,7 @@ export function Footer() {
 								href={getRelativeLocaleUrl(lang, tRoute("copyright"))}
 								aria-label={t("nav.copyright")}
 							>
-								Copyright © {new Date().getFullYear()} All rights reserved
-							</a>
-							<a
-								class="opacity-60 hover:opacity-100 transition-opacity duration-300"
-								href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-								target="_blank"
-								rel="noopener noreferrer"
-								aria-label="Easter egg"
-							>
-								🎸
+								© {new Date().getFullYear()} Foltree
 							</a>
 						</div>
 					</div>

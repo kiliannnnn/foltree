@@ -1,5 +1,5 @@
 import { Component, createSignal, onCleanup, onMount } from "solid-js";
-import { Card, Input, Select, Switch } from "@galaxy/ui";
+import { Card, Select } from "@galaxy/ui";
 import { currentLocale, setLocale, t } from "../i18n";
 
 type ThemeSelection = "light" | "deep-field";
@@ -10,9 +10,6 @@ function readThemeSelection(): ThemeSelection {
 }
 
 export const Settings: Component = () => {
-  const [displayName, setDisplayName] = createSignal("");
-  const [compact, setCompact] = createSignal(false);
-  const [analytics, setAnalytics] = createSignal(true);
   const [themeSelection, setThemeSelection] = createSignal<ThemeSelection>("light");
   const [langSelection, setLangSelection] = createSignal<string>("en");
 
@@ -61,10 +58,6 @@ export const Settings: Component = () => {
       <h1 class="mb-4 text-2xl font-bold">{t("settings.title")}</h1>
 
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <Card>
-          <h2 class="mb-3 text-lg font-semibold">{t("settings.account.title")}</h2>
-          <Input placeholder={t("settings.account.displayNamePlaceholder")} value={displayName()} onInput={(event) => setDisplayName(event.currentTarget.value)} />
-        </Card>
 
         <Card>
           <h2 class="mb-3 text-lg font-semibold">{t("settings.language.title")}</h2>
@@ -116,25 +109,6 @@ export const Settings: Component = () => {
           </div>
         </Card>
 
-        <Card>
-          <h2 class="mb-3 text-lg font-semibold">{t("settings.preferences.title")}</h2>
-          <div class="grid gap-4">
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <div class="font-medium">{t("settings.appearance.compactUILabel")}</div>
-                <div class="text-sm text-[var(--text-muted)]">{t("settings.appearance.compactUIDescription")}</div>
-              </div>
-              <Switch checked={compact()} onChange={(event) => setCompact(event.currentTarget.checked)} />
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <div class="font-medium">{t("settings.preferences.analyticsLabel")}</div>
-                <div class="text-sm text-[var(--text-muted)]">{t("settings.preferences.analyticsDescription")}</div>
-              </div>
-              <Switch checked={analytics()} onChange={(event) => setAnalytics(event.currentTarget.checked)} />
-            </div>
-          </div>
-        </Card>
       </div>
     </div>
   );

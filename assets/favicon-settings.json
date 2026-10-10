@@ -19,26 +19,26 @@
     },
     "touch": {
       "transformation": {
-        "type": "background",
+        "type": "none",
         "backgroundRadius": 0.2,
         "backgroundColor": "#ffffff",
-        "imageScale": 0.75,
+        "imageScale": 1,
         "brightness": 1
       },
       "appTitle": "Foltree"
     },
     "webAppManifest": {
       "transformation": {
-        "type": "background",
+        "type": "none",
         "backgroundRadius": 0.2,
         "backgroundColor": "#ffffff",
-        "imageScale": 0.75,
+        "imageScale": 1,
         "brightness": 1
       },
       "name": "Foltree",
       "shortName": "Foltree",
       "backgroundColor": "#ffffff",
-      "themeColor": "#ffffff"
+      "themeColor": "#a85e1d"
     }
   },
   "path": "/",

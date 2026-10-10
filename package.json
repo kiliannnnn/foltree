@@ -8,9 +8,9 @@
   ],
   "description": "Turn folders into text, and text back into folders.",
   "scripts": {
-    "build": "node scripts/sync-env.js && npm run build -w types && npm run build -w core && node scripts/generate-component-icons.js && npm run build -w @galaxy/ui && npm run build -w terminal && npm run build -w heavy && npm run build -w light",
-    "build:apps": "node scripts/sync-env.js && npm run build -w terminal && npm run build -w heavy && npm run build -w light",
-    "build:packages": "node scripts/sync-env.js && npm run build -w types && npm run build -w core && node scripts/generate-component-icons.js && npm run build -w @galaxy/ui",
+    "build": "npm run build:packages && npm run build -w terminal && npm run build -w heavy && npm run build -w light",
+    "build:apps": "npm run build -w terminal && npm run build -w heavy && npm run build -w light",
+    "build:packages": "node scripts/sync-env.js && npm run build -w types && npm run build -w core && node scripts/generate-component-icons.js && npm run build -w @galaxy/ui && npm run build -w workbench",
     "build:app": "node scripts/build-app.js",
     "build:heavy": "npm run build -w heavy",
     "build:light": "npm run build -w light",
@@ -38,7 +38,8 @@
     "release:minor": "standard-version --release-as minor",
     "release:patch": "standard-version --release-as patch",
     "test": "npm run test -w core -- --run && npm run test -w terminal",
-    "typecheck": "npm run typecheck -w core && npm run typecheck -w terminal && npm run typecheck -w heavy && npm run typecheck -w light"
+    "typecheck": "npm run typecheck -w core && npm run typecheck -w workbench && npm run typecheck -w terminal && npm run typecheck -w heavy && npm run typecheck -w light",
+    "build:workbench": "npm run build -w workbench"
   },
   "keywords": [],
   "author": "",

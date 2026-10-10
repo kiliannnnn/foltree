@@ -1,7 +1,7 @@
 {
   "name": "heavy",
   "version": "4.0.0",
-  "description": "",
+  "description": "Foltree desktop app",
   "type": "module",
   "scripts": {
     "start": "vite",
@@ -10,8 +10,7 @@
     "serve": "vite preview",
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
-    "tauri:dev:android": "tauri android dev",
-    "tauri:dev:ios": "tauri ios dev"
+    "typecheck": "tsc --noEmit"
   },
   "license": "MIT",
   "dependencies": {
@@ -23,7 +22,9 @@
     "core": "*",
     "solid-js": "^1.9.3",
     "tailwindcss": "^4.1.11",
-    "types": "*"
+    "types": "*",
+    "@tauri-apps/plugin-dialog": "^2",
+    "workbench": "*"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2",
