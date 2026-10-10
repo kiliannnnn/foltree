@@ -95,7 +95,13 @@ export const desktopPlatform: Platform = {
   watchFolderDrops(onFolder, onHover) {
     let unlisten: (() => void) | null = null;
     let disposed = false;
-    getCurrentWebview()
+    let webview;
+    try {
+      webview = getCurrentWebview();
+    } catch {
+      return () => undefined; // outside Tauri (a plain browser tab): no drops
+    }
+    webview
       .onDragDropEvent(async (event) => {
         const payload = event.payload;
         if (payload.type === "enter" || payload.type === "over") onHover(true);

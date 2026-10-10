@@ -10,7 +10,7 @@
   "scripts": {
     "build": "npm run build:packages && npm run build -w terminal && npm run build -w heavy && npm run build -w light",
     "build:apps": "npm run build -w terminal && npm run build -w heavy && npm run build -w light",
-    "build:packages": "node scripts/sync-env.js && npm run build -w types && npm run build -w core && node scripts/generate-component-icons.js && npm run build -w @galaxy/ui && npm run build -w workbench",
+    "build:packages": "npm run build -w types && npm run build -w core && node scripts/generate-component-icons.js && npm run build -w @galaxy/ui && npm run build -w workbench",
     "build:app": "node scripts/build-app.js",
     "build:heavy": "npm run build -w heavy",
     "build:light": "npm run build -w light",

@@ -11,7 +11,7 @@ const copyByLang = {
 		quickLinksTitle: "Quick links",
 		links: {
 			privacy: ["Privacy Policy", "explains personal data handling and rights (GDPR-ready)."],
-			cookies: ["Cookie Policy", "details cookies used (theme, Supabase session) and cookieless analytics (Rybbit)."],
+			cookies: ["Cookie Policy", "details cookies used (theme, editor preferences) and cookieless analytics (Rybbit)."],
 			legalNotice: ["Legal Notice", "publisher and hosting identification (required in several jurisdictions)."],
 			copyright: ["Copyright Notice", "information about site copyright and rights."],
 			termsOfUse: ["Terms of Use", "rules for using the site and services."],
@@ -19,7 +19,7 @@ const copyByLang = {
 		},
 		howToTitle: "How to use these templates",
 		howTo:
-			"These pages are written as starter templates. Replace the highlighted placeholders with your organization's details. If you operate in the EU, review the GDPR sections and add any data retention periods or processor subcontracts relevant to your integrations (Supabase, Rybbit).",
+			"These pages are written as starter templates. Replace the highlighted placeholders with your organization's details. If you operate in the EU, review the GDPR sections and add any data retention periods or processor subcontracts relevant to your integrations (Rybbit).",
 		contactTitle: "Contact & legal requests",
 		contactPrefix: "For legal requests (data access, takedown, DMCA, accessibility complaints) contact:",
 		contactSuffix: "Keep copies of correspondence and include clear identifiers (URLs, screenshots) when reporting issues.",
@@ -33,7 +33,7 @@ const copyByLang = {
 		quickLinksTitle: "Liens rapides",
 		links: {
 			privacy: ["Politique de confidentialité", "explique le traitement des données personnelles et les droits des personnes concernées (conforme au RGPD)."],
-			cookies: ["Politique de cookies", "détaille les cookies utilisés (thème, session Supabase) et l'analytique sans cookies (Rybbit)."],
+			cookies: ["Politique de cookies", "détaille les cookies utilisés (thème, préférences de l’éditeur) et l'analytique sans cookies (Rybbit)."],
 			legalNotice: ["Mentions légales", "identification de l'éditeur et de l'hébergeur (obligatoire dans plusieurs juridictions)."],
 			copyright: ["Avis de droits d'auteur", "informations sur le droit d'auteur du site et les droits associés."],
 			termsOfUse: ["Conditions d'utilisation", "règles d'utilisation du site et des services."],
@@ -41,7 +41,7 @@ const copyByLang = {
 		},
 		howToTitle: "Comment utiliser ces modèles",
 		howTo:
-			"Ces pages sont fournies comme modèles. Remplacez les éléments factices par ceux de votre organisation. Si vous opérez dans l'UE, revoyez les sections RGPD et ajoutez les durées de conservation ou les sous-traitants de traitement pertinents (Supabase, Rybbit).",
+			"Ces pages sont fournies comme modèles. Remplacez les éléments factices par ceux de votre organisation. Si vous opérez dans l'UE, revoyez les sections RGPD et ajoutez les durées de conservation ou les sous-traitants de traitement pertinents (Rybbit).",
 		contactTitle: "Contact et demandes légales",
 		contactPrefix: "Pour les demandes légales (accès aux données, suppression, DMCA, réclamations d'accessibilité), contactez :",
 		contactSuffix: "Conservez des copies des échanges et fournissez des identifiants clairs (URLs, captures) lors du signalement d'un problème.",
@@ -55,7 +55,7 @@ const copyByLang = {
 		quickLinksTitle: "Enlaces rápidos",
 		links: {
 			privacy: ["Política de privacidad", "explica el tratamiento de datos personales y los derechos de los interesados (compatible con GDPR)."],
-			cookies: ["Política de cookies", "detalla las cookies utilizadas (tema, sesión de Supabase) y la analítica sin cookies (Rybbit)."],
+			cookies: ["Política de cookies", "detalla las cookies utilizadas (tema, preferencias del editor) y la analítica sin cookies (Rybbit)."],
 			legalNotice: ["Aviso legal", "identificación del editor y del alojamiento (requerido en varias jurisdicciones)."],
 			copyright: ["Aviso de derechos de autor", "información sobre derechos de autor del sitio y derechos asociados."],
 			termsOfUse: ["Términos de uso", "reglas para el uso del sitio y los servicios."],
@@ -63,7 +63,7 @@ const copyByLang = {
 		},
 		howToTitle: "Cómo usar estas plantillas",
 		howTo:
-			"Estas páginas están escritas como plantillas iniciales. Reemplace los marcadores por los datos de su organización. Si opera en la UE, revise las secciones de GDPR y añada los periodos de conservación o subcontratistas de tratamiento pertinentes (Supabase, Rybbit).",
+			"Estas páginas están escritas como plantillas iniciales. Reemplace los marcadores por los datos de su organización. Si opera en la UE, revise las secciones de GDPR y añada los periodos de conservación o subcontratistas de tratamiento pertinentes (Rybbit).",
 		contactTitle: "Contacto y solicitudes legales",
 		contactPrefix: "Para solicitudes legales (acceso a datos, eliminación, DMCA, reclamaciones de accesibilidad) contacte a:",
 		contactSuffix: "Conserve copias de la correspondencia e incluya identificadores claros (URLs, capturas) al reportar incidencias.",
@@ -77,7 +77,7 @@ const copyByLang = {
 		quickLinksTitle: "クイックリンク",
 		links: {
 			privacy: ["プライバシーポリシー", "個人データの取り扱いと利用者の権利を説明します（GDPR対応）。"],
-			cookies: ["クッキーポリシー", "使用されるクッキー（テーマ、Supabaseセッション）とクッキーレスの解析（Rybbit）を詳述します。"],
+			cookies: ["クッキーポリシー", "使用されるクッキー（テーマ、エディタの設定）とクッキーレスの解析（Rybbit）を詳述します。"],
 			legalNotice: ["法的通知", "発行者およびホスティングの識別（いくつかの法域で必須）。"],
 			copyright: ["著作権に関する通知", "サイトの著作権および関連する権利についての情報。"],
 			termsOfUse: ["利用規約", "サイトおよびサービスの利用ルール。"],
@@ -85,7 +85,7 @@ const copyByLang = {
 		},
 		howToTitle: "これらのテンプレートの使い方",
 		howTo:
-			"これらのページはスターターテンプレートです。組織の情報に置き換えてください。EUで運用する場合は、GDPRに関するセクションを確認し、保存期間や処理委託先（Supabase、Rybbit）を追加してください。",
+			"これらのページはスターターテンプレートです。組織の情報に置き換えてください。EUで運用する場合は、GDPRに関するセクションを確認し、保存期間や処理委託先（Rybbit）を追加してください。",
 		contactTitle: "連絡先と法的な要求",
 		contactPrefix: "法的な要求（データアクセス、削除、DMCA、アクセシビリティに関する苦情）は次の宛先までご連絡ください:",
 		contactSuffix: "やり取りのコピーを保管し、問題を報告する際は明確な識別子（URL、スクリーンショット）を添えてください。",

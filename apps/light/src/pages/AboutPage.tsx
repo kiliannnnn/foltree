@@ -10,25 +10,25 @@ const copyByLang = {
 		title: "About",
 		heading: "About Kilian",
 		bio:
-			"Hi — I'm Kilian, a French developer who particularly enjoys working with JavaScript and TypeScript to build awesome websites and more. I created Galaxy to speed up new projects with my favorite tools and practices.",
+			"Hi — I'm Kilian, a French developer who particularly enjoys working with JavaScript and TypeScript to build awesome websites and more. I built Foltree because I kept retyping folder structures for READMEs, and recreating by hand the ones chat assistants suggested.",
 	},
 	fr: {
 		title: "À propos",
 		heading: "À propos de Kilian",
 		bio:
-			"Bonjour, je m'appelle Kilian, je suis un développeur français qui aime particulièrement travailler avec JavaScript et TypeScript pour créer des sites web géniaux et bien plus encore. J'ai créé Galaxy afin d'accélérer la mise en place de nouveaux projets grâce à mes outils et pratiques préférés.",
+			"Bonjour, je m'appelle Kilian, je suis un développeur français qui aime particulièrement travailler avec JavaScript et TypeScript pour créer des sites web géniaux et bien plus encore. J'ai créé Foltree parce que je retapais sans cesse des arborescences pour mes README, et recréais à la main celles que proposaient les assistants de chat.",
 	},
 	es: {
 		title: "Acerca",
 		heading: "Acerca de Kilian",
 		bio:
-			"Hola, soy Kilian, un desarrollador francés al que le encanta trabajar con JavaScript y TypeScript para crear sitios web increíbles y mucho más. Creé Galaxy para acelerar nuevos proyectos con mis herramientas y prácticas favoritas.",
+			"Hola, soy Kilian, un desarrollador francés al que le encanta trabajar con JavaScript y TypeScript para crear sitios web increíbles y mucho más. Creé Foltree porque no paraba de reescribir estructuras de carpetas para mis README y de recrear a mano las que proponían los asistentes de chat.",
 	},
 	ja: {
-		title: "役",
+		title: "について",
 		heading: "Kilianについて",
 		bio:
-			"こんにちは。私はキリアンです。フランス人開発者として、特にJavaScriptとTypeScriptを使った素晴らしいウェブサイトなどの構築を楽しんでいます。お気に入りのツールと手法で新規プロジェクトを迅速に進めるため、Galaxyを作成しました。",
+			"こんにちは。私はキリアンです。フランス人開発者として、特にJavaScriptとTypeScriptを使った素晴らしいウェブサイトなどの構築を楽しんでいます。README のためにフォルダ構成を何度も書き直したり、チャットアシスタントが提案した構成を手作業で作ったりしていたので、Foltree を作りました。",
 	},
 };
 

@@ -1,0 +1,62 @@
+name: ci
+
+on:
+  # Only the default branch runs on push; branches with a PR are covered by
+  # pull_request, so nothing runs twice.
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: test, typecheck, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build shared packages
+        run: npm run build:packages
+
+      - name: Test
+        run: npm test
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build the CLI and the website
+        run: npm run build -w terminal && npm run build -w light
+
+      - name: Scan and rebuild this repository in every format
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/foltree-ci"
+          # Scan a clean export: build output is full of extensionless files
+          # (Rust's target/, for one) that text formats read back as folders.
+          mkdir -p "$out/foltree"
+          git archive HEAD | tar -x -C "$out/foltree"
+          cd "$out"
+          foltree() { node "$GITHUB_WORKSPACE/apps/terminal/dist/bin.js" "$@"; }
+          foltree scan foltree -f tree -o "$out/baseline.tree"
+          for format in indented tree ascii markdown json yaml paths; do
+            echo "--- $format ---"
+            foltree scan foltree -f "$format" --summary -o "$out/structure.$format"
+            foltree build -i "$out/structure.$format" -o "$out/rebuilt/$format"
+            # A rebuild of the scan must render identically to the original.
+            foltree scan "$out/rebuilt/$format/foltree" -f tree -o "$out/rebuilt.$format.tree"
+            diff "$out/baseline.tree" "$out/rebuilt.$format.tree"
+          done

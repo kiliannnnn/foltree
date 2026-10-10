@@ -28,7 +28,6 @@ pnpm-debug.log*
 # IDE hidden folder
 .idea/
 .vscode/
-.github/
 
 # rust build artifacts 
 target/

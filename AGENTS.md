@@ -8,9 +8,18 @@
 This project was initialized from the Galaxy monorepo template. The original
 template agent instructions are preserved in `AGENTS.template.md`. The
 Python/Tk version of Foltree is kept at the `legacy-python` tag.
+`HANDOFF.md` holds the current state and next steps.
 
-Use `package.json` for npm workspace scripts and `apps/heavy/src-tauri` for
-Tauri native configuration.
+- Logic belongs in `packages/core` (platform-free; `core/node` for `node:fs`).
+  The editor UI belongs in `packages/workbench`, shared by `apps/heavy`
+  (Tauri) and `apps/light` (website). Platform code stays in the apps.
+- The apps import the packages' `dist/`: run `npm run build:packages` after
+  changing `core`, `ui` or `workbench`. Restart the website's dev server
+  after rebuilding them; it can serve half-built packages otherwise.
+- The website must keep `ssr.noExternal` for `@galaxy/ui` and `workbench`
+  (`apps/light/vite.config.ts`), or every page hangs in dev.
+- `@galaxy/ui`'s `Icon` strips `width`/`height` attributes from the whole
+  SVG, so icons must not use `<rect>`/`<image>`: draw them with paths.
 
-Prefer focused changes, workspace-aware npm commands such as
-`npm run test -w core`, and package-local verification before broader builds.
+Verify with `npm test`, `npm run typecheck` and package-local builds, e.g.
+`npm run build -w light`; `cargo check` in `apps/heavy/src-tauri` for Rust.

@@ -27,7 +27,7 @@ export function ErrorPage(props: ErrorPageProps) {
 			<div class="relative z-10 w-full max-w-3xl rounded-3xl border border-[var(--border)] bg-[var(--surface)]/80 p-6 shadow-2xl backdrop-blur sm:p-8">
 				<div class="flex min-h-112 flex-col gap-4 sm:gap-6">
 					<div class="flex items-start justify-between text-[11px] font-semibold uppercase tracking-[0.3em] text-[var(--accent)] sm:text-xs sm:tracking-[0.35em]">
-						<span>Galaxy</span>
+						<span>Foltree</span>
 						<Theme />
 					</div>
 

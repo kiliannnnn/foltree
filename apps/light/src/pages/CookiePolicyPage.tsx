@@ -13,8 +13,8 @@ const copyByLang = {
 		s2Title: "2. Cookies we use",
 		theme: "Theme cookie",
 		themeDesc: "— stores your light/dark theme preference so the site keeps the same appearance between visits.",
-		supabase: "Supabase session",
-		supabaseDesc: "— a secure cookie used to maintain your Supabase connection while you're signed in.",
+		prefs: "Editor preferences",
+		prefsDesc: "— your Foltree settings (format, scan options, ignore patterns), kept in your browser's local storage and never sent anywhere.",
 		rybbit: "Rybbit (analytics)",
 		rybbitDesc:
 			"— analytics are handled by a self-hosted Rybbit script loaded in the page head. Rybbit does not use cookies for analytics; server-side records are accessible only to the site owner and are used to improve the website. If enabled, anonymous usage data to measure site performance. We don't sell this data.",
@@ -35,8 +35,8 @@ const copyByLang = {
 		s2Title: "2. Cookies que nous utilisons",
 		theme: "Cookie de thème",
 		themeDesc: "— conserve votre préférence clair/sombre.",
-		supabase: "Session Supabase",
-		supabaseDesc: "— cookie sécurisé pour maintenir la connexion Supabase lorsque vous êtes connecté.",
+		prefs: "Préférences de l’éditeur",
+		prefsDesc: "— vos réglages Foltree (format, options d’analyse, motifs à ignorer), conservés dans le stockage local de votre navigateur et jamais envoyés.",
 		rybbit: "Rybbit (analytics)",
 		rybbitDesc:
 			"— les analytics sont gérés par un script Rybbit auto-hébergé chargé dans la balise head. Rybbit n'utilise pas de cookies pour l'analytics ; les enregistrements côté serveur ne sont consultables que par le propriétaire du site et servent à améliorer le site. Données anonymes pour mesurer les performances du site. Nous ne vendons pas ces données.",
@@ -57,8 +57,8 @@ const copyByLang = {
 		s2Title: "2. Cookies que usamos",
 		theme: "Cookie de tema",
 		themeDesc: "— mantiene su preferencia claro/oscuro.",
-		supabase: "Sesión Supabase",
-		supabaseDesc: "— cookie segura para mantener su conexión Supabase si inicia sesión.",
+		prefs: "Preferencias del editor",
+		prefsDesc: "— tus ajustes de Foltree (formato, opciones de análisis, patrones a ignorar), guardados en el almacenamiento local del navegador y nunca enviados.",
 		rybbit: "Rybbit (analytics)",
 		rybbitDesc:
 			"— las analíticas se gestionan mediante un script Rybbit autoalojado cargado en el head de la página. Rybbit no utiliza cookies para las analíticas; los registros del servidor solo pueden ser consultados por el propietario y se usan para mejorar el sitio. Datos anónimos para medir el rendimiento del sitio. No vendemos estos datos.",
@@ -79,8 +79,8 @@ const copyByLang = {
 		s2Title: "2. 使用するクッキー",
 		theme: "テーマ用クッキー",
 		themeDesc: "— ライト/ダークの表示設定を保持します。",
-		supabase: "Supabase セッション",
-		supabaseDesc: "— サインイン時にセッションを維持するための安全なクッキー。",
+		prefs: "エディタの設定",
+		prefsDesc: "— Foltree の設定 (形式、スキャン設定、除外パターン)。ブラウザのローカルストレージに保存され、外部に送信されることはありません。",
 		rybbit: "Rybbit（分析）",
 		rybbitDesc:
 			"— ページのheadで読み込まれるセルフホストのRybbitスクリプトで解析を行います。Rybbitは解析にクッキーを使用しません。サーバー側の記録はサイト所有者のみが閲覧でき、サイト改善に使用されます。サイトのパフォーマンス測定のための匿名データ。これらのデータは販売しません。",
@@ -116,7 +116,7 @@ export function CookiePolicyPage() {
 							<strong>{copy.theme}</strong> {copy.themeDesc}
 						</li>
 						<li>
-							<strong>{copy.supabase}</strong> {copy.supabaseDesc}
+							<strong>{copy.prefs}</strong> {copy.prefsDesc}
 						</li>
 						<li>
 							<strong>{copy.rybbit}</strong> {copy.rybbitDesc}
