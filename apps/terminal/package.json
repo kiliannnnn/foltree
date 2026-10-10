@@ -1,0 +1,29 @@
+{
+  "name": "terminal",
+  "version": "4.0.0",
+  "description": "Foltree command line: turn folders into text, and text back into folders.",
+  "type": "module",
+  "bin": {
+    "foltree": "dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "npm run clean && tsc",
+    "dev": "tsx src/bin.ts",
+    "test": "vitest --run",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "core": "*"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.8"
+  }
+}
