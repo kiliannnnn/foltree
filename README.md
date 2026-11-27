@@ -26,15 +26,15 @@ Requires Node.js 22 or newer. The desktop app also needs Rust and the
 [Tauri prerequisites](https://tauri.app/start/prerequisites/).
 
 ```bash
-npm install
-npm run build:packages     # shared packages the apps import
+bun install
+bun run build:packages     # shared packages the apps import
 ```
 
 | | |
 |---|---|
-| Website | `npm run dev:light`, then open <http://localhost:4321> |
-| Desktop app | `npm run dev:heavy` |
-| CLI | `npm run build -w terminal && npm link -w terminal`, then `foltree --help` |
+| Website | `bun run dev:light`, then open <http://localhost:4321> |
+| Desktop app | `bun run dev:heavy` |
+| CLI | `bun run --filter terminal build && npm link -w terminal`, then `foltree --help` |
 
 ## 🖥️ The app
 
@@ -147,8 +147,8 @@ website (browser file APIs, or a zip) all run the same code.
 
 ```bash
 npm test             # core and CLI test suites
-npm run typecheck    # every workspace
-npm run build        # everything, apps included
+bun run typecheck    # every workspace
+bun run build        # everything, apps included
 ```
 
 The Python version (3.1) is kept at the `legacy-python` tag.

@@ -17,20 +17,20 @@ Requirements: Node.js (>=22) and npm or pnpm.
 1. Install dependencies
 
 ```bash
-npm install
+bun install
 ```
 
 2. Dev server
 
 ```bash
-npm run dev
+bun run dev
 ```
 
 3. Build/preview
 
 ```bash
-npm run build
-npm run preview
+bun run build
+bun run preview
 ```
 
 ## Middleware & protected routes
@@ -119,7 +119,7 @@ live in `assets/favicon-settings.json`.
 From the repository root, run:
 
 ```bash
-npm run icons:light
+bun run icons:light
 ```
 
 The command updates the generated files in this app's `public/` directory.
