@@ -24,5 +24,6 @@
     "core": "*"
   },
   "devDependencies": {
+    "@types/node": "^26"
   }
 }
