@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from 'bun:test';
 import { Node } from "../src/tree/node.ts";
 import { ParseError, detectFormat, parse } from "../src/tree/parse.ts";
 import { FORMATS, render } from "../src/tree/render.ts";

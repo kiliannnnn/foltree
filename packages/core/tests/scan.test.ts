@@ -1,6 +1,6 @@
 import { symlinkSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from 'bun:test';
 import { scan } from "../src/node/index.ts";
 import { IgnoreRules } from "../src/tree/ignore.ts";
 import { ScanError } from "../src/tree/scan.ts";

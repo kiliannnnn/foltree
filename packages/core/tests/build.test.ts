@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from 'bun:test';
 import { build, scan } from "../src/node/index.ts";
 import { plan } from "../src/tree/build.ts";
 import { IgnoreRules } from "../src/tree/ignore.ts";

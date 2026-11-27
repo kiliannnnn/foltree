@@ -7,8 +7,7 @@
   "scripts": {
     "clean": "bun run --bun rimraf dist",
     "build": "bun run clean && bun run --bun tsc",
-    "test": "vitest",
-    "test:ui": "vitest --ui",
+    "test": "bun test ./tests",
     "typecheck": "bun run --bun tsc --noEmit"
   },
   "keywords": [],
@@ -16,8 +15,6 @@
   "license": "ISC",
   "type": "module",
   "devDependencies": {
-    "@vitest/ui": "^4.1.8",
-    "vitest": "^4.1.8"
   },
   "dependencies": {
     "types": "*"

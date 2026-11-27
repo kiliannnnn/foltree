@@ -24,6 +24,5 @@
     "core": "*"
   },
   "devDependencies": {
-    "vitest": "^4.1.8"
   }
 }

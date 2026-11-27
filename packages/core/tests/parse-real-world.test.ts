@@ -1,7 +1,7 @@
 // Structures as people actually paste them: from chat answers, the `tree`
 // command, Windows, `find`, `git ls-files`, hand-written READMEs.
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from 'bun:test';
 import { Node } from "../src/tree/node.ts";
 import { ParseError, detectFormat, parse } from "../src/tree/parse.ts";
 import { render } from "../src/tree/render.ts";
