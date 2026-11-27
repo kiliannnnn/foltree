@@ -22,24 +22,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      # The CLI itself runs on Node (it is a Node tool), so Node stays installed.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
-      - run: npm ci
+      - run: bun install --frozen-lockfile
 
       - name: Build shared packages
-        run: npm run build:packages
+        run: bun run build:packages
 
       - name: Test
-        run: npm test
+        run: bun run test
 
       - name: Typecheck
-        run: npm run typecheck
+        run: bun run typecheck
 
       - name: Build the CLI and the website
-        run: npm run build -w terminal && npm run build -w light
+        run: bun run --filter terminal build && bun run --filter light build
 
       - name: Scan and rebuild this repository in every format
         run: |
