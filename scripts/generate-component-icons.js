@@ -243,6 +243,12 @@ async function main() {
     }
   }
 
+  // Sort by name so the manifest is deterministic (readdir order differs between Node and Bun).
+  const byName = (a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+  entries.sort(byName);
+  compImports.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  compEntries.sort(byName);
+
   let out = `// GENERATED FILE - DO NOT EDIT\n// Icons manifest generated from ${path.relative(process.cwd(), SRC)}\n\n`;
   for (const imp of compImports) {
     out += `import ${imp.var} from '${imp.path}';\n`;
