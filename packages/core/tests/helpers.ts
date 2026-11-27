@@ -1,7 +1,7 @@
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterEach } from "vitest";
+import { afterEach } from 'bun:test';
 import { Node } from "../src/tree/node.ts";
 
 /** A temporary directory removed after the current test. */
