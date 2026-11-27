@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /*
 sync-env.js
 Copy only required env keys from repo root .env into workspace/package .env files.

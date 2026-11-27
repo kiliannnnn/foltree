@@ -44,18 +44,7 @@ const generateLightIcons = async () => {
 };
 
 const commands = {
-  heavy: [
-    "npm",
-    [
-      "run",
-      "tauri",
-      "-w",
-      "heavy",
-      "--",
-      "icon",
-      source,
-    ],
-  ],
+  heavy: ["bun", ["run", "tauri", "icon", source], path.join(root, "apps/heavy")],
 };
 
 const requestedTarget = process.argv[2] ?? "all";
@@ -76,10 +65,10 @@ for (const target of targets) {
     process.exit(1);
   }
 
-  const [executable, args] = command;
+  const [executable, args, commandCwd] = command;
   console.info(`[icons] generating ${target} icons`);
   const result = spawnSync(executable, args, {
-    cwd: root,
+    cwd: commandCwd ?? root,
     stdio: "inherit",
   });
 

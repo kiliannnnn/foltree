@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /*
 Scan translation JSON files and search source files for usages.
 Reports:

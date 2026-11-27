@@ -27,7 +27,7 @@
   },
   "scripts": {
     "clean": "rimraf dist",
-    "build": "npm run clean && tsc -p tsconfig.json && node scripts/copy-assets.js"
+    "build": "bun run clean && tsc -p tsconfig.json && bun scripts/copy-assets.js"
   },
   "keywords": [
     "solid",
