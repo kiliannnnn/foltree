@@ -57,7 +57,7 @@ async function main() {
     if (targetExists) {
       const walkSync = (d) => {
         const out = [];
-        for (const dirent of fsSync.readdirSync(d, { withFileTypes: true })) {
+        for (const dirent of fsSync.readdirSync(d, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
           const full = path.join(d, dirent.name);
           if (dirent.isDirectory()) out.push(...walkSync(full));
           else if (/\.svg$/i.test(dirent.name)) out.push(full);
@@ -190,7 +190,7 @@ async function main() {
   if (targetExists) {
     const walkSync = (d) => {
       const out = [];
-      for (const dirent of fsSync.readdirSync(d, { withFileTypes: true })) {
+      for (const dirent of fsSync.readdirSync(d, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
         const full = path.join(d, dirent.name);
         if (dirent.isDirectory()) out.push(...walkSync(full));
         else if (/\.svg$/i.test(dirent.name)) out.push(full);
@@ -243,7 +243,7 @@ async function main() {
     }
   }
 
-  let out = `// GENERATED FILE - DO NOT EDIT\n// Icons manifest generated from ${SRC}\n\n`;
+  let out = `// GENERATED FILE - DO NOT EDIT\n// Icons manifest generated from ${path.relative(process.cwd(), SRC)}\n\n`;
   for (const imp of compImports) {
     out += `import ${imp.var} from '${imp.path}';\n`;
   }
