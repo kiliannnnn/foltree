@@ -20,7 +20,7 @@
     "build:types": "bun run --filter types build",
     "build:core": "bun run --filter core build",
     "build:ui": "bun scripts/generate-component-icons.js && bun run --filter @galaxy/ui build",
-    "clean": "rimraf ./packages/**/dist ./apps/**/dist ./apps/**/.output",
+    "clean": "bun run --bun rimraf ./packages/**/dist ./apps/**/dist ./apps/**/.output",
     "pkgmac": "cd apps/heavy && bun run tauri build",
     "pkgwin": "cd apps/heavy && bun run tauri build",
     "pkglinux": "cd apps/heavy && bun run tauri build",

@@ -5,11 +5,11 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "clean": "rimraf dist",
-    "build": "bun run clean && tsc",
+    "clean": "bun run --bun rimraf dist",
+    "build": "bun run clean && bun run --bun tsc",
     "test": "vitest",
     "test:ui": "vitest --ui",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "bun run --bun tsc --noEmit"
   },
   "keywords": [],
   "author": "",

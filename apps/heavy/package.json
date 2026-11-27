@@ -4,13 +4,13 @@
   "description": "Foltree desktop app",
   "type": "module",
   "scripts": {
-    "start": "vite",
-    "dev": "vite",
-    "build": "vite build",
-    "serve": "vite preview",
-    "tauri": "tauri",
-    "tauri:dev": "tauri dev",
-    "typecheck": "tsc --noEmit"
+    "start": "bun run --bun vite",
+    "dev": "bun run --bun vite",
+    "build": "bun run --bun vite build",
+    "serve": "bun run --bun vite preview",
+    "tauri": "bunx --bun @tauri-apps/cli",
+    "tauri:dev": "bunx --bun @tauri-apps/cli dev",
+    "typecheck": "bun run --bun tsc --noEmit"
   },
   "license": "MIT",
   "dependencies": {

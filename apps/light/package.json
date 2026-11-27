@@ -2,11 +2,11 @@
   "name": "light",
   "type": "module",
   "scripts": {
-    "dev": "vite dev --port 4321",
-    "build": "vite build",
+    "dev": "bun run --bun vite dev --port 4321",
+    "build": "bun run --bun vite build",
     "start": "node .output/server/index.mjs",
-    "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "preview": "bun run --bun vite preview",
+    "typecheck": "bun run --bun tsc --noEmit"
   },
   "dependencies": {
     "@galaxy/ui": "*",

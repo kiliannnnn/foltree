@@ -10,11 +10,11 @@
     "dist"
   ],
   "scripts": {
-    "clean": "rimraf dist",
-    "build": "bun run clean && tsc",
+    "clean": "bun run --bun rimraf dist",
+    "build": "bun run clean && bun run --bun tsc",
     "dev": "tsx src/bin.ts",
     "test": "vitest --run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "bun run --bun tsc --noEmit"
   },
   "license": "MIT",
   "engines": {
