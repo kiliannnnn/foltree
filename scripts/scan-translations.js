@@ -7,7 +7,7 @@ Reports:
  - occurrences (file, path, line)
 
 Usage:
- node scripts/scan-translations.js --translations apps/heavy/src/i18n --src apps --src packages
+ bun scripts/scan-translations.js --translations apps/heavy/src/i18n --src apps --src packages
 
 If no args provided, defaults try to find common locations.
 */
@@ -440,7 +440,7 @@ function extractStaticTCalls(ast) {
 async function main() {
   const args = parseArgs(argv);
   if (args.help) {
-    console.log('Usage: node scripts/scan-translations.js --translations <path> --src <srcPath> --out <report.json>');
+    console.log('Usage: bun scripts/scan-translations.js --translations <path> --src <srcPath> --out <report.json>');
     process.exit(0);
   }
 

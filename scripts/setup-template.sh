@@ -15,6 +15,9 @@ Actions performed:
 - update Tauri product name, app title, extension name, identifier, Cargo package/lib names and Rust crate call
 - update the Rust terminal package, binary name, artifact names, release env vars and install/update scripts
 - replace common app-facing Galaxy labels with the new project name
+- remove the generated Android/iOS projects (src-tauri/gen/android, gen/apple), which
+  still carry the template identifier; recreate them with `bun run --filter heavy tauri:init:android`
+  and `bun run --filter heavy tauri:init:ios`
 - commit changes and push the current branch to origin
 EOF
 }
@@ -133,17 +136,30 @@ if [[ "$BACKED_UP_AGENTS" == true ]]; then
 
 This project was initialized from an upstream template. The original template agent instructions are preserved in \`AGENTS.template.md\`.
 
-Use \`package.json\` for npm workspace scripts, \`Cargo.toml\` for the Rust terminal workspace, and \`apps/heavy/src-tauri\` for Tauri native configuration.
+Use \`package.json\` for workspace scripts, \`Cargo.toml\` for the Rust terminal workspace, and \`apps/heavy/src-tauri\` for Tauri native configuration.
 
-Prefer focused changes, workspace-aware npm commands such as \`npm run build -w terminal\`, and package-local verification before broader builds.
+Prefer focused changes, workspace-aware commands such as \`bun run --filter terminal build\`, and package-local verification before broader builds.
 
 AGENTS_EOF
   echo "- replaced AGENTS.md with project-specific agent instructions"
 fi
 
 echo "Updating project names and template placeholders..."
-if command -v node >/dev/null 2>&1; then
-  node - "$DISPLAY_NAME" "$PROJECT_SLUG" "$CRATE_NAME" "$ENV_PREFIX" <<'NODE'
+# Bun is the repo runtime; Node works too. The script goes through a temp file
+# because `bun -` does not read a program from stdin.
+if command -v bun >/dev/null 2>&1; then
+  js_runtime=bun
+elif command -v node >/dev/null 2>&1; then
+  js_runtime=node
+else
+  js_runtime=""
+fi
+if [ -n "$js_runtime" ]; then
+  rename_script="$(mktemp "${TMPDIR:-/tmp}/setup-template.XXXXXX")"
+  mv "$rename_script" "$rename_script.cjs"
+  rename_script="$rename_script.cjs"
+  trap 'rm -f "$rename_script"' EXIT
+  cat >"$rename_script" <<'NODE'
 const fs = require("fs");
 
 const [displayName, slug, crateName, envPrefix] = process.argv.slice(2);
@@ -218,7 +234,7 @@ updateJson("assets/favicon-settings.json", (data) => {
 updateJson("apps/terminal/package.json", (data) => {
   data.description = `Rust terminal CLI for ${displayName}`;
   if (data.scripts) {
-    for (const key of ["build", "dev:run", "start"]) {
+    for (const key of ["dev", "build", "test"]) {
       if (data.scripts[key]) {
         data.scripts[key] = data.scripts[key].replace(/-p galaxy\b/g, `-p ${slug}`);
       }
@@ -231,7 +247,7 @@ updateJson("apps/extension/package.json", (data) => {
 });
 
 replaceText("apps/heavy/src-tauri/Cargo.toml", [
-  [/name = "galaxy"/g, `name = "${slug}"`],
+  [/name = "galaxy-desktop"/g, `name = "${slug}-desktop"`],
   [/name = "galaxy_lib"/g, `name = "${libName}"`],
 ]);
 
@@ -248,7 +264,7 @@ replaceText("Cargo.lock", [
 ]);
 
 replaceText("apps/heavy/src-tauri/Cargo.lock", [
-  [/(\[\[package\]\]\nname = )"galaxy"/g, `$1"${slug}"`],
+  [/(\[\[package\]\]\nname = )"galaxy-desktop"/g, `$1"${slug}-desktop"`],
 ]);
 
 replaceText("apps/terminal/src/cli.rs", [
@@ -401,11 +417,22 @@ replaceText("apps/extension/entrypoints/options/App.tsx", [
   [/Galaxy Extension Options/g, `${displayName} Extension Options`],
 ]);
 NODE
+  "$js_runtime" "$rename_script" "$DISPLAY_NAME" "$PROJECT_SLUG" "$CRATE_NAME" "$ENV_PREFIX"
   echo "- updated package, Tauri, Cargo, terminal, release script and common app labels"
 else
-  echo "Error: node is required to update template placeholders" >&2
+  echo "Error: bun (or node) is required to update template placeholders" >&2
   exit 4
 fi
+
+# The Tauri mobile projects bake the identifier, crate and product names into
+# Gradle/Xcode files and source paths; regenerating them is safer than renaming.
+for gen_dir in apps/heavy/src-tauri/gen/android apps/heavy/src-tauri/gen/apple; do
+  if [[ -d "$gen_dir" ]]; then
+    git rm -r -q --cached --ignore-unmatch "$gen_dir" >/dev/null
+    rm -rf "$gen_dir"
+    echo "- removed $gen_dir (recreate it with the matching tauri:init script in apps/heavy)"
+  fi
+done
 
 
 echo "Configuring git remotes..."

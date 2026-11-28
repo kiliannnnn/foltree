@@ -2,7 +2,8 @@
 /**
  * Build one deployable app and only what it needs.
  *
- *   node scripts/build-app.js <workspace...> [--dry-run]
+ *   bun scripts/build-app.js <workspace...> [--dry-run]
+ *   bun scripts/build-app.js --all [--dry-run]     (what `bun run build` does)
  *
  * The root `build` script builds every workspace, which is right on a laptop and
  * wrong in a deploy container: it reaches for cargo (apps/terminal) and for a
@@ -31,7 +32,7 @@ function readJson(file) {
 /**
  * Every workspace, keyed by package name.
  *
- * Only the one-level `packages/*` shape npm workspaces actually use here is
+ * Only the one-level `packages/*` shape package-manager workspaces actually use here is
  * expanded; a deeper glob would need a matcher, and inventing one for a case
  * this repo does not have is how generic helpers rot.
  */
@@ -107,18 +108,35 @@ function resolveOrder(targets, workspaces) {
  */
 function buildCommand(ws, rootPkg) {
   const byDir = `build:${ws.dir}`;
-  if (rootPkg.scripts?.[byDir]) return ["npm", ["run", byDir]];
-  if (ws.pkg.scripts?.build) return ["npm", ["run", "build", "-w", ws.name]];
+  // The lockfile decides the package manager, so this keeps working for a repo
+  // that has not migrated to bun yet.
+  const useBun = fs.existsSync(path.join(repoRoot, "bun.lock"));
+  if (rootPkg.scripts?.[byDir]) {
+    return useBun ? ["bun", ["run", byDir]] : ["npm", ["run", byDir]];
+  }
+  if (ws.pkg.scripts?.build) {
+    return useBun
+      ? ["bun", ["run", "--filter", ws.name, "build"]]
+      : ["npm", ["run", "build", "-w", ws.name]];
+  }
   return null; // e.g. a package consumed as raw source, with nothing to build
 }
 
 function main() {
   const argv = process.argv.slice(2);
   const dryRun = argv.includes("--dry-run");
-  const requested = argv.filter((arg) => !arg.startsWith("-"));
+  const all = argv.includes("--all");
+  const unknownFlags = argv.filter((arg) => arg.startsWith("-") && arg !== "--dry-run" && arg !== "--all");
+  if (unknownFlags.length > 0) {
+    console.error(`build-app: unknown option ${unknownFlags.join(", ")} (use --all, --dry-run)`);
+    process.exit(1);
+  }
 
   const rootPkg = readJson(path.join(repoRoot, "package.json"));
   const workspaces = loadWorkspaces(rootPkg);
+  // --all keeps the workspace declaration order (packages before apps); the
+  // graph still moves every dependency ahead of its dependents.
+  const requested = all ? [...workspaces.keys()] : argv.filter((arg) => !arg.startsWith("-"));
 
   if (requested.length === 0) {
     console.error("build-app: name at least one workspace to build.\n");
@@ -157,7 +175,7 @@ function main() {
   // sync-env exits 1 rather than shrugging, which would fail the build for a
   // step that had nothing to contribute.
   if (fs.existsSync(path.join(repoRoot, ".env"))) {
-    execFileSync("node", ["scripts/sync-env.js"], { cwd: repoRoot, stdio: "inherit" });
+    execFileSync(process.execPath, ["scripts/sync-env.js"], { cwd: repoRoot, stdio: "inherit" });
   }
 
   for (const { ws, command } of steps) {

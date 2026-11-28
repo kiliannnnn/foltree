@@ -11,7 +11,7 @@ Behavior:
 - Writes a .env file into the workspace directory containing only the keys used there
 (skips writing if there would be no keys)
 
-Usage: run from repo root: `node scripts/sync-env.js` or `npm run sync-env`
+Usage: run from repo root: `bun scripts/sync-env.js` or `bun run generate:env`
 */
 
 import fs from "fs";
@@ -56,12 +56,15 @@ function listWorkspaceDirs(workspacePatterns) {
 
 function scanFilesForKeys(dir, keys) {
   const exts = new Set(['.js', '.ts', '.tsx', '.jsx', '.rs', '.astro', '.html', '.css', '.json', '.mjs']);
+  // Build output and generated native projects would only slow the scan down
+  // and match keys that were inlined into bundles.
+  const skipDirs = new Set(['node_modules', 'dist', '.git', '.output', '.wxt', '.vite', '.vinxi', '.nitro', 'target', 'gen', 'bin']);
   const found = new Set();
-  
+
   function walk(d) {
     const entries = fs.readdirSync(d, { withFileTypes: true });
     for (const e of entries) {
-      if (e.name === 'node_modules' || e.name === 'dist' || e.name === '.git') continue;
+      if (skipDirs.has(e.name)) continue;
       const p = path.join(d, e.name);
       if (e.isDirectory()) {
         walk(p);
