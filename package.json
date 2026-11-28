@@ -15,7 +15,7 @@
     "build:app": "bun scripts/build-app.js",
     "build:heavy": "bun run --filter heavy build",
     "build:light": "bun run --filter light build",
-    "start:light": "node apps/light/.output/server/index.mjs",
+    "start:light": "bun apps/light/.output/server/index.mjs",
     "build:terminal": "bun run --filter terminal build",
     "build:types": "bun run --filter types build",
     "build:core": "bun run --filter core build",

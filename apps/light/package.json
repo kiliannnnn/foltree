@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "bun run --bun vite dev --port 4321",
     "build": "bun run --bun vite build",
-    "start": "node .output/server/index.mjs",
+    "start": "bun .output/server/index.mjs",
     "preview": "bun run --bun vite preview",
     "typecheck": "bun run --bun tsc --noEmit"
   },
