@@ -25,7 +25,7 @@
     "pkgwin": "cd apps/heavy && bun run tauri build",
     "pkglinux": "cd apps/heavy && bun run tauri build",
     "dev": "bun run --filter light dev",
-    "dev:terminal": "bun run --filter terminal dev --",
+    "dev:terminal": "bun run --cwd apps/terminal dev",
     "dev:heavy": "bun run --filter heavy tauri:dev",
     "dev:light": "bun run --filter light dev",
     "scan-translations": "bun scripts/scan-translations.js --open --vscode",
@@ -56,7 +56,6 @@
     "@realfavicongenerator/image-adapter-node": "^0.8.3",
     "rimraf": "^6.0.1",
     "standard-version": "^9.5.0",
-    "tsx": "^4.20.3",
     "typescript": "^5.9.2"
   },
   "dependencies": {

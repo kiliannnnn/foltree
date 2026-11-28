@@ -12,7 +12,7 @@
   "scripts": {
     "clean": "bun run --bun rimraf dist",
     "build": "bun run clean && bun run --bun tsc",
-    "dev": "tsx src/bin.ts",
+    "dev": "bun src/bin.ts",
     "test": "bun test ./tests",
     "typecheck": "bun run --bun tsc --noEmit"
   },
