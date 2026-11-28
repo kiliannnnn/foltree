@@ -38,7 +38,7 @@
     "release:major": "bun run --bun standard-version --release-as major",
     "release:minor": "bun run --bun standard-version --release-as minor",
     "release:patch": "bun run --bun standard-version --release-as patch",
-    "test": "bun run --filter core test -- --run && bun run --filter terminal test",
+    "test": "bun run --filter '*' test",
     "typecheck": "bun run --filter core typecheck && bun run --filter workbench typecheck && bun run --filter terminal typecheck && bun run --filter heavy typecheck && bun run --filter light typecheck",
     "build:workbench": "bun run --filter workbench build"
   },
