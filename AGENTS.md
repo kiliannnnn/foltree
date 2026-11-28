@@ -21,5 +21,5 @@ Python/Tk version of Foltree is kept at the `legacy-python` tag.
 - `@galaxy/ui`'s `Icon` strips `width`/`height` attributes from the whole
   SVG, so icons must not use `<rect>`/`<image>`: draw them with paths.
 
-Verify with `npm test`, `bun run typecheck` and package-local builds, e.g.
+Verify with `bun run test`, `bun run typecheck` and package-local builds, e.g.
 `bun run --filter light build`; `cargo check` in `apps/heavy/src-tauri` for Rust.

@@ -22,7 +22,8 @@ myapp/
 
 ## 🚀 Quick start
 
-Requires Node.js 22 or newer. The desktop app also needs Rust and the
+Requires [Bun](https://bun.sh) 1.4.4 or newer; the CLI itself runs on Node.js
+20 or newer. The desktop app also needs Rust and the
 [Tauri prerequisites](https://tauri.app/start/prerequisites/).
 
 ```bash
@@ -34,7 +35,7 @@ bun run build:packages     # shared packages the apps import
 |---|---|
 | Website | `bun run dev:light`, then open <http://localhost:4321> |
 | Desktop app | `bun run dev:heavy` |
-| CLI | `bun run --filter terminal build && npm link -w terminal`, then `foltree --help` |
+| CLI | `bun run --filter terminal build && cd apps/terminal && bun link`, then `foltree --help` |
 
 ## 🖥️ The app
 
@@ -123,7 +124,7 @@ not catch `distribution`.
 ## 🛠️ Development
 
 Foltree is built on the Galaxy monorepo
-template (npm workspaces):
+template (Bun workspaces):
 
 ```
 foltree/
@@ -146,7 +147,7 @@ interfaces, so the CLI (`node:fs`), the desktop app (Tauri commands) and the
 website (browser file APIs, or a zip) all run the same code.
 
 ```bash
-npm test             # core and CLI test suites
+bun run test         # core and CLI test suites
 bun run typecheck    # every workspace
 bun run build        # everything, apps included
 ```
@@ -158,8 +159,8 @@ The Python version (3.1) is kept at the `legacy-python` tag.
 Foltree 4 is a rewrite in TypeScript; the formats, the parser's behaviour and
 the CLI's commands and flags are unchanged.
 
-- **The CLI is a Node program.** Install it with `npm link -w terminal`
-  instead of `pip install`. Bare `foltree` prints help instead of opening the
+- **The CLI is a Node program.** Install it with `bun link` in
+  `apps/terminal` instead of `pip install`. Bare `foltree` prints help instead of opening the
   app.
 - **The desktop app is a native Tauri app** instead of Tk.
 - **There is a website** with the same editor, running locally in the browser.

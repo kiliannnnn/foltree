@@ -26,7 +26,7 @@ Python/Tk app (3.1) lives at the `legacy-python` tag.
 
 ## Verified
 
-- `npm test`, `npm run typecheck`, builds of every workspace, `cargo check`.
+- `bun run test`, `bun run typecheck`, builds of every workspace, `cargo check`.
 - Website in the browser: paste/detect, format conversion, settings
   persistence, create dialog, phone layout, French locale; web source and
   target exercised against real directory handles (OPFS).
@@ -37,9 +37,10 @@ Python/Tk app (3.1) lives at the `legacy-python` tag.
 - Desktop app interactively: native folder/save dialogs, scanning and
   building through the Rust commands, drag and drop, "open when done".
 - Publishing the CLI to npm: it imports the workspace `core`, so it needs a
-  bundle step first (today: `npm link -w terminal`).
+  bundle step first (today: `bun link` in
+  `apps/terminal`).
 - Desktop release builds (`tauri build`) and a CI job for them.
 - Legal pages on the website are still the template's placeholder texts
   (Supabase/Galaxy mentions removed, real publisher details missing).
-- `npm run icons` regenerates Tauri's Android/iOS icon sets too; delete
+- `bun run icons` regenerates Tauri's Android/iOS icon sets too; delete
   `apps/heavy/src-tauri/icons/{android,ios}` afterwards.

@@ -12,7 +12,7 @@ A fast, multi-language SolidStart starter template with authentication (Supabase
 - Sitemap and robots endpoints
 
 ## Quick start
-Requirements: Node.js (>=22) and npm or pnpm.
+Requirements: Bun 1.4.4 or newer.
 
 1. Install dependencies
 
