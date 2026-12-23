@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "tags": [
+    "files",
+    "developer-tool",
+    "cli"
+  ],
+  "notes": "CLI and desktop tool for converting folder trees to text and reconstructing folders from text.",
+  "links": [],
+  "status": {
+    "pool": "next",
+    "updated": "2026-12-23",
+    "commit": "83059203413442ac01b7a105b05df1d1c2ff0d6d",
+    "targets": [
+      {
+        "kind": "cli",
+        "stage": "building",
+        "next": "Continue the tree conversion tools."
+      }
+    ]
+  }
+}
