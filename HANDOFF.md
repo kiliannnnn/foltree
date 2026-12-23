@@ -38,8 +38,9 @@ formats, undo, phone width). Checked in the native macOS app: pickers, scan,
 rescan, swap, create on disk, hide, Save as, command menu button, light
 theme. Not tried there: drag and drop, Copy/Paste, keyboard shortcuts.
 
-Known, older than the redesign: a lowercase name without an extension (a
-symlink or `gradlew`) is read back from the text as a folder.
+A bare name is read as a file when the text marks folders with `/`. With no
+marked folder below the root (a flat folder), the type is still guessed, so a
+lone `gradlew` there becomes a folder.
 
 ## Verified
 

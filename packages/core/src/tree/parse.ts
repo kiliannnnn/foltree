@@ -322,10 +322,18 @@ function yamlPairs(lines: string[]): Pair[] {
 // Assembly
 // --------------------------------------------------------------------------
 
-/** Settle file/folder types, then unwrap a single top-level folder. */
-function finish(root: Node): Node {
-  for (const node of root.walk()) {
-    if (node === root) continue;
+/**
+ * Settle file/folder types, then unwrap a single top-level folder.
+ *
+ * `slashed` says the text wrote a trailing `/` below its first line (a marked
+ * root alone says little). If every entry with children is marked too, the
+ * convention is trusted: a bare name such as `gradlew` is a file. Otherwise the
+ * types are guessed from the names.
+ */
+function finish(root: Node, slashed: boolean): Node {
+  const nodes = [...root.walk()].filter((node) => node !== root);
+  const marked = slashed && nodes.every((node) => node.isDir || !node.children.length);
+  for (const node of marked ? [] : nodes) {
     node.isDir = guessIsDir(node.name + (node.isDir ? "/" : ""), node.children.length > 0);
   }
   // A single top-level entry is the real root; several means the text held a
@@ -353,13 +361,14 @@ function buildFromPairs(rawPairs: Pair[]): Node {
     stack.push(stack[stack.length - 1].add(node));
   }
 
-  return finish(root);
+  return finish(root, pairs.slice(1).some(([, name]) => name.endsWith("/")));
 }
 
 /** One path per line, as printed by `find`, `git ls-files` or `paths`. */
 function buildFromPaths(lines: string[]): Node {
   const root = Node.dir("");
   const index = new Map<string, Node>([["", root]]);
+  let slashed = false;
 
   for (const line of lines) {
     let text = cleanName(line.trim());
@@ -373,6 +382,7 @@ function buildFromPaths(lines: string[]): Node {
       isDir = true;
     }
     if (!parts.length) continue;
+    slashed ||= isDir;
 
     let parent = root;
     let key = "";
@@ -391,7 +401,7 @@ function buildFromPaths(lines: string[]): Node {
   }
 
   if (!root.children.length) throw new ParseError("No entries found in the structure.");
-  return finish(root);
+  return finish(root, slashed);
 }
 
 function fromJson(text: string): Node {
