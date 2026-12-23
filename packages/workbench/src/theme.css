@@ -433,4 +433,5 @@ button.ft-chip { cursor: pointer; padding-right: 0.625rem; }
 /* Settings: icon choices, and the scan options side by side. */
 .ft-choice { padding: 0 0.625rem; }
 .ft-choice[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-subtle); }
-.ft-scan-wide > div { flex-direction: row; flex-wrap: wrap; align-items: flex-start; column-gap: 2rem; }
+.ft-toggles { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.ft-scan-wide > div { flex-direction: row; flex-wrap: wrap; align-items: flex-start; column-gap: 3rem; }

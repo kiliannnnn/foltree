@@ -53,11 +53,13 @@ export function ScanOptions(props: ScanOptionsProps) {
   return (
     <div class="flex flex-col gap-4">
       <DepthStepper value={props.settings.depth} t={t} onChange={(depth) => props.onChange({ depth })} />
-      <Switch size="sm" label={t("sizes")} checked={props.settings.sizes} onChange={(event) => props.onChange({ sizes: event.currentTarget.checked })} />
-      <Switch size="sm" label={t("gitignore")} checked={props.settings.gitignore} onChange={(event) => props.onChange({ gitignore: event.currentTarget.checked })} />
-      <Show when={props.canFollowSymlinks}>
-        <Switch size="sm" label={t("symlinks")} checked={props.settings.symlinks} onChange={(event) => props.onChange({ symlinks: event.currentTarget.checked })} />
-      </Show>
+      <div class="ft-toggles">
+        <Switch size="sm" label={t("sizes")} checked={props.settings.sizes} onChange={(event) => props.onChange({ sizes: event.currentTarget.checked })} />
+        <Switch size="sm" label={t("gitignore")} checked={props.settings.gitignore} onChange={(event) => props.onChange({ gitignore: event.currentTarget.checked })} />
+        <Show when={props.canFollowSymlinks}>
+          <Switch size="sm" label={t("symlinks")} checked={props.settings.symlinks} onChange={(event) => props.onChange({ symlinks: event.currentTarget.checked })} />
+        </Show>
+      </div>
     </div>
   );
 }
