@@ -34,8 +34,12 @@ visible buttons. Tokens and motion are in `packages/workbench/src/theme.css`;
 dialog is gone: creating happens in the folders column (`builder.ts`).
 
 Checked in the browser (website with OPFS folders: scan, hide, swap, create,
-formats, undo, phone width; desktop UI without Tauri). The native desktop
-window has not been tried since the redesign (`cargo check` passes).
+formats, undo, phone width). Checked in the native macOS app: pickers, scan,
+rescan, swap, create on disk, hide, Save as, command menu button, light
+theme. Not tried there: drag and drop, Copy/Paste, keyboard shortcuts.
+
+Known, older than the redesign: a lowercase name without an extension (a
+symlink or `gradlew`) is read back from the text as a folder.
 
 ## Verified
 

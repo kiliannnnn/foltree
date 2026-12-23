@@ -259,6 +259,8 @@ export function Workbench(props: WorkbenchProps) {
     if (pristine()) replaceText("", t("cleared"));
     setFolder(null);
     setTree(null);
+    setHidden(new Set<string>());
+    setToggled(new Set<string>());
     props.onTitle?.(null);
   };
 
