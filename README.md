@@ -39,33 +39,35 @@ bun run build:packages     # shared packages the apps import
 
 ## 🖥️ The app
 
-The desktop app and the website share one editor:
+The desktop app and the website share one editor: two columns, **Folders** and
+**Text**. The round button between them swaps which side is the source.
 
 | | |
 |---|---|
-| **Open folder…** | scan a folder and show its structure (or drop a folder on the window) |
+| **Folders → Text** | open or drop a folder; its tree is on the left, the text on the right |
+| **Text → Folders** | paste or type a structure; the folders it would make are shown as you go |
+| **Hide** | leave a file or folder out of the text, without scanning again |
 | **Format** | switch between formats; your edits are converted, not lost |
-| **Max depth** | stop after N levels; deeper content is marked `...` |
-| **Show sizes & counts** | file sizes, plus per-folder file counts and totals |
-| **Respect .gitignore** | apply the scanned folder's own `.gitignore` on top of your patterns |
-| **Ignore patterns** | one per line, gitignore syntax |
+| **Filters** | max depth, sizes, `.gitignore`, symlinks and ignore patterns (gitignore syntax) |
 | **Copy / Copy for README** | plain, or wrapped in a ```` ``` ```` block ready to paste into Markdown |
 | **Save as…** | to `.txt` / `.md` / `.json` / `.yaml` |
-| **Create folders…** | pick a destination, preview exactly what will be made, optionally add a README |
+| **Create folders** | pick a destination, see what will happen, optionally add a README |
+| **Command menu** | `Ctrl+K` / `⌘K` finds any action or format |
 
 Scan options apply as soon as you change them. If you have edited the text,
-nothing is overwritten: the status bar asks you to rescan instead, and
+nothing is overwritten: the status line asks you to rescan instead, and
 **Undo** brings back the text a rescan or **Clear** replaced.
 
-While you type or paste, the status bar shows how the text is understood
+While you type or paste, the line under the text shows how it is understood
 (*Reads as Tree: 3 folders, 7 files*), so you know before building.
 
 On the website nothing leaves your browser. Chromium-based browsers can read
 and write folders directly; elsewhere folders are read through a directory
 upload and structures are created as a zip download.
 
-Shortcuts (`⌘` instead of `Ctrl` on macOS): `Ctrl+O` open · `Ctrl+S` save ·
-`Ctrl+Shift+C` copy · `Ctrl+Enter` create · `F5` / `Ctrl+R` rescan (desktop).
+Shortcuts (`⌘` instead of `Ctrl` on macOS): `Ctrl+K` command menu · `Ctrl+E`
+swap · `Ctrl+O` open · `Ctrl+S` save · `Ctrl+Shift+C` copy · `Ctrl+Enter`
+create · `F5` / `Ctrl+R` rescan (desktop).
 
 ### Paste anything
 

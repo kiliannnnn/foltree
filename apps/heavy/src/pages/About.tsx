@@ -1,6 +1,7 @@
 import { Component, For } from "solid-js";
 import { Button, Card, Icon } from "@galaxy/ui";
 import { openUrl } from "@tauri-apps/plugin-opener";
+import { Page } from "../components/Page";
 import { t } from "../i18n";
 
 const REPO = "https://github.com/kiliannnnn/foltree";
@@ -9,9 +10,10 @@ export const About: Component = () => {
   const version = (import.meta as any).env?.VITE_APP_VERSION ?? "4.0.0";
 
   return (
-    <div class="mx-auto w-full max-w-3xl px-6 py-8">
+    <Page>
+    <div class="mx-auto w-full max-w-3xl px-4 py-4">
       <div class="mb-6 flex items-center gap-4">
-        <Icon name="foltree" class="h-12 w-12 text-[var(--accent)]" />
+        <img src="/foltree.svg" alt="" width="56" height="56" />
         <div>
           <h1 class="text-2xl font-bold">Foltree</h1>
           <p class="text-[var(--text-muted)]">{t("about.tagline")}</p>
@@ -45,6 +47,7 @@ export const About: Component = () => {
         </div>
       </div>
     </div>
+    </Page>
   );
 };
 

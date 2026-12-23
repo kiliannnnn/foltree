@@ -81,7 +81,7 @@ export function HomePage() {
 			</section>
 
 			<section class="mx-auto w-full max-w-7xl px-4 sm:px-6">
-				<div class="h-[min(78vh,720px)] min-h-[460px] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] shadow-sm">
+				<div class="h-[900px] md:h-[min(78vh,720px)] md:min-h-[560px] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] shadow-sm">
 					<WebWorkbench lang={lang} fallback={<div class="h-full animate-pulse bg-[var(--surface)]" />} />
 				</div>
 			</section>

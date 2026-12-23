@@ -23,7 +23,8 @@ export function Header() {
 					</div>
 				</div>
 				<Button href={getRelativeLocaleUrl(lang, "")} variant="ghost" class="text-xl font-semibold">
-					Foltree
+					<img src="/favicon.svg" alt="" width="26" height="26" class="mr-2" />
+					foltree
 				</Button>
 			</div>
 			<nav class="hidden justify-self-center lg:flex">

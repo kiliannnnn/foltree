@@ -14,3 +14,4 @@ export * from "./scan.js";
 export * from "./build.js";
 export * from "./summary.js";
 export * from "./zip.js";
+export * from "./prune.js";

@@ -11,7 +11,6 @@ const en = {
   open: "Open folder…",
   rescan: "Rescan",
   format: "Format",
-  options: "Scan options",
   depth: "Max depth",
   depthAll: "All",
   sizes: "Show sizes & counts",
@@ -20,21 +19,13 @@ const en = {
   patterns: "Ignore patterns",
   patternsHint: "One per line, gitignore syntax",
   resetPatterns: "Reset",
-  optionsNote: "Changes apply as you make them.",
   editorLabel: "Folder structure",
-  placeholder:
-    "Paste a folder structure here, then press Create folders.\n" +
-    "It can come from a README, the `tree` command, a list of paths,\n" +
-    "or a whole chat answer: comments and prose are ignored.\n\n" +
-    "Or open a folder to turn it into text.\n\n" +
-    "example/\n├── src/\n│   └── main.py       # comments like this are fine\n├── assets/\n└── README.md",
   copy: "Copy",
   copyReadme: "Copy for README",
   save: "Save as…",
   clear: "Clear",
   create: "Create folders…",
   undo: "Undo",
-  ready: "Paste a structure, or open a folder to turn it into text.",
   lastFolder: "Last folder: {label}. Press Rescan to scan it again.",
   scanning: "Scanning {label}…",
   scanned: "{label}: {counts}{size} · scanned in {seconds}s",
@@ -60,7 +51,6 @@ const en = {
   readsAs: "Reads as {format}: {counts}",
   notYet: "Not a structure yet",
   drop: "Drop a folder to scan it",
-  dialogTitle: "Create {counts}",
   dialogIn: "In",
   dialogChoose: "Choose folder…",
   dialogNoDestination: "Choose where to create the structure.",
@@ -71,10 +61,38 @@ const en = {
   dialogExisting: "{count} existing files will be left untouched.",
   dialogReadme: "Also write a README.md showing the structure",
   dialogOpen: "Open the folder when done",
-  dialogCancel: "Cancel",
-  dialogCreate: "Create",
   dialogZip: "Download .zip",
   dialogFailed: "Could not create the structure: {error}",
+  textTitle: "Text",
+  folders: "Folders",
+  from: "From",
+  to: "To",
+  swap: "Swap direction",
+  dirScan: "Folders → Text",
+  dirMake: "Text → Folders",
+  filters: "Filters",
+  hide: "Hide",
+  show: "Show",
+  hiddenTitle: "Hidden from the text",
+  more: "{count} more",
+  paste: "Paste",
+  pasteFailed: "Could not read the clipboard. Click in the text and press {keys}.",
+  closeFolder: "Close folder",
+  dropHere: "Drop a folder here",
+  reopen: "Reopen {label}",
+  previewEmpty: "Paste or type a structure to see the folders it would create.",
+  createNow: "Create folders",
+  showCreated: "Created · show folder",
+  createdShort: "Created",
+  commands: "Command menu",
+  commandsPlaceholder: "Type a command…",
+  commandsEmpty: "No matching command",
+  commandsActions: "Actions",
+  ready: "Open a folder to turn it into text, or paste a structure to create it.",
+  placeholder: "Paste or type a folder structure.\nIt can come from a README, the `tree`\ncommand, a list of paths or a whole chat\nanswer: comments and prose are ignored.\n\nexample/\n├── src/\n│   └── main.py       # comments like this are fine\n├── assets/\n└── README.md",
+  shortFormats: {
+    tree: "Tree", ascii: "ASCII", indented: "Indented", markdown: "MD", json: "JSON", yaml: "YAML", paths: "Paths",
+  } as Record<Format, string>,
   formats: {
     tree: "Tree",
     ascii: "ASCII tree",
@@ -92,7 +110,6 @@ const fr: Dictionary = {
   open: "Ouvrir un dossier…",
   rescan: "Relancer",
   format: "Format",
-  options: "Options d’analyse",
   depth: "Profondeur max.",
   depthAll: "Tout",
   sizes: "Tailles et nombres de fichiers",
@@ -101,21 +118,13 @@ const fr: Dictionary = {
   patterns: "Motifs à ignorer",
   patternsHint: "Un par ligne, syntaxe gitignore",
   resetPatterns: "Réinitialiser",
-  optionsNote: "Les changements s’appliquent aussitôt.",
   editorLabel: "Structure de dossiers",
-  placeholder:
-    "Collez une structure de dossiers ici, puis cliquez sur Créer les dossiers.\n" +
-    "Elle peut venir d’un README, de la commande `tree`, d’une liste de chemins\n" +
-    "ou d’une réponse de chat entière : commentaires et texte sont ignorés.\n\n" +
-    "Ou ouvrez un dossier pour le transformer en texte.\n\n" +
-    "exemple/\n├── src/\n│   └── main.py       # ce genre de commentaire passe\n├── assets/\n└── README.md",
   copy: "Copier",
   copyReadme: "Copier pour un README",
   save: "Enregistrer sous…",
   clear: "Effacer",
   create: "Créer les dossiers…",
   undo: "Annuler",
-  ready: "Collez une structure, ou ouvrez un dossier pour le transformer en texte.",
   lastFolder: "Dernier dossier : {label}. Cliquez sur Relancer pour l’analyser à nouveau.",
   scanning: "Analyse de {label}…",
   scanned: "{label} : {counts}{size} · analysé en {seconds} s",
@@ -141,7 +150,6 @@ const fr: Dictionary = {
   readsAs: "Lu comme {format} : {counts}",
   notYet: "Pas encore une structure",
   drop: "Déposez un dossier pour l’analyser",
-  dialogTitle: "Créer {counts}",
   dialogIn: "Dans",
   dialogChoose: "Choisir un dossier…",
   dialogNoDestination: "Choisissez où créer la structure.",
@@ -152,10 +160,38 @@ const fr: Dictionary = {
   dialogExisting: "{count} fichiers existants ne seront pas modifiés.",
   dialogReadme: "Écrire aussi un README.md montrant la structure",
   dialogOpen: "Ouvrir le dossier à la fin",
-  dialogCancel: "Annuler",
-  dialogCreate: "Créer",
   dialogZip: "Télécharger le .zip",
   dialogFailed: "Impossible de créer la structure : {error}",
+  textTitle: "Texte",
+  folders: "Dossiers",
+  from: "De",
+  to: "Vers",
+  swap: "Inverser le sens",
+  dirScan: "Dossiers → Texte",
+  dirMake: "Texte → Dossiers",
+  filters: "Filtres",
+  hide: "Masquer",
+  show: "Afficher",
+  hiddenTitle: "Masqués du texte",
+  more: "{count} de plus",
+  paste: "Coller",
+  pasteFailed: "Impossible de lire le presse-papiers. Cliquez dans le texte et faites {keys}.",
+  closeFolder: "Fermer le dossier",
+  dropHere: "Déposez un dossier ici",
+  reopen: "Rouvrir {label}",
+  previewEmpty: "Collez ou saisissez une structure pour voir les dossiers qu’elle créerait.",
+  createNow: "Créer les dossiers",
+  showCreated: "Créé · voir le dossier",
+  createdShort: "Créé",
+  commands: "Menu des commandes",
+  commandsPlaceholder: "Tapez une commande…",
+  commandsEmpty: "Aucune commande",
+  commandsActions: "Actions",
+  ready: "Ouvrez un dossier pour le transformer en texte, ou collez une structure pour la créer.",
+  placeholder: "Collez ou saisissez une structure de dossiers.\nElle peut venir d’un README, de `tree`,\nd’une liste de chemins ou d’une réponse\nde chat : le texte autour est ignoré.\n\nexemple/\n├── src/\n│   └── main.py       # ce genre de commentaire passe\n├── assets/\n└── README.md",
+  shortFormats: {
+    tree: "Arbre", ascii: "ASCII", indented: "Indenté", markdown: "MD", json: "JSON", yaml: "YAML", paths: "Chemins",
+  } as Record<Format, string>,
   formats: {
     tree: "Arborescence",
     ascii: "Arborescence ASCII",
@@ -171,7 +207,6 @@ const es: Dictionary = {
   open: "Abrir carpeta…",
   rescan: "Volver a analizar",
   format: "Formato",
-  options: "Opciones de análisis",
   depth: "Profundidad máx.",
   depthAll: "Todo",
   sizes: "Mostrar tamaños y recuentos",
@@ -180,21 +215,13 @@ const es: Dictionary = {
   patterns: "Patrones a ignorar",
   patternsHint: "Uno por línea, sintaxis gitignore",
   resetPatterns: "Restablecer",
-  optionsNote: "Los cambios se aplican al instante.",
   editorLabel: "Estructura de carpetas",
-  placeholder:
-    "Pega aquí una estructura de carpetas y pulsa Crear carpetas.\n" +
-    "Puede venir de un README, del comando `tree`, de una lista de rutas\n" +
-    "o de una respuesta de chat completa: se ignoran comentarios y texto.\n\n" +
-    "O abre una carpeta para convertirla en texto.\n\n" +
-    "ejemplo/\n├── src/\n│   └── main.py       # comentarios así no molestan\n├── assets/\n└── README.md",
   copy: "Copiar",
   copyReadme: "Copiar para README",
   save: "Guardar como…",
   clear: "Borrar",
   create: "Crear carpetas…",
   undo: "Deshacer",
-  ready: "Pega una estructura o abre una carpeta para convertirla en texto.",
   lastFolder: "Última carpeta: {label}. Pulsa Volver a analizar para analizarla de nuevo.",
   scanning: "Analizando {label}…",
   scanned: "{label}: {counts}{size} · analizado en {seconds} s",
@@ -220,7 +247,6 @@ const es: Dictionary = {
   readsAs: "Se lee como {format}: {counts}",
   notYet: "Todavía no es una estructura",
   drop: "Suelta una carpeta para analizarla",
-  dialogTitle: "Crear {counts}",
   dialogIn: "En",
   dialogChoose: "Elegir carpeta…",
   dialogNoDestination: "Elige dónde crear la estructura.",
@@ -231,10 +257,38 @@ const es: Dictionary = {
   dialogExisting: "{count} archivos existentes no se modificarán.",
   dialogReadme: "Escribir también un README.md con la estructura",
   dialogOpen: "Abrir la carpeta al terminar",
-  dialogCancel: "Cancelar",
-  dialogCreate: "Crear",
   dialogZip: "Descargar .zip",
   dialogFailed: "No se pudo crear la estructura: {error}",
+  textTitle: "Texto",
+  folders: "Carpetas",
+  from: "De",
+  to: "A",
+  swap: "Invertir sentido",
+  dirScan: "Carpetas → Texto",
+  dirMake: "Texto → Carpetas",
+  filters: "Filtros",
+  hide: "Ocultar",
+  show: "Mostrar",
+  hiddenTitle: "Ocultos del texto",
+  more: "{count} más",
+  paste: "Pegar",
+  pasteFailed: "No se pudo leer el portapapeles. Haz clic en el texto y pulsa {keys}.",
+  closeFolder: "Cerrar carpeta",
+  dropHere: "Suelta una carpeta aquí",
+  reopen: "Reabrir {label}",
+  previewEmpty: "Pega o escribe una estructura para ver las carpetas que crearía.",
+  createNow: "Crear carpetas",
+  showCreated: "Creado · ver carpeta",
+  createdShort: "Creado",
+  commands: "Menú de comandos",
+  commandsPlaceholder: "Escribe un comando…",
+  commandsEmpty: "Ningún comando coincide",
+  commandsActions: "Acciones",
+  ready: "Abre una carpeta para convertirla en texto, o pega una estructura para crearla.",
+  placeholder: "Pega o escribe una estructura de carpetas.\nPuede venir de un README, de `tree`,\nde una lista de rutas o de un chat:\nse ignoran comentarios y texto.\n\nejemplo/\n├── src/\n│   └── main.py       # comentarios así no molestan\n├── assets/\n└── README.md",
+  shortFormats: {
+    tree: "Árbol", ascii: "ASCII", indented: "Sangrado", markdown: "MD", json: "JSON", yaml: "YAML", paths: "Rutas",
+  } as Record<Format, string>,
   formats: {
     tree: "Árbol",
     ascii: "Árbol ASCII",
@@ -250,7 +304,6 @@ const ja: Dictionary = {
   open: "フォルダを開く…",
   rescan: "再スキャン",
   format: "形式",
-  options: "スキャン設定",
   depth: "最大深さ",
   depthAll: "すべて",
   sizes: "サイズと件数を表示",
@@ -259,21 +312,13 @@ const ja: Dictionary = {
   patterns: "除外パターン",
   patternsHint: "1 行に 1 つ、gitignore 形式",
   resetPatterns: "リセット",
-  optionsNote: "変更はすぐに反映されます。",
   editorLabel: "フォルダ構成",
-  placeholder:
-    "ここにフォルダ構成を貼り付けて「フォルダを作成」を押します。\n" +
-    "README、`tree` コマンド、パスの一覧、チャットの回答全体など、\n" +
-    "どこから貼っても大丈夫です。コメントや文章は無視されます。\n\n" +
-    "フォルダを開いてテキストにすることもできます。\n\n" +
-    "example/\n├── src/\n│   └── main.py       # このようなコメントも OK\n├── assets/\n└── README.md",
   copy: "コピー",
   copyReadme: "README 用にコピー",
   save: "名前を付けて保存…",
   clear: "クリア",
   create: "フォルダを作成…",
   undo: "元に戻す",
-  ready: "構成を貼り付けるか、フォルダを開いてテキストにします。",
   lastFolder: "前回のフォルダ: {label}。「再スキャン」で再度スキャンします。",
   scanning: "{label} をスキャン中…",
   scanned: "{label}: {counts}{size} · {seconds} 秒でスキャン",
@@ -299,7 +344,6 @@ const ja: Dictionary = {
   readsAs: "{format} として読み取り: {counts}",
   notYet: "まだ構成として読み取れません",
   drop: "フォルダをドロップしてスキャン",
-  dialogTitle: "{counts} を作成",
   dialogIn: "作成先",
   dialogChoose: "フォルダを選択…",
   dialogNoDestination: "構成を作成する場所を選んでください。",
@@ -310,10 +354,38 @@ const ja: Dictionary = {
   dialogExisting: "既存の {count} ファイルは変更しません。",
   dialogReadme: "構成を示す README.md も作成する",
   dialogOpen: "完了したらフォルダを開く",
-  dialogCancel: "キャンセル",
-  dialogCreate: "作成",
   dialogZip: ".zip をダウンロード",
   dialogFailed: "構成を作成できませんでした: {error}",
+  textTitle: "テキスト",
+  folders: "フォルダ",
+  from: "元",
+  to: "先",
+  swap: "向きを入れ替える",
+  dirScan: "フォルダ → テキスト",
+  dirMake: "テキスト → フォルダ",
+  filters: "フィルタ",
+  hide: "隠す",
+  show: "表示",
+  hiddenTitle: "テキストから隠した項目",
+  more: "他 {count} 件",
+  paste: "貼り付け",
+  pasteFailed: "クリップボードを読み取れませんでした。テキストをクリックして {keys} を押してください。",
+  closeFolder: "フォルダを閉じる",
+  dropHere: "ここにフォルダをドロップ",
+  reopen: "{label} を再度開く",
+  previewEmpty: "構成を貼り付けるか入力すると、作成されるフォルダが表示されます。",
+  createNow: "フォルダを作成",
+  showCreated: "作成しました · フォルダを表示",
+  createdShort: "作成しました",
+  commands: "コマンドメニュー",
+  commandsPlaceholder: "コマンドを入力…",
+  commandsEmpty: "該当するコマンドがありません",
+  commandsActions: "操作",
+  ready: "フォルダを開いてテキストにするか、構成を貼り付けて作成します。",
+  placeholder: "フォルダ構成を貼り付けるか入力します。\nREADME、`tree` コマンド、パスの一覧、\nチャットの回答全体など、\nどこから貼っても大丈夫です。コメントや文章は無視されます。\n\nexample/\n├── src/\n│   └── main.py       # このようなコメントも OK\n├── assets/\n└── README.md",
+  shortFormats: {
+    tree: "ツリー", ascii: "ASCII", indented: "字下げ", markdown: "MD", json: "JSON", yaml: "YAML", paths: "パス",
+  } as Record<Format, string>,
   formats: {
     tree: "ツリー",
     ascii: "ASCII ツリー",
@@ -348,11 +420,13 @@ const AND: Record<Lang, string> = { en: " and ", fr: " et ", es: " y ", ja: "と
 
 const DICTIONARIES: Record<Lang, Dictionary> = { en, fr, es, ja };
 
-type TextKey = Exclude<keyof Dictionary, "formats">;
+type TextKey = Exclude<keyof Dictionary, "formats" | "shortFormats">;
 
 export interface Translator {
   (key: TextKey, params?: Record<string, string | number>): string;
   format(format: Format): string;
+  /** A label narrow enough for the format switch. */
+  short(format: Format): string;
   /** "3 folders, 7 files" */
   counts(folders: number, files: number): string;
   /** "3 folders and 7 files" */
@@ -366,6 +440,7 @@ export function translator(lang: string): Translator {
   const t = ((key, params = {}) =>
     dict[key].replace(/\{(\w+)\}/g, (match, name) => (name in params ? String(params[name]) : match))) as Translator;
   t.format = (format) => dict.formats[format] ?? format;
+  t.short = (format) => dict.shortFormats[format] ?? format;
   t.counts = (folders, files) => `${plural.folders(folders)}${code === "ja" ? "、" : ", "}${plural.files(files)}`;
   t.countsAnd = (folders, files) => `${plural.folders(folders)}${AND[code]}${plural.files(files)}`;
   return t;

@@ -1,12 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#a85e1d"/>
-  <g fill="#ffffff">
-    <path d="M96 132a20 20 0 0 1 20-20h44l20 20h56a20 20 0 0 1 20 20v60a20 20 0 0 1-20 20H116a20 20 0 0 1-20-20z"/>
-    <path d="M272 224a16 16 0 0 1 16-16h36l16 16h60a16 16 0 0 1 16 16v48a16 16 0 0 1-16 16H288a16 16 0 0 1-16-16z"/>
-    <path d="M272 352a16 16 0 0 1 16-16h36l16 16h60a16 16 0 0 1 16 16v48a16 16 0 0 1-16 16H288a16 16 0 0 1-16-16z"/>
-  </g>
-  <g fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M140 232v128a32 32 0 0 0 32 32h84"/>
-    <path d="M140 264h116"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <path d="M0 16C0 7 7 0 16 0h32c9 0 16 7 16 16v32c0 9-7 16-16 16H16C7 64 0 57 0 48z" fill="#0d0f0e"/>
+  <path d="M17 13h32v10H29v7h16v10H29v11H17z M34 44h10v7H34z" fill="#c6f36b"/>
 </svg>

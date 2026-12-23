@@ -24,6 +24,19 @@ Python/Tk app (3.1) lives at the `legacy-python` tag.
 - CI: `.github/workflows/ci.yml` (tests, typecheck, builds, round-trip of a
   clean export of the repo in every format).
 
+## Redesign (2026-12-23)
+
+The app, website and icons use the new look: near-black and lime (dark is the
+desktop default, with a light theme), Geist, an "F" tree-branch mark, two
+columns that swap to set the direction, and a ⌘K command menu beside the
+visible buttons. Tokens and motion are in `packages/workbench/src/theme.css`;
+`assets/icon-desktop.svg` is the padded source for desktop icons. The create
+dialog is gone: creating happens in the folders column (`builder.ts`).
+
+Checked in the browser (website with OPFS folders: scan, hide, swap, create,
+formats, undo, phone width; desktop UI without Tauri). The native desktop
+window has not been tried since the redesign (`cargo check` passes).
+
 ## Verified
 
 - `bun run test`, `bun run typecheck`, builds of every workspace, `cargo check`.

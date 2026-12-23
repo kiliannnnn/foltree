@@ -6,7 +6,11 @@
 
 import { DEFAULT_IGNORE, FORMATS, type Format } from "core";
 
+/** Which side is the source: folders to text, or text to folders. */
+export type Direction = "scan" | "make";
+
 export interface Settings {
+  direction: Direction;
   format: Format;
   /** "all" or a number of levels. */
   depth: string;
@@ -26,6 +30,7 @@ export const DEPTH_CHOICES = ["all", "1", "2", "3", "4", "5", "6", "8", "10"];
 export const DEFAULT_PATTERNS = DEFAULT_IGNORE.join("\n") + "\n";
 
 export const DEFAULT_SETTINGS: Settings = {
+  direction: "scan",
   format: "tree",
   depth: "all",
   sizes: false,
@@ -57,6 +62,7 @@ export function loadSettings(): Settings {
       (settings as Record<string, unknown>)[key] = value;
     }
   }
+  if (settings.direction !== "make") settings.direction = "scan";
   if (!DEPTH_CHOICES.includes(settings.depth)) settings.depth = "all";
   if (!FORMATS.includes(settings.format)) settings.format = "tree";
   return settings;

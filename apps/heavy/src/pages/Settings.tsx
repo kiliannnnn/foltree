@@ -1,30 +1,31 @@
 import { Component, createSignal, onCleanup, onMount } from "solid-js";
 import { Card, Select } from "@galaxy/ui";
+import { Page } from "../components/Page";
 import { currentLocale, setLocale, t } from "../i18n";
 
 type ThemeSelection = "light" | "deep-field";
 
 function readThemeSelection(): ThemeSelection {
   const stored = localStorage.getItem("theme") || localStorage.getItem("theme-variant") || document.documentElement.getAttribute("data-theme");
-  return stored === "dark" || stored === "deep-field" ? "deep-field" : "light";
+  return stored === "light" ? "light" : "deep-field";
 }
 
 export const Settings: Component = () => {
-  const [themeSelection, setThemeSelection] = createSignal<ThemeSelection>("light");
+  const [themeSelection, setThemeSelection] = createSignal<ThemeSelection>("deep-field");
   const [langSelection, setLangSelection] = createSignal<string>("en");
 
   onMount(() => {
     try {
       setThemeSelection(readThemeSelection());
     } catch {
-      setThemeSelection("light");
+      setThemeSelection("deep-field");
     }
 
     const onStorage = () => {
       try {
         setThemeSelection(readThemeSelection());
       } catch {
-        setThemeSelection("light");
+        setThemeSelection("deep-field");
       }
     };
 
@@ -54,7 +55,8 @@ export const Settings: Component = () => {
   });
 
   return (
-    <div class="px-4 py-6">
+    <Page>
+    <div class="mx-auto w-full max-w-3xl px-4 py-4">
       <h1 class="mb-4 text-2xl font-bold">{t("settings.title")}</h1>
 
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -101,8 +103,8 @@ export const Settings: Component = () => {
                   window.dispatchEvent(new Event("storage"));
                 }}
                 options={[
-                  { value: "light", label: t("settings.options.light") },
                   { value: "deep-field", label: t("settings.options.dark") },
+                  { value: "light", label: t("settings.options.light") },
                 ]}
               />
             </div>
@@ -111,6 +113,7 @@ export const Settings: Component = () => {
 
       </div>
     </div>
+    </Page>
   );
 };
 

@@ -10,10 +10,12 @@
       "types": "./dist/index.d.ts",
       "solid": "./dist/index.js",
       "import": "./dist/index.js"
-    }
+    },
+    "./theme.css": "./src/theme.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "src/theme.css"
   ],
   "scripts": {
     "clean": "bun run --bun rimraf dist",

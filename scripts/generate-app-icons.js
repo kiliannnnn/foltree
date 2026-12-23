@@ -13,6 +13,8 @@ import {
 
 const root = process.cwd();
 const source = path.join(root, "assets/icon.svg");
+// Desktop icons keep the usual margin around the shape; favicons fill their box.
+const desktopSource = path.join(root, "assets/icon-desktop.svg");
 const settings = path.join(root, "assets/favicon-settings.json");
 const faviconData = path.join(root, "apps/light/.generated/favicon-data.json");
 const lightPublic = path.join(root, "apps/light/public");
@@ -44,7 +46,7 @@ const generateLightIcons = async () => {
 };
 
 const commands = {
-  heavy: ["bun", ["run", "tauri", "icon", source], path.join(root, "apps/heavy")],
+  heavy: ["bun", ["run", "tauri", "icon", desktopSource], path.join(root, "apps/heavy")],
 };
 
 const requestedTarget = process.argv[2] ?? "all";
