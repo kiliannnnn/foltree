@@ -133,11 +133,11 @@ export function IgnoreEditor(props: { value: string; t: Translator; onChange(val
       </ul>
 
       <Show when={SUGGESTIONS.some((entry) => !patterns().includes(entry))}>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-xs text-[var(--text-muted)]">{props.t("suggestions")}</span>
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <span class="flex-none text-xs text-[var(--text-muted)]">{props.t("suggestions")}</span>
           <For each={SUGGESTIONS.filter((entry) => !patterns().includes(entry))}>
             {(entry) => (
-              <button type="button" class="ft-chip ft-chip-add" onClick={() => add([entry])}>
+              <button type="button" class="ft-chip ft-chip-add flex-none whitespace-nowrap" onClick={() => add([entry])}>
                 + {entry}
               </button>
             )}

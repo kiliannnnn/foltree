@@ -424,3 +424,13 @@ button.ft-chip { cursor: pointer; padding-right: 0.625rem; }
   font-size: 12px;
   animation: ft-rise 0.25s var(--ease-entrance) both;
 }
+
+/* The icon component wraps its SVG in inline boxes, which sit it low. */
+.ft-btn [role="img"],
+.ft-btn [role="img"] > span { display: flex; }
+.ft-btn [role="img"] svg { display: block !important; }
+
+/* Settings: icon choices, and the scan options side by side. */
+.ft-choice { padding: 0 0.625rem; }
+.ft-choice[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-subtle); }
+.ft-scan-wide > div { flex-direction: row; flex-wrap: wrap; align-items: flex-start; column-gap: 2rem; }
