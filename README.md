@@ -48,7 +48,7 @@ The desktop app and the website share one editor: two columns, **Folders** and
 | **Text → Folders** | paste or type a structure; the folders it would make are shown as you go |
 | **Hide** | leave a file or folder out of the text, without scanning again |
 | **Format** | switch between formats; your edits are converted, not lost |
-| **Filters** | max depth, sizes, `.gitignore`, symlinks and ignore patterns (gitignore syntax) |
+| **Filters** | max depth, sizes, `.gitignore`, symlinks and ignored names (gitignore syntax); in Settings on desktop, a popover on the website |
 | **Copy / Copy for README** | plain, or wrapped in a ```` ``` ```` block ready to paste into Markdown |
 | **Save as…** | to `.txt` / `.md` / `.json` / `.yaml` |
 | **Create folders** | pick a destination, see what will happen, optionally add a README |

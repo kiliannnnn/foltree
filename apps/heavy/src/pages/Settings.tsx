@@ -1,7 +1,9 @@
-import { Component, createSignal, onCleanup, onMount } from "solid-js";
+import { Component, Show, createSignal, onCleanup, onMount } from "solid-js";
 import { Card, Select } from "@galaxy/ui";
+import { IgnoreSettings, ScanSettings } from "workbench";
 import { Page } from "../components/Page";
 import { currentLocale, setLocale, t } from "../i18n";
+import { desktopPlatform } from "../lib/platform";
 
 type ThemeSelection = "light" | "deep-field";
 
@@ -110,6 +112,21 @@ export const Settings: Component = () => {
             </div>
           </div>
         </Card>
+
+        {/* Keyed on the language, which these read once. */}
+        <Show when={currentLocale()} keyed>
+          {(lang) => (
+            <>
+              <Card>
+                <h2 class="mb-3 text-lg font-semibold">{t("settings.scan.title")}</h2>
+                <ScanSettings lang={lang} canFollowSymlinks={desktopPlatform.canFollowSymlinks} />
+              </Card>
+              <Card>
+                <IgnoreSettings lang={lang} />
+              </Card>
+            </>
+          )}
+        </Show>
 
       </div>
     </div>

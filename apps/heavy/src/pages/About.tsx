@@ -7,7 +7,7 @@ import { t } from "../i18n";
 const REPO = "https://github.com/kiliannnnn/foltree";
 
 export const About: Component = () => {
-  const version = (import.meta as any).env?.VITE_APP_VERSION ?? "4.0.0";
+  const version = (import.meta as any).env?.VITE_APP_VERSION ?? "3.2.0";
 
   return (
     <Page>

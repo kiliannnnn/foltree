@@ -25,7 +25,7 @@ export interface Settings {
   openAfterBuild: boolean;
 }
 
-export const DEPTH_CHOICES = ["all", "1", "2", "3", "4", "5", "6", "8", "10"];
+export const MAX_DEPTH = 99;
 
 export const DEFAULT_PATTERNS = DEFAULT_IGNORE.join("\n") + "\n";
 
@@ -63,7 +63,7 @@ export function loadSettings(): Settings {
     }
   }
   if (settings.direction !== "make") settings.direction = "scan";
-  if (!DEPTH_CHOICES.includes(settings.depth)) settings.depth = "all";
+  if (!/^[1-9]\d?$/.test(settings.depth)) settings.depth = "all";
   if (!FORMATS.includes(settings.format)) settings.format = "tree";
   return settings;
 }

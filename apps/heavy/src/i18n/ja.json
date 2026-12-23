@@ -7,6 +7,7 @@
   "version.prefix": "v",
   "notfound.title": "ページが見つかりません",
   "notfound.message": "お探しのページは見つかりませんでした。",
+  "settings.scan.title": "スキャン",
   "settings.title": "設定",
   "settings.appearance.title": "外観",
   "settings.language.title": "言語",

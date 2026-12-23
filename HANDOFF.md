@@ -5,7 +5,7 @@ rather than appending a diary.
 
 ## Current state (2026-10-10)
 
-Foltree 4.0.0 is a TypeScript rewrite on the Galaxy monorepo template. The
+Foltree 3.2.0 is a TypeScript rewrite on the Galaxy monorepo template. The
 Python/Tk app (3.1) lives at the `legacy-python` tag.
 
 - `packages/core`: tree model, parser, renderers, ignore rules, scanner and

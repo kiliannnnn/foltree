@@ -1,6 +1,6 @@
 [package]
 name = "foltree"
-version = "4.0.0"
+version = "3.2.0"
 description = "Turn folders into text, and text back into folders."
 authors = ["kiliannnnn"]
 edition = "2024"

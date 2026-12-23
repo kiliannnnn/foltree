@@ -45,6 +45,7 @@ export const Home: Component = () => {
         brand={<Brand />}
         actions={actions}
         commands={commands()}
+        onOpenFilters={() => navigate("/settings")}
         class="min-h-0 flex-1"
       />
     </div>

@@ -19,7 +19,7 @@ import { FiltersPanel } from "./FiltersPanel";
 import { FolderTree } from "./FolderTree";
 import { translator, type Translator } from "./i18n";
 import type { OpenedFolder, Platform } from "./platform";
-import { DEFAULT_PATTERNS, loadSettings, saveSettings, type Direction, type Settings } from "./settings";
+import { loadSettings, saveSettings, type Direction, type Settings } from "./settings";
 import { StructureEditor } from "./StructureEditor";
 
 export interface WorkbenchProps {
@@ -32,6 +32,8 @@ export interface WorkbenchProps {
   brand?: JSX.Element;
   /** Shown at the right of the top bar. */
   actions?: JSX.Element;
+  /** For a host with its own settings page: replaces the filters popover. */
+  onOpenFilters?(): void;
   /** The host's own entries for the command menu. */
   commands?: Command[];
 }
@@ -56,6 +58,20 @@ function errorText(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
+/** What survives leaving the editor for another page and coming back. */
+interface Session {
+  text: string;
+  tree: Node | null;
+  lastRendered: string;
+  folder: OpenedFolder | null;
+  hidden: ReadonlySet<string>;
+  toggled: ReadonlySet<string>;
+  /** The scan options the tree was read with. */
+  scannedWith: string;
+}
+const sessions = new WeakMap<Platform, Session>();
+const scanOptions = (s: Settings) => JSON.stringify([s.depth, s.sizes, s.gitignore, s.symlinks, s.ignorePatterns]);
+
 const isMac = () => typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 
 export function Workbench(props: WorkbenchProps) {
@@ -69,14 +85,16 @@ export function Workbench(props: WorkbenchProps) {
   const platform = props.platform;
 
   const [settings, setSettings] = createSignal<Settings>(loadSettings());
-  const [text, setText] = createSignal("");
-  const [tree, setTree] = createSignal<Node | null>(null);
-  const [lastRendered, setLastRendered] = createSignal("");
-  const [folder, setFolder] = createSignal<OpenedFolder | null>(null);
-  const [hidden, setHidden] = createSignal<ReadonlySet<string>>(new Set());
-  const [toggled, setToggled] = createSignal<ReadonlySet<string>>(new Set());
+  const kept = sessions.get(platform);
+  const [text, setText] = createSignal(kept?.text ?? "");
+  const [tree, setTree] = createSignal<Node | null>(kept?.tree ?? null);
+  const [lastRendered, setLastRendered] = createSignal(kept?.lastRendered ?? "");
+  const [folder, setFolder] = createSignal<OpenedFolder | null>(kept?.folder ?? null);
+  const [hidden, setHidden] = createSignal<ReadonlySet<string>>(kept?.hidden ?? new Set());
+  const [toggled, setToggled] = createSignal<ReadonlySet<string>>(kept?.toggled ?? new Set());
+  let scannedWith = kept?.scannedWith ?? "";
   const [busy, setBusy] = createSignal(false);
-  const [status, setStatus] = createSignal<Status>({ message: t("ready") });
+  const [status, setStatus] = createSignal<Status>({ message: "" });
   const [dropHover, setDropHover] = createSignal(false);
   const [filtersOpen, setFiltersOpen] = createSignal(false);
   const [paletteOpen, setPaletteOpen] = createSignal(false);
@@ -107,6 +125,14 @@ export function Workbench(props: WorkbenchProps) {
   const report = (message: string, error?: boolean) => setStatus({ message, tone: error ? "error" : undefined });
 
   const making = () => settings().direction === "make";
+
+  createEffect(
+    on([status, busy], ([current, working]) => {
+      clearTimeout(timers.get("toast"));
+      if (!current.message || current.tone === "error" || working) return;
+      debounce("toast", current.undo === undefined ? 4000 : 8000, () => setStatus({ message: "" }));
+    }),
+  );
 
   /** The scanned tree without what was hidden from it. */
   const visible = createMemo(() => {
@@ -197,6 +223,7 @@ export function Workbench(props: WorkbenchProps) {
       });
       if (controller.signal.aborted) return;
       setTree(result);
+      scannedWith = scanOptions(s);
       showTree(prune(result, hidden()));
       props.onTitle?.(result.name);
       const seconds = ((performance.now() - started) / 1000).toFixed(2);
@@ -396,11 +423,21 @@ export function Workbench(props: WorkbenchProps) {
   const mod = () => (isMac() ? "⌘" : "Ctrl+");
 
   onMount(() => {
-    const s = settings();
-    if (s.lastFolderKey && platform.reopenFolder) {
-      setStatus({ message: t("lastFolder", { label: s.lastFolderLabel || s.lastFolderKey }) });
-    }
     if (making()) void builder.reopen();
+    // Back from the settings page: apply what changed there.
+    if (folder() && !tree()) void startScan();
+    else if (tree() && scannedWith !== scanOptions(settings())) optionsChanged();
+    onCleanup(() =>
+      sessions.set(platform, {
+        text: text(),
+        tree: tree(),
+        lastRendered: lastRendered(),
+        folder: folder(),
+        hidden: hidden(),
+        toggled: toggled(),
+        scannedWith,
+      }),
+    );
 
     const onKey = (event: KeyboardEvent) => {
       // The command menu handles its own keys.
@@ -455,7 +492,7 @@ export function Workbench(props: WorkbenchProps) {
       action("paste", t("paste"), () => void paste()),
       action("clear", t("clear"), clear),
       action("create", t("create"), create, `${mod()}↵`),
-      action("filters", t("filters"), () => setFiltersOpen(true)),
+      action("filters", t("filters"), () => (props.onOpenFilters ? props.onOpenFilters() : setFiltersOpen(true))),
       ...FORMATS.map((format) => ({
         id: `format-${format}`,
         label: t.format(format),
@@ -566,6 +603,7 @@ export function Workbench(props: WorkbenchProps) {
           <button type="button" class="ft-btn !bg-[var(--surface)]" onClick={() => setPaletteOpen(true)} aria-label={t("commands")} title={t("commands")}>
             <kbd class="font-mono text-xs">{mod()}K</kbd>
           </button>
+          <Show when={!props.onOpenFilters}>
           <div class="relative" ref={filtersArea}>
             <button type="button" class="ft-btn !bg-[var(--surface)]" aria-expanded={filtersOpen()} onClick={() => setFiltersOpen((open) => !open)}>
               <Icon name="sliders" size="w-4 h-4" />
@@ -575,7 +613,7 @@ export function Workbench(props: WorkbenchProps) {
               </Show>
             </button>
             <Show when={filtersOpen()}>
-              <div class="ft-pop absolute right-0 top-full mt-2 max-h-[min(70vh,520px)] w-72 overflow-y-auto rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--surface-raised)] p-4 shadow-2xl">
+              <div class="ft-pop absolute right-0 top-full mt-2 max-h-[min(75vh,640px)] w-80 overflow-y-auto rounded-[var(--radius-lg)] border border-[var(--border-strong)] bg-[var(--surface-raised)] p-4 shadow-2xl">
                 <FiltersPanel
                   settings={settings()}
                   canFollowSymlinks={platform.canFollowSymlinks}
@@ -590,21 +628,17 @@ export function Workbench(props: WorkbenchProps) {
                     update({ ignorePatterns: value });
                     debounce("patterns", 600, optionsChanged);
                   }}
-                  onResetPatterns={() => {
-                    update({ ignorePatterns: DEFAULT_PATTERNS });
-                    setStatus({ message: t("patternsReset") });
-                    optionsChanged();
-                  }}
                 />
               </div>
             </Show>
           </div>
+          </Show>
           {props.actions}
         </div>
       </div>
 
       {/* The two columns */}
-      <div class="ft-stage relative mx-3 min-h-0 flex-1" data-direction={settings().direction}>
+      <div class="ft-stage relative mx-3 mb-3 min-h-0 flex-1" data-direction={settings().direction}>
         <section class="ft-panel ft-folders" data-role={making() ? "to" : "from"} aria-label={t("folders")}>
           <div class="ft-head">
             <span class="ft-tag">{making() ? t("to") : t("from")}</span>
@@ -742,24 +776,21 @@ export function Workbench(props: WorkbenchProps) {
         </button>
       </div>
 
-      {/* Status line */}
-      <div class="flex min-h-9 flex-none items-center gap-3 px-4 py-1.5 text-xs" role="status">
-        <Show when={busy()}>
-          <Spinner size="sm" />
-        </Show>
-        <Show when={status().message} keyed>
-          {(message) => (
-            <span class={`ft-fade min-w-0 truncate ${status().tone === "error" ? "text-[var(--danger)]" : "text-[var(--text-muted)]"}`} title={message}>
-              {message}
-            </span>
-          )}
-        </Show>
-        <Show when={status().undo !== undefined}>
-          <button type="button" class="flex-none cursor-pointer border-0 bg-transparent p-0 font-semibold text-[var(--accent)] hover:underline" onClick={undo}>
-            {t("undo")}
-          </button>
-        </Show>
-      </div>
+      <Show when={busy() || status().message}>
+        <div class="ft-toast" role="status">
+          <Show when={busy()}>
+            <Spinner size="sm" />
+          </Show>
+          <span class={`min-w-0 truncate ${status().tone === "error" ? "text-[var(--danger)]" : ""}`} title={status().message}>
+            {status().message}
+          </span>
+          <Show when={status().undo !== undefined}>
+            <button type="button" class="flex-none cursor-pointer border-0 bg-transparent p-0 font-semibold text-[var(--accent)] hover:underline" onClick={undo}>
+              {t("undo")}
+            </button>
+          </Show>
+        </div>
+      </Show>
 
       <Show when={dropHover()}>
         <div class="ft-fade pointer-events-none absolute inset-2 z-30 flex items-center justify-center rounded-[var(--radius-xl)] border-2 border-dashed border-[var(--accent)] bg-[color-mix(in_srgb,var(--bg)_85%,var(--accent))] text-lg font-semibold text-[var(--accent)]">

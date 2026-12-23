@@ -368,3 +368,59 @@
   .ft-root *,
   .ft-route { animation: none !important; transition: none !important; }
 }
+
+/* Scan options */
+.ft-input {
+  height: 2.25rem;
+  padding: 0 0.625rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+}
+.ft-input:focus { border-color: var(--accent); }
+.ft-stepper { display: flex; align-items: center; gap: 0.375rem; }
+.ft-stepper .ft-btn { width: 2.25rem; height: 2.25rem; font-size: 1.05rem; }
+.ft-tags { display: flex; flex-wrap: wrap; gap: 0.375rem; max-height: 11rem; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+.ft-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 100%;
+  height: 1.75rem;
+  padding: 0 0.375rem 0 0.625rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--surface-hover);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  animation: ft-fade 0.2s var(--ease-entrance) both;
+}
+.ft-chip button { border: 0; background: none; color: var(--text-muted); cursor: pointer; padding: 0 0.25rem; font-size: 14px; }
+.ft-chip button:hover { color: var(--danger); }
+button.ft-chip { cursor: pointer; padding-right: 0.625rem; }
+.ft-chip-add { border-style: dashed; background: none; color: var(--text-muted); }
+.ft-chip-add:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Messages float over the columns instead of keeping a line for themselves. */
+.ft-toast {
+  position: absolute;
+  top: 0.6875rem;
+  left: 50%;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: min(90%, 40rem);
+  padding: 0.5rem 0.875rem;
+  translate: -50% 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.3);
+  font-size: 12px;
+  animation: ft-rise 0.25s var(--ease-entrance) both;
+}

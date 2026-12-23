@@ -7,6 +7,7 @@
   "version.prefix": "v",
   "notfound.title": "Page not found",
   "notfound.message": "We couldn't find the page you're looking for.",
+  "settings.scan.title": "Scanning",
   "settings.title": "Settings",
   "settings.appearance.title": "Appearance",
   "settings.language.title": "Language",
