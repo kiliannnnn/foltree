@@ -17,7 +17,7 @@ import {
 } from "core";
 import { build, resolvePath, scan, writeReadme } from "core/node";
 
-export const VERSION = "3.2.0";
+export const VERSION = "1.0.0";
 
 export interface Io {
   stdout(text: string): void;

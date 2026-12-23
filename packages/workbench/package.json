@@ -1,6 +1,6 @@
 {
   "name": "workbench",
-  "version": "3.2.0",
+  "version": "1.0.0",
   "description": "Foltree's editor, shared by the desktop app and the website.",
   "type": "module",
   "main": "dist/index.js",
